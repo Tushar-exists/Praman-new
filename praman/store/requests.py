@@ -25,11 +25,21 @@ class Requests:
                 ),
             )
             db.execute(
+                "insert into replies values (?,?)", (request, json.dumps(reply | {"id": request}))
+            )
+            db.execute(
                 "delete from requests where id in (select id from requests where key_id=? "
                 "order by at desc limit -1 offset ?)",
                 (key_id, KEEP),
             )
         return request
+
+    def reply(self, key_id: str, request: str) -> dict | None:
+        row = self._db.one(
+            "select reply from replies join requests on id=request_id where key_id=? and id=?",
+            *(key_id, request),
+        )
+        return json.loads(row["reply"]) if row else None
 
     def latest(self, key_id: str, limit: int = 50) -> list[dict]:
         rows = self._db.all(

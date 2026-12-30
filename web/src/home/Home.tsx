@@ -2,8 +2,8 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { ReactNode } from "react";
 import type { Runs, Sample } from "../api";
 import { useData } from "../data";
-import { SAMPLE } from "../keys";
-import { to } from "../router";
+import { choose, SAMPLE } from "../keys";
+import { go, to } from "../router";
 import { Code, look, Ready } from "../ui/basics";
 import { Connect } from "../ui/Connect";
 import { Logo } from "../ui/Logo";
@@ -43,12 +43,22 @@ export function Home() {
           </h1>
           <p className="mx-auto mt-6 max-w-xl text-lg text-balance text-soft">
             Upload your documents and ask. Praman returns the exact words that answer you, or says that they aren't
-            there. No RAG code to write.
+            there. Then connect it to your app in one paste.
           </p>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
             <a {...to("/new")} className={look("main", true)}>
               Create a key
             </a>
+            <button
+              type="button"
+              onClick={() => {
+                choose(SAMPLE.id);
+                go("/app/ask");
+              }}
+              className={look("line", true)}
+            >
+              Try the sample
+            </button>
             <WatchFilm />
           </div>
         </div>

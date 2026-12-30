@@ -8,11 +8,11 @@ import { Alarm, Button, CopyButton, Dialog } from "../ui/basics";
 /** The key itself: copy it, replace it, take it out of this browser, or delete everything. */
 export function KeyMenu({ saved }: { saved: SavedKey }) {
   const [open, setOpen] = useState(false);
-  const [sure, setSure] = useState(false);
+  const [sure, setSure] = useState<"rotate" | "delete">();
   const { busy, error, run } = useAction();
   const close = () => {
     setOpen(false);
-    setSure(false);
+    setSure(undefined);
   };
   return (
     <>
@@ -26,24 +26,29 @@ export function KeyMenu({ saved }: { saved: SavedKey }) {
             <Row about="Anyone with this key can use the project. It is saved in this browser only.">
               <CopyButton text={saved.secret} label="Copy key" />
             </Row>
-            <Row about="Get a new key for the same project. The old one stops working at once.">
-              <Button
-                busy={busy}
-                onClick={() =>
-                  run(async () => {
-                    const { key } = await call<{ key: string }>(saved.secret, "/key/rotate", { method: "POST" });
-                    remember({ ...saved, secret: key });
-                  })
-                }
-              >
-                Rotate
-              </Button>
+            <Row about="Get a new key for the same project. Apps that use the old one stop working at once.">
+              {sure === "rotate" ? (
+                <Button
+                  kind="main"
+                  busy={busy}
+                  onClick={() =>
+                    run(async () => {
+                      const { key } = await call<{ key: string }>(saved.secret, "/key/rotate", { method: "POST" });
+                      remember({ ...saved, secret: key });
+                    })
+                  }
+                >
+                  Yes, stop the old key
+                </Button>
+              ) : (
+                <Button onClick={() => setSure("rotate")}>Rotate</Button>
+              )}
             </Row>
             <Row about="Take the key out of this browser. The project stays on the server.">
               <Button onClick={() => forget(saved.id)}>Remove</Button>
             </Row>
             <Row about="Delete the project for good, with its documents, tests and history.">
-              {sure ? (
+              {sure === "delete" ? (
                 <Button
                   kind="main"
                   busy={busy}
@@ -57,7 +62,7 @@ export function KeyMenu({ saved }: { saved: SavedKey }) {
                   Yes, delete it all
                 </Button>
               ) : (
-                <Button onClick={() => setSure(true)}>
+                <Button onClick={() => setSure("delete")}>
                   <Trash2 className="size-4" aria-hidden />
                   Delete
                 </Button>

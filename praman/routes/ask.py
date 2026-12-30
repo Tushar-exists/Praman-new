@@ -57,4 +57,9 @@ def routes(engine: Engine) -> APIRouter:
         """The latest questions, with the version, the models and the time of each step."""
         return engine.store.requests.latest(key["id"])
 
+    @api.get("/requests/{request}")
+    def show_request(request: str, key: Key) -> Reply:
+        """The whole reply to an earlier question, as it was given."""
+        return engine.replay(key["id"], request)
+
     return api

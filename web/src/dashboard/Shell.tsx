@@ -11,12 +11,12 @@ import {
   Share2,
   SquareCheckBig,
 } from "lucide-react";
-import { type ComponentType, createContext, useContext, useEffect, useState } from "react";
+import { type ComponentType, createContext, useContext, useEffect, useRef, useState } from "react";
 import type { KeyInfo } from "../api";
 import { type Loaded, useData } from "../data";
 import { choose, SAMPLE, type SavedKey, useKeys } from "../keys";
 import { go, to } from "../router";
-import { Alarm, Chip, look, Ready } from "../ui/basics";
+import { Alarm, Chip, Empty, look, Ready } from "../ui/basics";
 import { Logo } from "../ui/Logo";
 import { Ask } from "./Ask";
 import { ConnectPage } from "./ConnectPage";
@@ -56,6 +56,13 @@ const GROUPS: [name: string, pages: Page[]][] = [
 ];
 const PAGES = GROUPS.flatMap(([, pages]) => pages);
 
+const LOST: Page = [
+  "",
+  "Page not found",
+  Search,
+  () => <Empty title="There is no page here">Choose one from the menu.</Empty>,
+];
+
 type Project = {
   secret: string;
   info: Loaded<KeyInfo>;
@@ -81,9 +88,16 @@ function Project({ saved, path, renew }: { saved: SavedKey; path: string; renew:
   const info = useData<KeyInfo>(saved.secret, "/key");
   const jobs = useJobs(saved.secret);
   const [settings, setSettings] = useState(false);
-  const [, name, , Page] = PAGES.find(([end]) => `/app${end}` === path) ?? PAGES[0];
+  const [, name, , Page] = PAGES.find(([end]) => `/app${end}` === path) ?? LOST;
   const readOnly = saved.id === SAMPLE.id;
   const project = { secret: saved.secret, info, readOnly, jobs, renew, openSettings: () => setSettings(true) };
+
+  // On a phone the menu is wider than the screen.
+  const nav = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const at = nav.current!.querySelector<HTMLElement>("[aria-current]");
+    if (at) nav.current!.scrollLeft = at.offsetLeft - (nav.current!.clientWidth - at.clientWidth) / 2;
+  }, [name]);
 
   return (
     <Context value={project}>
@@ -97,7 +111,7 @@ function Project({ saved, path, renew }: { saved: SavedKey; path: string; renew:
               </a>
               <KeyPicker current={saved} />
             </div>
-            <nav aria-label="Dashboard" className="max-lg:-mx-3 max-lg:overflow-x-auto max-lg:px-3 lg:mt-3">
+            <nav ref={nav} aria-label="Dashboard" className="relative max-lg:-mx-3 max-lg:overflow-x-auto max-lg:px-3 lg:mt-3">
               <div className="flex lg:flex-col lg:gap-4">
                 {GROUPS.map(([group, pages]) => (
                   <div key={group}>

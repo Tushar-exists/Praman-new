@@ -55,6 +55,9 @@ export function Demo({ sample }: { sample: Sample }) {
 
   return (
     <section aria-label="A real run, recorded">
+      <p dir="auto" className="mx-auto mt-8 max-w-2xl text-center text-xl font-medium text-balance">
+        {question}
+      </p>
       {ready !== false && <div ref={box} className="h-[20rem] w-full sm:h-[min(32rem,56vh)]" />}
       <div className="mx-auto grid max-w-6xl gap-x-16 gap-y-8 border-t border-line pt-6 lg:grid-cols-[1fr_26rem]">
         <div aria-live="polite" className="min-h-28">

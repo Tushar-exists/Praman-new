@@ -144,3 +144,15 @@ def test_the_docs_page_can_sign_in(client):
     schema = client.get("/openapi.json").json()
     assert schema["components"]["securitySchemes"]["HTTPBearer"]["scheme"] == "bearer"
     assert schema["paths"]["/v1/ask"]["post"]["security"]
+
+
+def test_an_old_reply_opens_again_but_only_for_its_owner(client, new_key, upload):
+    key, other = new_key(), new_key()
+    upload(key, "leave.md", "Leave is 25 days.")
+    reply = client.post("/v1/ask", json={"question": "How many days of leave?"}, headers=key).json()
+    assert client.get(f"/v1/requests/{reply['id']}", headers=key).json() == reply
+    assert client.get(f"/v1/requests/{reply['id']}", headers=other).status_code == 404
+
+
+def test_a_name_that_does_not_fit_the_content_is_refused(new_key, upload):
+    assert upload(new_key(), "x.docx", "abc").status_code == 422

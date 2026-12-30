@@ -51,14 +51,14 @@ export function Cells({ attempts, choose }: { attempts: Attempt[]; choose?: (id:
 
 export function Legend({ score }: { score: Score }) {
   return (
-    <dl className="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-4">
+    <dl className="flex flex-wrap gap-x-6 gap-y-2 text-[13px]">
       {ORDER.map((outcome) => (
-        <div key={outcome} title={OUTCOMES[outcome].about}>
-          <dt className="flex items-center gap-2 text-[13px] text-soft">
+        <div key={outcome} title={OUTCOMES[outcome].about} className="flex items-center gap-2">
+          <dt className="flex items-center gap-2 text-soft">
             <Mark outcome={outcome} />
             {OUTCOMES[outcome].name}
           </dt>
-          <dd className="mt-1 text-2xl font-semibold tracking-tight">{score[outcome]}</dd>
+          <dd className="font-semibold tabular-nums">{score[outcome]}</dd>
         </div>
       ))}
     </dl>

@@ -1,7 +1,9 @@
 import { FileText } from "lucide-react";
+import type { ReactNode } from "react";
 import type { Reply } from "../api";
+import { to } from "../router";
 import { Panel } from "./basics";
-import { STEPS, time } from "./text";
+import { count, STEPS, time } from "./text";
 import { Timeline } from "./Timeline";
 
 const REFUSED: Record<NonNullable<Reply["reason"]>, string> = {
@@ -11,9 +13,10 @@ const REFUSED: Record<NonNullable<Reply["reason"]>, string> = {
 };
 
 /** One reply: the answer, the page that proves it, and what each step did. */
-export function Answer({ reply }: { reply: Reply }) {
+export function Answer({ reply, children }: { reply: Reply; children?: ReactNode }) {
   const { proof } = reply;
-  const others = reply.sources.filter((_, i) => i + 1 !== proof?.source);
+  const closest = proof ? undefined : reply.sources[0];
+  const others = reply.sources.filter((_, i) => i + 1 !== (proof?.source ?? 1));
   const total = Object.values(reply.timings_ms).reduce((sum, ms) => sum + ms, 0);
   return (
     <article className="enter grid items-start gap-5 lg:grid-cols-[1fr_17rem]">
@@ -23,6 +26,8 @@ export function Answer({ reply }: { reply: Reply }) {
             {reply.answer ?? "I couldn't find this in the documents."}
           </p>
           {reply.reason && <p className="mt-2 max-w-prose text-sm text-soft">{REFUSED[reply.reason]}</p>}
+          {!reply.answer && reply.held_back?.map((one) => <HeldBack key={one.id} {...one} />)}
+          {children}
         </header>
         {proof && reply.answer && (
           <section
@@ -37,8 +42,16 @@ export function Answer({ reply }: { reply: Reply }) {
             </p>
           </section>
         )}
+        {closest && (
+          <Panel title="The closest passage, but not an answer">
+            <SourceLine source={closest} />
+            <p dir="auto" className="text-sm leading-6 whitespace-pre-line text-ink/70">
+              {closest.text}
+            </p>
+          </Panel>
+        )}
         {others.length > 0 && (
-          <Panel title={proof ? "Also read" : "What it read"} flush>
+          <Panel title="Also read" flush>
             <ul className="divide-y divide-ink/8">
               {others.map((source) => (
                 <li key={source.text}>
@@ -72,6 +85,18 @@ export function Answer({ reply }: { reply: Reply }) {
     </article>
   );
 }
+
+/** A refusal can come from a passage that was never searched. Then the reader must know it. */
+const HeldBack = ({ document, passages }: Reply["held_back"][number]) => (
+  <p className="mt-2 max-w-prose text-sm">
+    {count(passages, "passage")} of <span className="font-medium">{document}</span>{" "}
+    {passages === 1 ? "was" : "were"} not searched, because {passages === 1 ? "it" : "they"} may hold orders for the
+    AI.{" "}
+    <a {...to("/app/documents")} className="font-medium underline decoration-ink/25 underline-offset-4 hover:decoration-ink">
+      Read and decide
+    </a>
+  </p>
+);
 
 function SourceLine({ source }: { source: Reply["sources"][number] }) {
   const found = Object.entries(source.ranks).filter(([name]) => name !== "final");

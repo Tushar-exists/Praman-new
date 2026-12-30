@@ -1,11 +1,13 @@
 import { ArrowRight, Settings2 } from "lucide-react";
-import type { Doc, Question, Request, Runs, Version } from "../api";
+import { useState } from "react";
+import type { Doc, Question, Reply, Request, Runs, Version } from "../api";
 import { useAction, useData } from "../data";
 import { go, to } from "../router";
-import { Alarm, Button, Empty, look, Panel, Ready } from "../ui/basics";
+import { Ago, Alarm, Button, Dialog, Empty, look, Panel, Ready } from "../ui/basics";
+import { Answer } from "../ui/Answer";
 import { Pipeline } from "../ui/Pipeline";
 import { RunScore } from "../ui/Score";
-import { count, time, when } from "../ui/text";
+import { count, time } from "../ui/text";
 import { useAfterJob } from "./jobs";
 import { useProject } from "./Shell";
 
@@ -18,10 +20,10 @@ export function Overview() {
       <Ready from={documents}>
         {(found) =>
           found.length ? (
-            <div className="grid gap-5 lg:grid-cols-[1fr_18rem]">
-              <Quality />
+            <>
               <Knowledge documents={found} />
-            </div>
+              <Quality />
+            </>
           ) : (
             <Panel>
               <Empty
@@ -32,7 +34,7 @@ export function Overview() {
                   </a>
                 }
               >
-                Upload a PDF, text or Markdown file. Then ask it something you know the answer to.
+                Upload a PDF, Word, text or Markdown file. Then ask it something you know the answer to.
               </Empty>
             </Panel>
           )
@@ -60,21 +62,19 @@ function Knowledge({ documents }: { documents: Doc[] }) {
   const passages = documents.reduce((sum, one) => sum + one.passages, 0);
   const held = documents.reduce((sum, one) => sum + (one.trusted ? 0 : one.orders), 0);
   return (
-    <Panel title="Knowledge" action={<More to="/app/documents" label="All documents" />} className="flex flex-col">
-      <p className="text-[2.5rem] leading-none font-semibold tracking-[-0.045em]">{passages.toLocaleString()}</p>
-      <p className="mt-2 text-sm text-soft">passages in {count(documents.length, "document")}</p>
-      <ul className="mt-6 space-y-2.5 text-[13px]">
-        {documents.slice(0, 6).map((one) => (
-          <li key={one.id} className="flex justify-between gap-4">
-            <span className="truncate font-medium">{one.name}</span>
-            <span className="text-soft tabular-nums">{one.passages}</span>
-          </li>
-        ))}
-      </ul>
-      {held > 0 && (
-        <p className="mt-5 text-[13px] font-medium">{count(held, "passage")} held back: may give orders to the AI.</p>
-      )}
-    </Panel>
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-1 text-[13px]">
+      <p>
+        <span className="font-semibold">{count(passages, "passage")}</span>{" "}
+        <span className="text-soft">
+          in {count(documents.length, "document")}, changed{" "}
+          <Ago at={Math.max(...documents.map((one) => one.created))} />
+        </span>
+      </p>
+      {held > 0 && <p className="font-medium">{count(held, "passage")} held back: may give orders to the AI</p>}
+      <div className="ml-auto">
+        <More to="/app/documents" label="All documents" />
+      </div>
+    </div>
   );
 }
 
@@ -142,6 +142,7 @@ function Quality() {
 function Recent() {
   const { secret } = useProject();
   const requests = useData<Request[]>(secret, "/requests");
+  const [open, setOpen] = useState<Request>();
   return (
     <Panel title="Recent questions" flush>
       <Ready from={requests}>
@@ -151,26 +152,41 @@ function Recent() {
           ) : (
             <ul className="divide-y divide-ink/8 text-[13px]">
               {all.slice(0, 12).map((one) => (
-                <li
-                  key={one.id}
-                  className="grid items-center gap-x-6 gap-y-0.5 px-5 py-3 sm:grid-cols-[1.2fr_1fr_auto]"
-                >
-                  <p dir="auto" className="truncate font-medium">
+                <li key={one.id}>
+                  <button
+                    type="button"
+                    onClick={() => setOpen(one)}
+                    className="grid w-full items-center gap-x-6 gap-y-0.5 px-5 py-3 text-left transition-colors hover:bg-ink/3 sm:grid-cols-[1.2fr_1fr_auto]"
+                  >
+                  <span dir="auto" className="truncate font-medium">
                     {one.question}
-                  </p>
-                  <p dir="auto" className={`truncate ${one.answer ? "" : "text-soft"}`}>
+                  </span>
+                  <span dir="auto" className={`truncate ${one.answer ? "" : "text-soft"}`}>
                     {one.answer ?? "Refused"}
-                  </p>
-                  <p className="text-soft tabular-nums">
+                  </span>
+                  <span className="text-soft tabular-nums">
                     v{one.version} · {time(Object.values(one.trace.timings_ms).reduce((a, b) => a + b, 0))} ·{" "}
-                    {when(one.at)}
-                  </p>
+                    <Ago at={one.at} />
+                  </span>
+                  </button>
                 </li>
               ))}
             </ul>
           )
         }
       </Ready>
+      {open && (
+        <Dialog title={open.question} size="film" close={() => setOpen(undefined)}>
+          <Saved id={open.id} />
+        </Dialog>
+      )}
     </Panel>
   );
+}
+
+/** An earlier reply, exactly as it was given. */
+function Saved({ id }: { id: string }) {
+  const { secret } = useProject();
+  const reply = useData<Reply>(secret, `/requests/${id}`);
+  return <Ready from={reply}>{(found) => <Answer reply={found} />}</Ready>;
 }

@@ -79,6 +79,26 @@ function named(spots: Spot[], always: Set<number>): Spot[] {
     });
 }
 
+const ARROWS: Record<string, [x: number, y: number]> = {
+  ArrowRight: [1, 0],
+  ArrowLeft: [-1, 0],
+  ArrowDown: [0, 1],
+  ArrowUp: [0, -1],
+};
+
+/** The nearest thing in the direction of an arrow key. The whole graph is one stop for Tab. */
+function beside(from: Spot, key: string, all: Spot[]): Spot | undefined {
+  if (!(key in ARROWS)) return undefined;
+  const [x, y] = ARROWS[key];
+  const far = (to: Spot) => {
+    const ahead = (to.x - from.x) * x + (to.y - from.y) * y;
+    const aside = Math.abs((to.x - from.x) * y) + Math.abs((to.y - from.y) * x);
+    return ahead > 0 ? ahead + aside * 2 : Infinity;
+  };
+  const next = all.reduce((best, to) => (far(to) < far(best) ? to : best), from);
+  return next === from ? undefined : next;
+}
+
 export function GraphPicture(props: Graph["shown"] & { chosen?: number; choose: (id: number) => void }) {
   const { things, links, chosen } = props;
   const spots = useMemo(() => place({ things, links }), [things, links]);
@@ -110,15 +130,18 @@ export function GraphPicture(props: Graph["shown"] & { chosen?: number; choose: 
         return (
           <g
             key={spot.id}
+            id={`thing${spot.id}`}
             role="button"
-            tabIndex={0}
+            tabIndex={spot.id === chosen ? 0 : -1}
             aria-label={`${spot.name}, ${spot.links} links`}
             aria-pressed={spot.id === chosen}
             onClick={() => props.choose(spot.id)}
             onKeyDown={(event) => {
-              if (event.key !== "Enter" && event.key !== " ") return;
+              const next = beside(spot, event.key, [...spots.values()]);
+              if (!next) return;
               event.preventDefault();
-              props.choose(spot.id);
+              props.choose(next.id);
+              document.getElementById(`thing${next.id}`)?.focus();
             }}
             className="group cursor-pointer"
           >

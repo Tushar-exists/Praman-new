@@ -81,7 +81,7 @@ class Engine:
 
     def add_document(self, key_id: str, name: str, raw: bytes) -> dict:
         started = time.perf_counter()
-        texts = split(read(raw))
+        texts = split(read(raw, name))
         most = self.config.passages
         if len(texts) > most:  # said before the slow part, not after it
             raise Problem(413, f"This file has {len(texts)} passages. A key holds up to {most}.")
@@ -104,6 +104,12 @@ class Engine:
             reply["id"] = self.store.requests.add(key["id"], question, reply, self.models.names)
         # Never the question, the answer or the key.
         log.info("key=%s v%s %s %s", key["id"], version, reply["status"], reply["timings_ms"])
+        return reply
+
+    def replay(self, key_id: str, request: str) -> dict:
+        reply = self.store.requests.reply(key_id, request)
+        if not reply:
+            raise Problem(404, "There is no such request.")
         return reply
 
     @staticmethod

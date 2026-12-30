@@ -73,6 +73,11 @@ class Keys:
             == 1
         )
 
+    def date_versions(self, key_id: str, at: float) -> None:
+        """For the sample: its settings are as old as the tests that were recorded with them."""
+        with self._db.open() as db:
+            db.execute("update versions set created=? where key_id=?", (at, key_id))
+
     def versions(self, key_id: str) -> list[dict]:
         rows = self._db.all(
             "select number, settings, versions.created, number=active_version as active "

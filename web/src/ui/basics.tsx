@@ -1,6 +1,7 @@
-import { Check, ChevronDown, Copy, LoaderCircle, X } from "lucide-react";
+import { Check, ChevronDown, ChevronRight, Copy, LoaderCircle, X } from "lucide-react";
 import { type ButtonHTMLAttributes, type ReactNode, type SelectHTMLAttributes, useEffect, useId, useRef, useState } from "react";
 import type { Loaded } from "../data";
+import { ago, when } from "./text";
 
 const LOOKS = {
   main: "bg-ink text-white shadow-lift hover:bg-[#2a2a2e] disabled:bg-ink/25",
@@ -69,6 +70,26 @@ export function Chip({ children }: { children: ReactNode }) {
     <span className="inline-flex h-6 items-center gap-1.5 rounded-md bg-ink/5 px-2 text-xs font-medium whitespace-nowrap text-ink/75">
       {children}
     </span>
+  );
+}
+
+/** How long ago, with the exact time for a pointer that rests on it. */
+export const Ago = ({ at }: { at: number }) => (
+  <time dateTime={new Date(at * 1000).toISOString()} title={when(at)}>
+    {ago(at)}
+  </time>
+);
+
+/** A line that opens to show more. */
+export function Fold({ label, className, children }: { label: ReactNode; className?: string; children: ReactNode }) {
+  return (
+    <details className={`group/fold ${className ?? ""}`}>
+      <summary className="flex w-fit items-center gap-1 [&::-webkit-details-marker]:hidden">
+        <ChevronRight className="size-3.5 transition-transform group-open/fold:rotate-90" aria-hidden />
+        {label}
+      </summary>
+      {children}
+    </details>
   );
 }
 
@@ -183,18 +204,23 @@ export function CopyButton({ text, label = "Copy", dark }: { text: string; label
   );
 }
 
-export function Code({ text, title, wrap }: { text: string; title?: string; wrap?: boolean }) {
+/** Copies the whole text. A secret in it is hidden on the screen, so nobody reads it over a shoulder. */
+export function Code(props: { text: string; title?: string; wrap?: boolean; secret?: string; action?: ReactNode }) {
+  const { text, title, wrap, secret, action } = props;
   return (
     <figure className="overflow-hidden rounded-xl bg-ink text-white shadow-sheet">
       <figcaption className="flex items-center justify-between gap-3 border-b border-white/10 py-1.5 pr-1.5 pl-4">
         <span className="truncate text-[13px] text-white/60">{title}</span>
-        <CopyButton text={text} dark />
+        <span className="flex shrink-0">
+          {action}
+          <CopyButton text={text} dark />
+        </span>
       </figcaption>
       <pre
         tabIndex={0}
         className={`max-h-[26rem] overflow-auto p-4 font-mono text-[13px] leading-relaxed text-white/90 whitespace-pre-wrap ${wrap ? "" : "sm:whitespace-pre"}`}
       >
-        {text}
+        {secret ? text.replaceAll(secret, `${secret.slice(0, 6)}••••••••`) : text}
       </pre>
     </figure>
   );

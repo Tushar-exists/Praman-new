@@ -32,14 +32,14 @@ export function NewKey() {
   };
 
   return (
-    <div className="flex min-h-dvh flex-col px-4">
+    <div className="flex min-h-dvh flex-col bg-canvas px-4">
       <title>Create a key · Praman</title>
       <header className="mx-auto flex h-16 w-full max-w-6xl items-center">
         <a {...to("/")} aria-label="Praman, home page">
           <Logo />
         </a>
       </header>
-      <main className="mx-auto w-full max-w-md flex-1 pt-[12vh] pb-16">
+      <main className="mx-auto mt-[9vh] mb-16 w-full max-w-md rounded-2xl border border-ink/8 bg-white p-7 shadow-sheet sm:p-9">
         {secret ? (
           <div className="enter space-y-6">
             <h1 className="text-3xl font-semibold">Your key is ready</h1>

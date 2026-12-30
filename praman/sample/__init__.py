@@ -42,6 +42,7 @@ def install(engine) -> None:
         links = [(passages[at], *link) for at, *link in recorded["links"]]
         store.links.save(key_id, passages, links)
         store.documents.forget(key_id)
+    store.keys.date_versions(key_id, min(run["at"] for run in recorded["runs"]))
     store.keys.use_version(key_id, 1)
     mark.write_text(release)
 

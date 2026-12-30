@@ -2,6 +2,7 @@
 
 import io
 import re
+from pathlib import Path
 
 from .problem import Problem
 from .search.words import SPACELESS
@@ -23,7 +24,10 @@ class Unreadable(Problem):
         super().__init__(422, message)
 
 
-def read(raw: bytes) -> str:
+def read(raw: bytes, name: str = "") -> str:
+    begins = {".pdf": b"%PDF", ".docx": b"PK"}.get(Path(name).suffix.lower(), b"")
+    if not raw.startswith(begins):
+        raise Unreadable("The name and the content of this file don't fit together.")
     if raw.startswith(b"%PDF"):
         text = _read_pdf(raw)
         if not text.strip():

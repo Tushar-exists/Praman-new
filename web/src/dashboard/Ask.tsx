@@ -6,13 +6,15 @@ import { to } from "../router";
 import { Alarm, Button, Empty, look, Panel } from "../ui/basics";
 import { Answer } from "../ui/Answer";
 import { count } from "../ui/text";
+import { AddQuestion } from "./AddQuestion";
 import { useProject } from "./Shell";
 
 export function Ask() {
-  const { secret } = useProject();
+  const { secret, readOnly } = useProject();
   const documents = useData<Doc[]>(secret, "/documents");
   const tests = useData<Question[]>(secret, "/questions");
   const [question, setQuestion] = useState("");
+  const [asked, setAsked] = useState("");
   const [reply, setReply] = useState<Reply>();
   const { busy, error, run } = useAction();
   const passages = documents.data?.reduce((sum, one) => sum + one.passages, 0) ?? 0;
@@ -20,6 +22,7 @@ export function Ask() {
   const ask = (text: string) =>
     run(async () => {
       setQuestion(text);
+      setAsked(text);
       setReply(undefined);
       setReply(await call<Reply>(secret, "/ask", { body: { question: text } }));
     });
@@ -66,8 +69,13 @@ export function Ask() {
         </Button>
       </form>
       <Alarm>{error}</Alarm>
+      <p role="status" className="sr-only">
+        {reply && (reply.answer ? `Answer: ${reply.answer}` : "I couldn't find this in the documents.")}
+      </p>
       {busy && <Working passages={passages} />}
-      {reply && <Answer reply={reply} />}
+      {reply && (
+        <Answer reply={reply}>{!readOnly && <Verdict key={asked} question={asked} answer={reply.answer} />}</Answer>
+      )}
       {!reply && !busy && Boolean(tests.data?.length) && (
         <section>
           <h2 className="mb-3 px-1 text-[13px] font-normal !tracking-normal text-soft">Try one of the test questions</h2>
@@ -91,6 +99,40 @@ export function Ask() {
   );
 }
 
+/** Turns what the owner knows about an answer into a test question, which is how a project gets better. */
+function Verdict({ question, answer }: { question: string; answer: string | null }) {
+  const { secret } = useProject();
+  const [open, setOpen] = useState(false);
+  const [kept, setKept] = useState(false);
+  const { busy, error, run } = useAction();
+  const right = () =>
+    run(async () => {
+      await call(secret, "/questions", { body: { questions: [{ question, answer }] } });
+      setKept(true);
+    });
+  return (
+    <div className="mt-4 flex min-h-8 flex-wrap items-center gap-2 text-[13px]">
+      {kept ? (
+        <p role="status" className="text-soft">
+          Kept as a test question.
+        </p>
+      ) : answer ? (
+        <>
+          <span className="mr-1 text-soft">Is this right?</span>
+          <Button busy={busy} onClick={right}>
+            Yes
+          </Button>
+          <Button onClick={() => setOpen(true)}>No</Button>
+        </>
+      ) : (
+        <Button onClick={() => setOpen(true)}>Add as a test question</Button>
+      )}
+      <Alarm>{error}</Alarm>
+      {open && <AddQuestion start={question} close={() => setOpen(false)} />}
+    </div>
+  );
+}
+
 const spread = <T,>(all: T[], n: number) =>
   all.length <= n ? all : Array.from({ length: n }, (_, i) => all[Math.floor((i * all.length) / n)]);
 
@@ -102,7 +144,7 @@ function Working({ passages }: { passages: number }) {
     return () => clearInterval(timer);
   }, []);
   return (
-    <div role="status" className="grid gap-5 lg:grid-cols-[1fr_17rem]">
+    <div className="grid gap-5 lg:grid-cols-[1fr_17rem]">
       <div className="space-y-5">
         <p className="px-1 py-2 text-sm text-soft">
           Searching {count(passages, "passage")}, then reading the best ones.{" "}

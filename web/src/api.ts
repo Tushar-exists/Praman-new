@@ -39,6 +39,7 @@ export type Reply = {
   version: number;
   timings_ms: Record<string, number>;
   skipped: Record<string, string>;
+  held_back: { id: number; document: string; passages: number }[];
 };
 export type Request = {
   id: string;

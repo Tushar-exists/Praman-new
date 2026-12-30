@@ -1,11 +1,12 @@
 import { ArrowRight, Trash2 } from "lucide-react";
-import { type FormEvent, useState } from "react";
+import { useState } from "react";
 import { type Attempt, call, type Outcome, type Question, type Run, type Runs } from "../api";
 import { useAction, useData } from "../data";
-import { Alarm, Button, Chip, Dialog, Empty, FIELD, Label, Panel, Ready, Tabs } from "../ui/basics";
+import { Ago, Alarm, Button, Chip, Dialog, Empty, Panel, Ready, Tabs } from "../ui/basics";
 import { Mark, SHADES } from "../ui/Cells";
 import { RunScore } from "../ui/Score";
-import { count, OUTCOMES, time, when } from "../ui/text";
+import { count, OUTCOMES, time } from "../ui/text";
+import { AddQuestion } from "./AddQuestion";
 import { useAfterJob } from "./jobs";
 import { ModelForm } from "./ModelForm";
 import { useProject } from "./Shell";
@@ -77,7 +78,7 @@ function Results({ runs, fresh, questions }: Runs & { questions: number }) {
   return (
     <div className="space-y-5">
       <div className="grid gap-5 lg:grid-cols-[1fr_22rem]">
-        <Panel title={`Version ${runs[at].version}`} action={<Chip>{when(runs[at].created)}</Chip>}>
+        <Panel title={`Version ${runs[at].version}`} action={<Chip><Ago at={runs[at].created} /></Chip>}>
           <RunScore
             key={runs[at].id}
             secret={secret}
@@ -290,12 +291,16 @@ function Questions({ all, reload }: { all: Question[]; reload: () => Promise<voi
 
 function AddButtons({ reload }: { reload: () => Promise<void> }) {
   const [open, setOpen] = useState<"own" | "model">();
-  const close = () => setOpen(undefined);
+  // The page reloads at the end: the first question replaces this part of it, and an open form with it.
+  const close = () => {
+    setOpen(undefined);
+    reload();
+  };
   return (
     <div className="flex flex-wrap gap-2">
       <Button onClick={() => setOpen("own")}>Add a question</Button>
       <Button onClick={() => setOpen("model")}>Let a model write some</Button>
-      {open === "own" && <AddQuestion close={close} reload={reload} />}
+      {open === "own" && <AddQuestion close={close} />}
       {open === "model" && (
         <Dialog title="Let a language model write questions" close={close}>
           <p className="mb-5 text-left text-sm text-soft">
@@ -308,65 +313,5 @@ function AddButtons({ reload }: { reload: () => Promise<void> }) {
         </Dialog>
       )}
     </div>
-  );
-}
-
-function AddQuestion({ close, reload }: { close: () => void; reload: () => Promise<void> }) {
-  const { secret } = useProject();
-  const [question, setQuestion] = useState("");
-  const [answer, setAnswer] = useState("");
-  const [none, setNone] = useState(false);
-  const [added, setAdded] = useState(0);
-  const { busy, error, run } = useAction();
-  const submit = (event: FormEvent) => {
-    event.preventDefault();
-    run(async () => {
-      await call(secret, "/questions", { body: { questions: [{ question, answer: none ? null : answer }] } });
-      setQuestion("");
-      setAnswer("");
-      setAdded(added + 1);
-      await reload();
-    });
-  };
-  return (
-    <Dialog title="Add a test question" close={close}>
-      <form className="space-y-4 text-left" onSubmit={submit}>
-        <Label text="Question">
-          <input
-            dir="auto"
-            required
-            maxLength={500}
-            value={question}
-            onChange={(event) => setQuestion(event.target.value)}
-            className={FIELD}
-          />
-        </Label>
-        <Label text="Right answer" hint="Short, as it stands in the document. For example: 25 days">
-          <input
-            dir="auto"
-            required={!none}
-            disabled={none}
-            maxLength={300}
-            value={none ? "" : answer}
-            onChange={(event) => setAnswer(event.target.value)}
-            className={FIELD}
-          />
-        </Label>
-        <label className="flex items-center gap-2 text-sm">
-          <input type="checkbox" className="size-4 accent-ink" checked={none} onChange={() => setNone(!none)} />
-          The documents don't have the answer
-        </label>
-        <Alarm>{error}</Alarm>
-        <div className="flex items-center justify-end gap-3">
-          <span role="status" className="mr-auto text-sm text-soft">
-            {added > 0 && `${count(added, "question")} added`}
-          </span>
-          <Button onClick={close}>Done</Button>
-          <Button kind="main" type="submit" busy={busy}>
-            Add
-          </Button>
-        </div>
-      </form>
-    </Dialog>
   );
 }

@@ -1,6 +1,6 @@
 import { call, type Run, type Runs, type Version } from "../api";
 import { useAction, useData } from "../data";
-import { Alarm, Button, Chip, Panel, Ready } from "../ui/basics";
+import { Ago, Alarm, Button, Chip, Fold, Panel, Ready } from "../ui/basics";
 import { Pipeline } from "../ui/Pipeline";
 import { changes, count, when } from "../ui/text";
 import { useProject } from "./Shell";
@@ -26,45 +26,47 @@ export function Versions() {
       <Alarm>{error}</Alarm>
       <Ready from={versions}>
         {(all) => (
-          <ol className="space-y-3">
-            {all.map((version, i) => {
-              const before = all[i + 1];
-              const latest = runs.data?.runs.find((one) => one.version === version.number);
-              const changed = before ? changes(version.settings, before.settings) : ["First settings"];
-              return (
-                <li key={version.number}>
-                  <Panel className={version.active ? "!border-ink/40" : ""}>
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                      <p className="mr-1 text-lg font-semibold tracking-tight">Version {version.number}</p>
-                      {(changed.length ? changed : ["No change"]).map((one) => (
-                        <Chip key={one}>{one}</Chip>
-                      ))}
-                      <div className="ml-auto">
-                        {version.active ? (
-                          <span className="flex h-8 items-center gap-2 text-[13px] font-medium">
-                            <span className="size-1.5 rounded-full bg-ink" aria-hidden />
-                            In use
-                          </span>
-                        ) : (
-                          !readOnly && (
-                            <Button busy={busy} onClick={() => use(version.number)}>
-                              Use this version
-                            </Button>
-                          )
-                        )}
-                      </div>
+          <Panel flush>
+            <ol className="divide-y divide-ink/8 text-[13px]">
+              {all.map((version, i) => {
+                const before = all[i + 1];
+                const latest = runs.data?.runs.find((one) => one.version === version.number);
+                const changed = before ? changes(version.settings, before.settings) : ["First settings"];
+                return (
+                  <li key={version.number} className="flex flex-wrap items-start gap-x-5 gap-y-3 px-5 py-4">
+                    <p className="w-20 pt-1.5 text-sm font-semibold">Version {version.number}</p>
+                    <div className="min-w-0 flex-1 basis-64 space-y-1.5">
+                      <p className="flex flex-wrap gap-1.5 pt-1">
+                        {(changed.length ? changed : ["No change"]).map((one) => (
+                          <Chip key={one}>{one}</Chip>
+                        ))}
+                      </p>
+                      <p className="text-soft">
+                        {latest ? score(latest, runs.data!.fresh) : "Never tested."} Saved <Ago at={version.created} />.
+                      </p>
+                      <Fold label="How it searches" className="text-soft">
+                        <div className="pt-3 text-ink">
+                          <Pipeline settings={version.settings} />
+                        </div>
+                      </Fold>
                     </div>
-                    <div className="my-5">
-                      <Pipeline settings={version.settings} />
-                    </div>
-                    <p className="text-[13px] text-soft">
-                      {latest ? score(latest, runs.data!.fresh) : "Never tested."} Saved {when(version.created)}.
-                    </p>
-                  </Panel>
-                </li>
-              );
-            })}
-          </ol>
+                    {version.active ? (
+                      <span className="flex h-8 items-center gap-2 font-medium">
+                        <span className="size-1.5 rounded-full bg-ink" aria-hidden />
+                        In use
+                      </span>
+                    ) : (
+                      !readOnly && (
+                        <Button busy={busy} onClick={() => use(version.number)}>
+                          Use this version
+                        </Button>
+                      )
+                    )}
+                  </li>
+                );
+              })}
+            </ol>
+          </Panel>
         )}
       </Ready>
     </div>

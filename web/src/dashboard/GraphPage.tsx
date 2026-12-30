@@ -2,7 +2,7 @@ import { Search } from "lucide-react";
 import { useDeferredValue, useState } from "react";
 import type { Graph, ThingLink } from "../api";
 import { useData } from "../data";
-import { Button, Dialog, Empty, FIELD, Panel, Ready } from "../ui/basics";
+import { Button, Dialog, Empty, FIELD, Fold, Panel, Ready } from "../ui/basics";
 import { count } from "../ui/text";
 import { GraphPicture } from "./GraphPicture";
 import { useAfterJob } from "./jobs";
@@ -107,12 +107,11 @@ function Links({ thing, choose }: { thing?: number; choose: (id: number) => void
                 <span className="text-soft">{link.relation}</span>{" "}
                 <Thing id={link.target_id} name={link.target} at={thing} choose={choose} />
               </p>
-              <details className="mt-1.5 text-[13px] text-soft">
-                <summary>{link.document}</summary>
+              <Fold className="mt-1.5 text-soft" label={link.document}>
                 <p dir="auto" className="mt-1.5 leading-relaxed whitespace-pre-line">
                   {link.text}
                 </p>
-              </details>
+              </Fold>
             </li>
           ))}
         </ul>

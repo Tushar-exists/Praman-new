@@ -37,6 +37,9 @@ create table if not exists requests (
   trace text not null);
 create index if not exists requests_of on requests (key_id, at desc);
 
+create table if not exists replies (
+  request_id text primary key references requests on delete cascade, reply text not null);
+
 create table if not exists questions (
   id integer primary key autoincrement, key_id text not null references keys on delete cascade,
   question text not null, answer text, written_by text not null,

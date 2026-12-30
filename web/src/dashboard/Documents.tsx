@@ -2,8 +2,9 @@ import { Trash2, TriangleAlert, Upload } from "lucide-react";
 import { type DragEvent, useRef, useState } from "react";
 import { type Change, call, type Doc } from "../api";
 import { useAction, useData } from "../data";
-import { Alarm, Button, Panel, Ready } from "../ui/basics";
-import { count, when } from "../ui/text";
+import { to } from "../router";
+import { Ago, Alarm, Button, Fold, look, Panel, Ready } from "../ui/basics";
+import { count } from "../ui/text";
 import { useProject } from "./Shell";
 
 type Added = { name: string; passages: number; seconds: number };
@@ -33,22 +34,39 @@ export function Documents() {
       </div>
       <Panel title="Changes">
         {changes.data?.length ? (
-          <ol className="space-y-4 text-[13px]">
-            {changes.data.map((change) => (
-              <li key={change.id}>
-                <p className="break-words">
-                  <span className="text-soft">{SAY[change.action]}</span>{" "}
-                  <span className="font-medium">{change.name}</span>
-                </p>
-                <p className="mt-0.5 text-xs text-soft">{when(change.at)}</p>
-              </li>
-            ))}
-          </ol>
+          <Changes all={changes.data} />
         ) : (
           <p className="text-[13px] text-soft">Every added, replaced or deleted document is listed here.</p>
         )}
       </Panel>
     </div>
+  );
+}
+
+const SOME = 8;
+
+function Changes({ all }: { all: Change[] }) {
+  const [more, setMore] = useState(false);
+  return (
+    <>
+      <ol className="space-y-3 text-[13px]">
+        {(more ? all : all.slice(0, SOME)).map((change) => (
+          <li key={change.id}>
+            <p className="break-words">
+              <span className="text-soft">{SAY[change.action]}</span> <span className="font-medium">{change.name}</span>
+            </p>
+            <p className="text-xs text-soft">
+              <Ago at={change.at} />
+            </p>
+          </li>
+        ))}
+      </ol>
+      {all.length > SOME && !more && (
+        <Button kind="bare" className="mt-3 !px-0 hover:!bg-transparent" onClick={() => setMore(true)}>
+          Show {all.length - SOME} more
+        </Button>
+      )}
+    </>
   );
 }
 
@@ -66,6 +84,8 @@ function Drop({ reload }: { reload: () => Promise<void> }) {
   const [now, setNow] = useState("");
   const [added, setAdded] = useState<Added[]>([]);
   const { busy, error, run } = useAction();
+
+  const done = added.length > 0 && !busy;
 
   const upload = (files: FileList) =>
     run(async () => {
@@ -93,7 +113,7 @@ function Drop({ reload }: { reload: () => Promise<void> }) {
       }}
       className={`rounded-xl border border-dashed px-6 py-9 text-center transition-colors ${over ? "border-ink bg-white" : "border-ink/20 bg-white/50"}`}
     >
-      <Button kind="main" busy={busy} onClick={() => input.current!.click()}>
+      <Button kind={done ? "line" : "main"} busy={busy} onClick={() => input.current!.click()}>
         {!busy && <Upload className="size-4" aria-hidden />}
         {busy ? "Reading" : "Upload files"}
       </Button>
@@ -102,7 +122,7 @@ function Drop({ reload }: { reload: () => Promise<void> }) {
         type="file"
         multiple
         hidden
-        accept=".pdf,.txt,.md,.markdown"
+        accept=".pdf,.docx,.txt,.md,.markdown"
         onChange={(event) => {
           if (event.target.files?.length) upload(event.target.files);
           event.target.value = "";
@@ -112,7 +132,7 @@ function Drop({ reload }: { reload: () => Promise<void> }) {
         {busy ? (
           <p className="waiting">Reading {now}. A long PDF takes a minute or two.</p>
         ) : (
-          <p>Or drop them here. PDF, text or Markdown, up to 10 MB each. The same name replaces a file.</p>
+          <p>Or drop them here. PDF, Word, text or Markdown, up to 10 MB each. The same name replaces a file.</p>
         )}
         {added.map((one) => (
           <p key={one.name} className="enter text-ink">
@@ -120,6 +140,16 @@ function Drop({ reload }: { reload: () => Promise<void> }) {
           </p>
         ))}
         <Alarm>{error}</Alarm>
+        {done && (
+          <p className="enter flex justify-center gap-2 pt-3">
+            <a {...to("/app/ask")} className={look("main")}>
+              Ask it something
+            </a>
+            <a {...to("/app/connect")} className={look("line")}>
+              Connect
+            </a>
+          </p>
+        )}
       </div>
     </section>
   );
@@ -141,7 +171,7 @@ function Row({ document, reload }: { document: Doc; reload: () => Promise<void> 
         <div className="min-w-0 flex-1">
           <p className="font-medium break-words">{document.name}</p>
           <p className="text-soft">
-            {count(document.passages, "passage")} · {when(document.created)}
+            {count(document.passages, "passage")} · <Ago at={document.created} />
           </p>
         </div>
         {!readOnly &&
@@ -192,8 +222,7 @@ function Orders({ document, reload }: { document: Doc; reload: () => Promise<voi
         They are left out of every search, so nobody can steer your answers through this file. Read them, then
         decide.
       </p>
-      <details className="mt-3">
-        <summary className="font-medium">Read them</summary>
+      <Fold className="mt-3" label={<span className="font-medium">Read them</span>}>
         <ul className="mt-2 max-h-72 space-y-3 overflow-auto border-l border-line pl-4 text-soft">
           {passages.data?.map((text) => (
             <li key={text} dir="auto" className="whitespace-pre-line">
@@ -201,7 +230,7 @@ function Orders({ document, reload }: { document: Doc; reload: () => Promise<voi
             </li>
           ))}
         </ul>
-      </details>
+      </Fold>
       {!readOnly && (
         <Button
           className="mt-3"

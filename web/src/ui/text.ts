@@ -3,6 +3,18 @@ import type { Outcome, Switches } from "../api";
 const DATE = new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" });
 export const when = (seconds: number) => DATE.format(seconds * 1000);
 
+const AGO = new Intl.RelativeTimeFormat(undefined, { numeric: "auto" });
+const DAY = new Intl.DateTimeFormat(undefined, { dateStyle: "medium" });
+/** "2 minutes ago" for today and yesterday, and a date for anything older. */
+export function ago(seconds: number): string {
+  const past = Date.now() / 1000 - seconds;
+  if (past < 60) return AGO.format(0, "minute");
+  if (past < 3600) return AGO.format(-Math.floor(past / 60), "minute");
+  if (past < 86400) return AGO.format(-Math.floor(past / 3600), "hour");
+  if (past < 2 * 86400) return AGO.format(-1, "day");
+  return DAY.format(seconds * 1000);
+}
+
 export const time = (ms: number) => (ms < 1000 ? `${Math.max(1, Math.round(ms))} ms` : `${(ms / 1000).toFixed(1)} s`);
 
 export const count = (n: number, one: string, many = `${one}s`) =>
