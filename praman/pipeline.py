@@ -1,0 +1,140 @@
+"""One question, from the settings to an answer with its proof."""
+
+import time
+from collections.abc import Iterator
+from contextlib import contextmanager
+from dataclasses import dataclass, field
+
+from .library import Library
+from .models import Models
+from .search.fuse import fuse
+from .search.meaning import nearest
+from .search.rerank import rerank
+from .search.second_look import WIDE, is_weak, look_again
+from .settings import Settings
+
+READ = 5  # passages the reader sees
+
+
+@dataclass
+class Source:
+    document: str
+    text: str
+    ranks: dict[str, int]  # its place in each list that held it, from 1
+
+
+@dataclass
+class Result:
+    answer: str | None = None
+    reason: str | None = None  # why there is no answer: see ask()
+    proof: dict | None = None  # which source, and its text before and after the answer
+    best: str | None = None  # the likeliest answer, even when it is not good enough to give
+    best_source: int = 0  # the position in `sources` that it was read from
+    reader_score: float | None = None
+    sources: list[Source] = field(default_factory=list)
+    timings_ms: dict[str, float] = field(default_factory=dict)  # one entry for each step that ran
+    skipped: dict[str, str] = field(default_factory=dict)  # switched on, but not run, and why
+
+    @contextmanager
+    def step(self, name: str) -> Iterator[None]:
+        start = time.perf_counter()
+        yield
+        self.timings_ms[name] = round((time.perf_counter() - start) * 1000, 1)
+
+
+def ask(question: str, library: Library, settings: Settings, models: Models) -> Result:
+    """A refusal has one of three reasons. "search_skipped": no search could run.
+    "nothing_found": the searches found no passage. "no_proof": no passage held a good answer."""
+    result = Result()
+    searches = _search(question, library, settings, models, result)
+    if not searches:
+        result.reason = "search_skipped"
+        return result
+
+    ranking = next(iter(searches.values()))
+    if len(searches) > 1:
+        with result.step("fuse"):
+            ranking = fuse(*searches.values())
+    if not ranking:
+        result.reason = "nothing_found"
+        return result
+
+    if settings.rerank:
+        ranking = _reorder(question, ranking, library, settings, models, result)
+    best = ranking[:READ]
+    lists = searches | {"final": best}
+    result.sources = [
+        Source(
+            library.documents[position],
+            library.texts[position],
+            {name: found.index(position) + 1 for name, found in lists.items() if position in found},
+        )
+        for position in best
+    ]
+    _read(question, settings, models, result)
+    return result
+
+
+def _search(question, library, settings, models, result) -> dict[str, list[int]]:
+    found = {}
+    if settings.words:
+        if library.words.can_match(question):
+            with result.step("words"):
+                found["words"] = library.words.search(question, WIDE)
+        else:
+            result.skipped["words"] = "The documents hold none of the question's words."
+    if settings.meaning:
+        if library.vectors is not None:
+            with result.step("meaning"):
+                vector = models.embedder.question(question)
+                found["meaning"] = nearest(library.vectors, vector, WIDE)
+        else:
+            result.skipped["meaning"] = "A file was read by an older model. Upload it again."
+    if settings.graph:
+        things = library.graph.named(question)
+        if things:
+            with result.step("graph"):
+                found["graph"] = library.graph.search(things, settings.graph_steps, WIDE)
+        else:
+            result.skipped["graph"] = "The question names nothing that is in the graph."
+    return found
+
+
+def _reorder(question, ranking, library, settings, models, result) -> list[int]:
+    with result.step("rerank"):
+        first = ranking[: settings.compare]
+        scored = rerank(question, first, library.texts, models.reranker)
+    if settings.second_look:
+        if not is_weak(scored, settings.weak_below):
+            result.skipped["second_look"] = "The first try was good enough."
+        elif len(ranking) <= settings.compare:
+            result.skipped["second_look"] = "There were no more passages to compare."
+        else:
+            with result.step("second_look"):
+                scored = look_again(question, ranking, scored, library.texts, models.reranker)
+    return [position for position, _ in scored]
+
+
+def _read(question, settings, models, result) -> None:
+    with result.step("read"):
+        spans = models.reader.read(question, [source.text for source in result.sources])
+    best = max(range(len(spans)), key=lambda i: spans[i].score)
+    span = spans[best]
+    result.reader_score = round(span.score, 2)
+    # The tokenizer counts the space before a word as part of it.
+    text = result.sources[best].text
+    marked = text[span.start : span.end]
+    start = span.start + len(marked) - len(marked.lstrip())
+    answer = marked.strip().rstrip(".,;:。、")
+    if answer:
+        result.best, result.best_source = answer, best
+    if not answer or result.reader_score < settings.answer_above:
+        result.reason = "no_proof"
+        return
+    result.answer = answer
+    # Not positions: Python and JavaScript count an emoji differently, which would move the mark.
+    result.proof = {
+        "source": best + 1,
+        "before": text[:start],
+        "after": text[start + len(answer) :],
+    }

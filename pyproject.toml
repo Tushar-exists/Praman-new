@@ -1,0 +1,42 @@
+[project]
+name = "praman"
+version = "0.1.0"
+description = "RAG as an API: every switch really changes the search, every number is really measured"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "bm25s>=0.2",
+  "fastapi>=0.115",
+  "httpx>=0.27",
+  "mcp>=2",
+  "numpy>=1.26",
+  "protobuf>=5",
+  "pypdf>=5",
+  "sentence-transformers>=3,<6",
+  "sentencepiece>=0.2",
+  "torch>=2.6",
+  "transformers>=4.48,<5",
+  "uvicorn>=0.30",
+]
+
+[dependency-groups]
+dev = ["httpx>=0.27", "pytest>=8", "ruff>=0.6"]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["praman", "praman.routes", "praman.search", "praman.store"]
+package-data = { praman = ["llms.txt", "orders.npz"] }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["real: needs the real models (about 3 GB). Run with: python -m pytest -m real"]
+addopts = "-m 'not real'"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["B008"]

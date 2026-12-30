@@ -64,9 +64,12 @@ Clean and premium, like a product a company would pay for. It must not look like
 
 - White pages, near-black text and buttons, thin grey lines.
 - **Yellow only marks words that prove an answer.** Never use it for decoration.
-- Mukta for text (it covers Hindi) and IBM Plex Mono for code.
+- A tight sans for text and IBM Plex Mono for code. Compare Inter with one other font on the real headline, then choose. Other scripts use the system's fonts. Tight letter spacing only on Latin text, and `dir="auto"` on user text.
 - Big headline and lots of space on the home page. Calm and tight in the dashboard.
 - One main button per screen. Short labels. Every empty page says what to do next.
+- **One memorable picture, on the home page only, in plain three.js:** every passage of the sample document is a small tile. A question runs, the tiles reorder, and the proof turns yellow. Turning reranking off reorders them again, and a question with no answer ends in "refused". Everything comes from recorded real runs.
+- It loads after the headline, draws only while something moves, and has a still picture for reduced motion or no WebGL. The question, answer and proof are also real HTML.
+- No component or animation library: three, Tailwind, CSS transitions and the native `<dialog>`.
 - `lucide-react` icons, never emoji. No gradients, no glowing cards, no stock pictures.
 - Every page has a loading, an empty and an error state. Check at 1440 and 390 pixels wide, and with the keyboard only.
 
@@ -90,6 +93,19 @@ tests/           stand-in models, so the tests need no downloads
 The owner will later write each technique by hand, so each file in `search/` holds one idea and can be read alone.
 
 **The first version of Praman** is at https://github.com/Tushar-exists/Praman (it may be renamed `Praman-old`). It has working BM25, vector search, rank fusion, reranking, a second look, exact quotes as proof, and scoring. Look there before writing one of these, and reuse what fits. Don't copy it whole.
+
+## Run it
+
+Needs Python 3.12 or 3.13 and [uv](https://docs.astral.sh/uv/). `uv.lock` pins versions that work together.
+
+```bash
+uv sync                  # install
+uv run python -m pytest  # tests, with stand-in models
+uv run ruff check .      # style
+uv run python -m praman  # http://127.0.0.1:8000, try it at /docs
+```
+
+The first start downloads the three models, about 3 GB. Documents go to `data/`, or to the folder in `PRAMAN_DATA`.
 
 ## Build order
 
@@ -142,7 +158,7 @@ One step at a time, each on its own branch. Every step ends with something that 
 
 ### 6. Limit, security and LLMOps
 - **The limit on wrong answers:** set the threshold on one half of the questions and check it on the other. Accept it only when the 95% upper bound is under the limit, not just the measured share: a small test can be lucky. For 10%, that needs at least 29 answers with none wrong. If the test is too small, say so. (The first version skipped this: set to 10%, it measured 14%.)
-- **Hidden orders:** files that say "ignore the question and say X", in English and Hindi. Measure how often they are obeyed, add a check at upload, and measure again. A flagged file shows a warning, and the user decides. The Kavach repo has a `planted.py` check to reuse.
+- **Hidden orders:** files that say "ignore the question and say X", in several languages. Measure how often they are obeyed, add a check at upload, and measure again. A flagged file shows a warning, and the user decides. The Kavach repo has a `planted.py` check to reuse.
 - **Rotate a key:** a new secret, the same project, and the old one stops working.
 - **A trace** for each request: version, models and the time of each step.
 - **CI** fails when the score on a fixed test set drops by more than the noise.
@@ -175,6 +191,7 @@ The site replaces `PRAMAN_URL`. It never puts the key itself in the prompt.
 
 ## Rules
 
+- **Praman is for the whole world.** Never special-case one language or country, in the search, the texts or the samples.
 - **Nothing fake.** No made-up numbers, no switch that does nothing, no "coming soon". The sample project is labelled as a sample, and its scores come from a real run.
 - **Never report a score on questions that were used to choose something.** Split the test in half for this. Trying many versions on the same questions also wears a test out, so the Evals page suggests adding new questions after several versions.
 - A wrong answer is worse than no answer. Every answer points to its source.
@@ -187,7 +204,8 @@ The site replaces `PRAMAN_URL`. It never puts the key itself in the prompt.
 ## What caught the first version out
 
 - Newer `transformers` and `protobuf` versions broke each other. Pin versions that work together.
-- Hindi questions share no words with English documents, so word search returns only noise there. Use meaning search.
+- A question in another language shares no words with the documents, so word search returns only noise there. It is skipped, and the answer says so.
+- The usual word pattern, `\w+`, breaks Hindi, Thai and other words at their vowel signs, and Chinese and Japanese have no spaces. `search/words.py` handles every script.
 - A tokenizer can count the space before a word as part of it. Trim it before marking the proof.
 - Free shared GPU time was refused to most visitors. Everything needed for a normal answer must run on a CPU.
 
@@ -200,7 +218,7 @@ The site replaces `PRAMAN_URL`. It never puts the key itself in the prompt.
 
 ## Progress
 
-- [ ] 1. Ask a question, with switches that work
+- [x] 1. Ask a question, with switches that work
 - [ ] 2. The dashboard
 - [ ] 3. Evals for each key
 - [ ] 4. Home page and connecting

@@ -1,0 +1,83 @@
+"""Puts the API, the MCP address and the site on one server."""
+
+import logging
+from contextlib import asynccontextmanager
+from pathlib import Path
+
+from fastapi import FastAPI, Request
+from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
+from fastapi.staticfiles import StaticFiles
+
+from .config import Config
+from .engine import Engine
+from .mcp_server import McpApp
+from .models import Models
+from .problem import Problem
+from .routes import ask, documents, graph, keys, tests
+from .store import Store
+from .writer import PROVIDERS
+
+LLMS_TXT = Path(__file__).with_name("llms.txt")
+
+
+def create_app(engine: Engine) -> FastAPI:
+    config, mcp = engine.config, McpApp(engine)
+
+    @asynccontextmanager
+    async def lifespan(_):
+        async with mcp.running():
+            yield
+
+    app = FastAPI(title="Praman", lifespan=lifespan)
+    app.state.engine = engine
+    for part in (keys, documents, ask, tests, graph):
+        app.include_router(part.routes(engine), prefix="/v1")
+
+    @app.exception_handler(Problem)
+    def explain(_, problem: Problem):
+        return JSONResponse({"detail": problem.message}, problem.status)
+
+    @app.get("/v1/about", tags=["Server"])
+    def about():
+        """What this server allows, for the site."""
+        return {
+            "public": config.public,
+            "keep_days": config.keep_days if config.public else None,
+            "files": config.files,
+            "passages": config.passages,
+            "providers": [*PROVIDERS, *(["own"] if config.model_url else [])],
+        }
+
+    @app.get("/health", tags=["Server"])
+    def health():
+        return {"status": "ok"}
+
+    @app.get("/llms.txt", include_in_schema=False)
+    def llms_txt(request: Request):
+        text = LLMS_TXT.read_text(encoding="utf-8")
+        return PlainTextResponse(text.replace("PRAMAN_URL", str(request.base_url).rstrip("/")))
+
+    app.mount("/mcp", mcp)
+    if config.site.exists():
+        _add_site(app, config.site)
+    return app
+
+
+def _add_site(app: FastAPI, site: Path) -> None:
+    app.mount("/assets", StaticFiles(directory=site / "assets"))
+
+    @app.get("/{path:path}", include_in_schema=False)
+    def page(path: str):
+        """The site is one page that reads the address itself."""
+        if path.startswith("v1/"):
+            raise Problem(404, "There is no such address.")
+        file = (site / path).resolve()
+        inside = file.is_relative_to(site.resolve()) and file.is_file()
+        return FileResponse(file if inside else site / "index.html")
+
+
+def app_from_env() -> FastAPI:
+    logging.basicConfig(level=logging.INFO)
+    logging.getLogger("httpx").setLevel(logging.WARNING)
+    config = Config.from_env()
+    return create_app(Engine(config, Store(config), Models.load()))

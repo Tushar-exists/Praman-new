@@ -1,0 +1,18 @@
+# Never commit these: people's documents, databases, keys and models
+/data/
+*.db
+*.db-wal
+*.db-shm
+.env
+.env.*
+*.key
+models/
+*.safetensors
+
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+node_modules/
+web/dist/

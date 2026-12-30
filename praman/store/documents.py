@@ -1,0 +1,162 @@
+"""Documents and their passages, and the copy in memory that is searched."""
+
+import time
+from collections import OrderedDict
+from pathlib import Path
+
+import numpy as np
+
+from ..library import Library
+from ..models import Models
+from ..problem import Problem
+from ..search.graph import Graph
+from ..search.words import WordIndex
+from .db import Database
+
+OPEN_LIBRARIES = 20  # kept in memory, the most recently used ones
+
+
+class Documents:
+    def __init__(self, db: Database, most_files: int, most_passages: int):
+        self._db, self._most_files, self._most_passages = db, most_files, most_passages
+        self._open: OrderedDict[str, Library] = OrderedDict()
+
+    def add(self, key_id: str, name: str, texts: list[str], models: Models) -> dict:
+        """Replaces the document of the same name, if there is one."""
+        # The slow part comes first, so that nobody waits for the lock while a model works.
+        vectors = models.embedder.passages([searchable(name, text) for text in texts])
+        orders = models.is_order(texts)
+        with self._db.lock, self._db.open() as db:
+            mine = (key_id, name)
+            replaced = db.execute("delete from documents where key_id=? and name=?", mine).rowcount
+            files, passages = db.execute(
+                "select count(distinct documents.id), count(passages.id) from documents "
+                "left join passages on document_id=documents.id where key_id=?",
+                (key_id,),
+            ).fetchone()
+            if files >= self._most_files:
+                raise Problem(413, f"A key holds up to {self._most_files} files.")
+            if passages + len(texts) > self._most_passages:
+                raise Problem(
+                    413,
+                    f"A key holds up to {self._most_passages} passages. This file has "
+                    f"{len(texts)}, and {passages} are in use.",
+                )
+            document = db.execute(
+                "insert into documents (key_id, name, embedder, created) values (?,?,?,?)",
+                (key_id, name, models.embedder.name, time.time()),
+            ).lastrowid
+            db.executemany(
+                "insert into passages (document_id, text, vector, is_order) values (?,?,?,?)",
+                [
+                    (document, text, vector.astype("float32").tobytes(), bool(order))
+                    for text, vector, order in zip(texts, vectors, orders, strict=True)
+                ],
+            )
+            self._changed(db, key_id, "replaced" if replaced else "added", name)
+        return {"id": document, "name": name, "passages": len(texts), "orders": sum(orders)}
+
+    def delete(self, key_id: str, document: int) -> bool:
+        with self._db.lock, self._db.open() as db:
+            row = db.execute(
+                "delete from documents where key_id=? and id=? returning name", (key_id, document)
+            ).fetchone()
+            if row:
+                self._changed(db, key_id, "deleted", row["name"])
+        return bool(row)
+
+    def trust(self, key_id: str, document: int) -> bool:
+        """The owner has read the passages that looked like orders, and wants them searched."""
+        with self._db.lock, self._db.open() as db:
+            row = db.execute(
+                "update documents set trusted=1 where key_id=? and id=? returning name",
+                (key_id, document),
+            ).fetchone()
+            if row:
+                self._changed(db, key_id, "trusted", row["name"])
+        return bool(row)
+
+    def _changed(self, db, key_id: str, action: str, name: str) -> None:
+        db.execute(
+            "insert into changes (key_id, at, action, name) values (?,?,?,?)",
+            (key_id, time.time(), action, name),
+        )
+        self.forget(key_id)
+
+    def forget(self, key_id: str) -> None:
+        """The next question reads the library from the database again."""
+        with self._db.lock:
+            self._open.pop(key_id, None)
+
+    def all(self, key_id: str) -> list[dict]:
+        return self._db.all(
+            "select documents.id, name, created, trusted, count(*) as passages, "
+            "sum(is_order) as orders from documents join passages on document_id=documents.id "
+            "where key_id=? group by documents.id order by documents.id",
+            key_id,
+        )
+
+    def orders(self, key_id: str, document: int) -> list[str]:
+        rows = self._db.all(
+            "select text from passages join documents on documents.id=document_id "
+            "where key_id=? and document_id=? and is_order=1",
+            *(key_id, document),
+        )
+        return [row["text"] for row in rows]
+
+    def changes(self, key_id: str) -> list[dict]:
+        return self._db.all(
+            "select id, at, action, name from changes where key_id=? order by id desc limit 200",
+            key_id,
+        )
+
+    def state(self, key_id: str) -> int:
+        """A number that grows with every change, so a test run can say what it was made with."""
+        row = self._db.one("select max(id) as state from changes where key_id=?", key_id)
+        return row["state"] or 0
+
+    def library(self, key_id: str, embedder_name: str) -> Library:
+        with self._db.lock:
+            if key_id not in self._open:
+                self._open[key_id] = self._load(key_id, embedder_name)
+                if len(self._open) > OPEN_LIBRARIES:
+                    self._open.popitem(last=False)
+            self._open.move_to_end(key_id)
+            return self._open[key_id]
+
+    def _load(self, key_id: str, embedder_name: str) -> Library:
+        rows = self._db.all(
+            "select passages.id, name, embedder, text, vector from passages "
+            "join documents on documents.id=document_id "
+            "where key_id=? and (is_order=0 or trusted=1) order by passages.id",
+            key_id,
+        )
+        position = {row["id"]: i for i, row in enumerate(rows)}
+        links = self._db.all(
+            "select passage_id, source, target from links "
+            "join passages on passages.id=passage_id join documents on documents.id=document_id "
+            "where key_id=?",
+            key_id,
+        )
+        things = self._db.all("select id, name from things where key_id=?", key_id)
+        same_model = all(row["embedder"] == embedder_name for row in rows)
+        vectors = [np.frombuffer(row["vector"], dtype="float32") for row in rows]
+        return Library(
+            documents=[row["name"] for row in rows],
+            texts=[row["text"] for row in rows],
+            vectors=np.array(vectors) if same_model else None,
+            words=WordIndex([searchable(row["name"], row["text"]) for row in rows]),
+            graph=Graph(
+                {thing["id"]: thing["name"] for thing in things},
+                [
+                    (link["source"], link["target"], position[link["passage_id"]])
+                    for link in links
+                    if link["passage_id"] in position
+                ],
+            ),
+        )
+
+
+def searchable(name: str, text: str) -> str:
+    """The file name often says what a passage is about, so both searches see it too."""
+    return f"{Path(name).stem}. {text}"
