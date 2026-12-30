@@ -1,0 +1,62 @@
+name: Readers
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency: readers
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        reader: [qwen3-4b]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+        include:
+          - { reader: xlm-r-base, shard: 0 }
+          - { reader: xlm-r-large, shard: 0 }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -e .
+      - run: gh run download "$(gh run list -w Evals -s success -L 1 --json databaseId --jq '.[0].databaseId')" -n scores -D scores
+      - if: startsWith(matrix.reader, 'qwen')
+        run: |
+          url=$(gh api 'repos/ggml-org/llama.cpp/releases?per_page=30' --jq '[.[].assets[] | select(.name | test("ubuntu.*x64") and (test("vulkan|cuda|rocm|sycl|openvino|hip") | not)) | .browser_download_url][0]')
+          echo "$url" && test -n "$url" && mkdir llama && curl -sSL --output-dir llama -O "$url"
+          (cd llama && for f in *; do case "$f" in *.zip) unzip -q "$f";; *) tar xf "$f";; esac; done)
+          server=$(find llama -name llama-server -type f | head -1) && chmod +x "$server"
+          curl -sSLo model.gguf https://huggingface.co/Qwen/Qwen3-4B-GGUF/resolve/main/Qwen3-4B-Q4_K_M.gguf
+          LD_LIBRARY_PATH=$(dirname "$server") nohup "$server" -m model.gguf -c 8192 -np 1 --jinja --host 127.0.0.1 --port 8080 > server.log 2>&1 &
+          for i in $(seq 90); do curl -sf http://127.0.0.1:8080/health && exit 0; sleep 2; done; tail -30 server.log; exit 1
+      - run: python -m evals.readers scores/scores.jsonl --reader ${{ matrix.reader }} --shard ${{ matrix.shard }} --shards ${{ startsWith(matrix.reader, 'qwen') && 14 || 1 }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: read-${{ matrix.reader }}-${{ matrix.shard }}
+          path: read.jsonl
+  report:
+    needs: read
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy bm25s
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: read-*
+          path: parts
+      - run: cat parts/*/read.jsonl > read.jsonl && python -m evals.readers read.jsonl | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reads
+          path: read.jsonl

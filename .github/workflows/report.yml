@@ -1,0 +1,22 @@
+name: Report
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  report:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy bm25s
+      - run: |
+          run=$(gh run list -w Evals -s success -L 1 --json databaseId --jq '.[0].databaseId')
+          gh run download "$run" -n scores -D scores
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: python -m evals.report scores/scores.jsonl | tee -a "$GITHUB_STEP_SUMMARY"
