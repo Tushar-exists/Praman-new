@@ -73,7 +73,7 @@ def mcp(client):
     def call(key, method, **params):
         body = {"jsonrpc": "2.0", "id": 1, "method": method, "params": params}
         headers = {"Accept": "application/json, text/event-stream"} | key
-        return client.post("/mcp/", json=body, headers=headers)
+        return client.post("/mcp", json=body, headers=headers)
 
     return call
 
@@ -111,3 +111,13 @@ def test_the_site_never_serves_files_from_outside(server, tmp_path):
     assert client.get("/any/page").text == "the page"
     assert client.get("/%2e%2e/secret.txt").text == "the page"
     assert client.get("/v1/nothing").status_code == 404
+
+
+def test_mcp_works_next_to_the_site(server, tmp_path):
+    """The page that answers every other address once took /mcp away from AI tools."""
+    (tmp_path / "site" / "assets").mkdir(parents=True)
+    (tmp_path / "site" / "index.html").write_text("<p>The site</p>")
+    with server() as client:
+        assert "The site" in client.get("/app/evals").text
+        for address in ("/mcp", "/mcp/"):
+            assert client.post(address, json={}, follow_redirects=False).status_code == 401

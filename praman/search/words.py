@@ -28,6 +28,12 @@ def tokens(text: str) -> list[str]:
     return found
 
 
+def holds(text: str, part: str) -> bool:
+    """True when the words of `part` stand in `text`, in the same order."""
+    whole, piece = f" {' '.join(tokens(text))} ", " ".join(tokens(part))
+    return bool(piece) and f" {piece} " in whole
+
+
 class WordIndex:
     def __init__(self, texts: list[str]):
         words = [tokens(t) for t in texts]

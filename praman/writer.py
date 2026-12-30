@@ -8,7 +8,7 @@ import httpx
 from pydantic import BaseModel, SecretStr
 
 from .problem import Problem
-from .search.words import tokens
+from .search.words import holds, tokens
 
 PROVIDERS = {  # all but Anthropic share the OpenAI format
     "openai": "https://api.openai.com/v1",
@@ -76,12 +76,6 @@ class Writer:
         if reply.is_error:
             raise Problem(502, f"The language model answered with error {reply.status_code}.")
         return reply.json()
-
-
-def holds(text: str, part: str) -> bool:
-    """True when the words of `part` stand in `text`, in the same order."""
-    whole, piece = f" {' '.join(tokens(text))} ", " ".join(tokens(part))
-    return bool(piece) and f" {piece} " in whole
 
 
 # Test questions

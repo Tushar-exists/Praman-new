@@ -7,7 +7,9 @@ from pathlib import Path
 from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.routing import Route
 
+from . import sample
 from .config import Config
 from .engine import Engine
 from .mcp_server import McpApp
@@ -48,6 +50,11 @@ def create_app(engine: Engine) -> FastAPI:
             "providers": [*PROVIDERS, *(["own"] if config.model_url else [])],
         }
 
+    @app.get("/v1/sample", tags=["Server"])
+    def show_sample():
+        """The key of the sample project, and what the home page draws."""
+        return sample.picture()
+
     @app.get("/health", tags=["Server"])
     def health():
         return {"status": "ok"}
@@ -57,7 +64,7 @@ def create_app(engine: Engine) -> FastAPI:
         text = LLMS_TXT.read_text(encoding="utf-8")
         return PlainTextResponse(text.replace("PRAMAN_URL", str(request.base_url).rstrip("/")))
 
-    app.mount("/mcp", mcp)
+    app.router.routes.extend([Route("/mcp", mcp), Route("/mcp/", mcp)])
     if config.site.exists():
         _add_site(app, config.site)
     return app
@@ -80,4 +87,6 @@ def app_from_env() -> FastAPI:
     logging.basicConfig(level=logging.INFO)
     logging.getLogger("httpx").setLevel(logging.WARNING)
     config = Config.from_env()
-    return create_app(Engine(config, Store(config), Models.load()))
+    engine = Engine(config, Store(config), Models.load())
+    sample.install(engine)
+    return create_app(engine)

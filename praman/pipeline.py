@@ -32,6 +32,7 @@ class Result:
     best_source: int = 0  # the position in `sources` that it was read from
     reader_score: float | None = None
     sources: list[Source] = field(default_factory=list)
+    lists: dict[str, list[int]] = field(default_factory=dict)  # passages after each step, in order
     timings_ms: dict[str, float] = field(default_factory=dict)  # one entry for each step that ran
     skipped: dict[str, str] = field(default_factory=dict)  # switched on, but not run, and why
 
@@ -47,6 +48,7 @@ def ask(question: str, library: Library, settings: Settings, models: Models) -> 
     "nothing_found": the searches found no passage. "no_proof": no passage held a good answer."""
     result = Result()
     searches = _search(question, library, settings, models, result)
+    result.lists |= searches
     if not searches:
         result.reason = "search_skipped"
         return result
@@ -54,7 +56,7 @@ def ask(question: str, library: Library, settings: Settings, models: Models) -> 
     ranking = next(iter(searches.values()))
     if len(searches) > 1:
         with result.step("fuse"):
-            ranking = fuse(*searches.values())
+            ranking = result.lists["fuse"] = fuse(*searches.values())
     if not ranking:
         result.reason = "nothing_found"
         return result
@@ -62,12 +64,13 @@ def ask(question: str, library: Library, settings: Settings, models: Models) -> 
     if settings.rerank:
         ranking = _reorder(question, ranking, library, settings, models, result)
     best = ranking[:READ]
+    result.lists["final"] = best
     lists = searches | {"final": best}
     result.sources = [
         Source(
             library.documents[position],
             library.texts[position],
-            {name: found.index(position) + 1 for name, found in lists.items() if position in found},
+            {name: ranks.index(position) + 1 for name, ranks in lists.items() if position in ranks},
         )
         for position in best
     ]
@@ -104,6 +107,7 @@ def _reorder(question, ranking, library, settings, models, result) -> list[int]:
     with result.step("rerank"):
         first = ranking[: settings.compare]
         scored = rerank(question, first, library.texts, models.reranker)
+    result.lists["rerank"] = [position for position, _ in scored]
     if settings.second_look:
         if not is_weak(scored, settings.weak_below):
             result.skipped["second_look"] = "The first try was good enough."
@@ -112,6 +116,7 @@ def _reorder(question, ranking, library, settings, models, result) -> list[int]:
         else:
             with result.step("second_look"):
                 scored = look_again(question, ranking, scored, library.texts, models.reranker)
+            result.lists["second_look"] = [position for position, _ in scored]
     return [position for position, _ in scored]
 
 

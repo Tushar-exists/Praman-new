@@ -124,6 +124,7 @@ def test_the_limit_is_checked_on_the_other_half():
         ("Maria Lindqvist", "Lindqvist", True),
         ("नियम", "नियम", True),
         ("the harbour", "Maria Lindqvist", False),
+        ("Carnarvon, Australia, Manned Space Flight Network station", "Carnarvon, Australia", True),
     ],
 )
 def test_same_answer(answer, expected, right):

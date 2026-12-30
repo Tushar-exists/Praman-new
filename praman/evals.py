@@ -6,7 +6,7 @@ from dataclasses import dataclass
 
 from .models import Models
 from .pipeline import ask
-from .search.words import tokens
+from .search.words import holds, tokens
 from .settings import Settings
 
 OUTCOMES = ("right", "refused", "not_answered", "wrong")  # "refused" means rightly refused
@@ -29,12 +29,14 @@ class Attempt:
 
 
 def same(answer: str, expected: str) -> bool:
-    """At least half of the words are shared, as in the public benchmark (an F1 of 0.5), and every
-    number is the same: "20 days" shares half its words with "18 days"."""
+    """The answer holds the whole expected one, or they share at least half of their words, as in
+    the public benchmark (an F1 of 0.5). Every number must be the same: "20 days" shares half its
+    words with "18 days"."""
     ours, theirs = tokens(answer), tokens(expected)
     numbers = [{w for w in words if any(map(str.isdigit, w))} for words in (ours, theirs)]
     shared = sum(min(ours.count(w), theirs.count(w)) for w in set(theirs))
-    return numbers[0] == numbers[1] and shared > 0 and 4 * shared >= len(ours) + len(theirs)
+    alike = shared > 0 and 4 * shared >= len(ours) + len(theirs)
+    return numbers[0] == numbers[1] and (alike or holds(answer, expected))
 
 
 def judge(best: str | None, score: float | None, expected: str | None, answer_above: float) -> str:

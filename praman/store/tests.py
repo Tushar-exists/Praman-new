@@ -39,11 +39,13 @@ class Tests:
                 [(key_id, question) for question in questions],
             )
 
-    def save_run(self, key_id: str, version: int, state: int, attempts: list[Attempt]) -> int:
+    def save_run(
+        self, key_id: str, version: int, state: int, attempts: list[Attempt], at: float = 0
+    ) -> int:
         with self._db.open() as db:
             run = db.execute(
                 "insert into runs (key_id, version, documents_state, created) values (?,?,?,?)",
-                (key_id, version, state, time.time()),
+                (key_id, version, state, at or time.time()),
             ).lastrowid
             fields = list(asdict(attempts[0]))
             db.executemany(

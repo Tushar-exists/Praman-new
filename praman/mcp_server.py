@@ -59,4 +59,5 @@ class McpApp:
             message = "Send your Praman key as: Authorization: Bearer YOUR_KEY"
             await JSONResponse({"error": message}, 401)(scope, receive, send)
             return
-        await self._app(scope, receive, send)
+        # With or without a slash at the end, /mcp is the same address.
+        await self._app({**scope, "path": "/", "root_path": ""}, receive, send)

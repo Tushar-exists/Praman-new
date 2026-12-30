@@ -71,11 +71,17 @@ def models():
 
 
 @pytest.fixture
+def engine(tmp_path, models):
+    config = Config(data=tmp_path)
+    return Engine(config, Store(config), models)
+
+
+@pytest.fixture
 def server(tmp_path, models):
     """Starts a server on this test's data. Call it again for a restart."""
 
     def start(**config):
-        config = Config(data=tmp_path, site=tmp_path / "no-site", **config)
+        config = Config(data=tmp_path, site=tmp_path / "site", **config)
         return TestClient(create_app(Engine(config, Store(config), models)))
 
     return start

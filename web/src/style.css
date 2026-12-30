@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Geist Variable", system-ui, "Noto Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-ink: #0c0c0d;
+  --color-soft: #5f5f66;
+  --color-line: #e5e5e8;
+  --color-wash: #fafafa;
+  --color-alarm: #b42318;
+  --color-proof: #ffe14d; /* only for words that prove an answer */
+}
+
+@layer base {
+  html {
+    color: var(--color-ink);
+    background: white;
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+  button,
+  select,
+  summary {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+  /* Tight letters suit Latin headlines. In other scripts they would touch. */
+  :lang(en) :is(h1, h2) {
+    letter-spacing: -0.035em;
+  }
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+  mark {
+    color: inherit;
+    background: var(--color-proof);
+    border-radius: 2px;
+    padding: 0.08em 0.12em;
+    box-decoration-break: clone;
+  }
+  dialog {
+    margin: auto;
+    max-width: calc(100vw - 2rem);
+    max-height: calc(100dvh - 2rem);
+  }
+  dialog:focus-visible {
+    outline: none;
+  }
+  dialog::backdrop {
+    background: rgb(12 12 13 / 0.35);
+  }
+}
+
+@layer utilities {
+  .enter {
+    animation: enter 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .sweep mark {
+    background: linear-gradient(var(--color-proof), var(--color-proof)) no-repeat 0 / 0% 100%;
+    animation: sweep 0.55s 0.15s ease-out forwards;
+  }
+  .waiting {
+    animation: waiting 1.4s ease-in-out infinite;
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes sweep {
+  to {
+    background-size: 100% 100%;
+  }
+}
+@keyframes waiting {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

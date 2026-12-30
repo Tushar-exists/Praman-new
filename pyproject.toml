@@ -25,9 +25,18 @@ dev = ["httpx>=0.27", "pytest>=8", "ruff>=0.6"]
 requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
+# Everything runs on a CPU. Without this, Linux would also download 3 GB of GPU libraries.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu", marker = "sys_platform == 'linux'" }
+
 [tool.setuptools]
-packages = ["praman", "praman.routes", "praman.search", "praman.store"]
-package-data = { praman = ["llms.txt", "orders.npz"] }
+packages = ["praman", "praman.routes", "praman.sample", "praman.search", "praman.store"]
+package-data = { praman = ["llms.txt", "orders.npz", "sample/*.md", "sample/*.json"] }
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
