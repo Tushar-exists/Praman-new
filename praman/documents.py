@@ -5,6 +5,7 @@ import re
 
 from .problem import Problem
 from .search.words import SPACELESS
+from .word_file import read_word
 
 WORDS = 110  # in a passage: short enough for the models to read whole
 
@@ -12,6 +13,9 @@ _MARKUP = re.compile(r"^ {0,3}(?:#{1,6}|[-*>]) +|\*\*", re.MULTILINE)
 _LINE_BREAK = re.compile(rf"(?<=[{SPACELESS}])[ \t]*\n\s*(?=[{SPACELESS}])")
 _SENTENCE_END = re.compile(r"\n|(?<=[.!?।॥؟۔።])\s+|(?<=[。！？])|$")
 _UNIT = re.compile(rf"[{SPACELESS}]|[^\s{SPACELESS}]{{1,40}}")
+
+WRONG_KIND = "Use a PDF, Word (.docx), or a text or Markdown file saved as UTF-8."
+EMPTY = "There is no text in this file."
 
 
 class Unreadable(Problem):
@@ -25,14 +29,22 @@ def read(raw: bytes) -> str:
         if not text.strip():
             raise Unreadable("This PDF holds only pictures of text. Try one with real text.")
         return text
+    if raw.startswith(b"PK"):
+        try:
+            text = read_word(raw)
+        except Exception as error:  # some other zip, or a damaged file
+            raise Unreadable(WRONG_KIND) from error
+        if not text:
+            raise Unreadable(EMPTY)
+        return text
     try:
         text = raw.decode("utf-8-sig")
     except UnicodeDecodeError as error:
-        raise Unreadable("Use a PDF, or a text or Markdown file saved as UTF-8.") from error
+        raise Unreadable(WRONG_KIND) from error
     if "\0" in text:
-        raise Unreadable("Use a PDF, or a text or Markdown file saved as UTF-8.")
+        raise Unreadable(WRONG_KIND)
     if not text.strip():
-        raise Unreadable("There is no text in this file.")
+        raise Unreadable(EMPTY)
     return _MARKUP.sub("", text)
 
 

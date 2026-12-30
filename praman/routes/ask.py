@@ -1,4 +1,4 @@
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import APIRouter
 from pydantic import BaseModel, StringConstraints
@@ -13,11 +13,42 @@ class Ask(BaseModel):
     question: Question
 
 
+class Proof(BaseModel):
+    source: int  # counts from 1 in sources
+    before: str
+    after: str
+
+
+class Source(BaseModel):
+    document: str
+    text: str
+    ranks: dict[str, int]  # the place in each search that found it
+
+
+class HeldBack(BaseModel):
+    id: int
+    document: str
+    passages: int
+
+
+class Reply(BaseModel):
+    status: Literal["answered", "refused"]
+    answer: str | None
+    reason: Literal["no_proof", "nothing_found", "search_skipped"] | None
+    proof: Proof | None
+    sources: list[Source]
+    version: int
+    timings_ms: dict[str, float]
+    skipped: dict[str, str]
+    held_back: list[HeldBack]  # passages that may hold orders for the AI, and were not searched
+    id: str | None = None
+
+
 def routes(engine: Engine) -> APIRouter:
     api = APIRouter(tags=["Ask"])
 
     @api.post("/ask")
-    def ask(body: Ask, key: Key, visitor: Visitor):
+    def ask(body: Ask, key: Key, visitor: Visitor) -> Reply:
         """The exact words that answer the question, with their source, or "refused"."""
         return engine.ask(key, body.question, visitor)
 

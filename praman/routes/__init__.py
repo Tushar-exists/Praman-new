@@ -3,16 +3,21 @@
 from typing import Annotated
 
 from fastapi import Depends, Request
+from fastapi.security import HTTPAuthorizationCredentials as Sent
+from fastapi.security import HTTPBearer
 
 from ..problem import Problem
+
+# Shows "Authorize" at /docs. Without a key, signed_in gives the clearer error.
+BEARER = HTTPBearer(auto_error=False, description="Your Praman key, such as pk_...")
 
 
 def visitor(request: Request) -> str:
     return request.client.host if request.client else ""
 
 
-def signed_in(request: Request) -> dict:
-    secret = request.headers.get("authorization", "").removeprefix("Bearer ").strip()
+def signed_in(request: Request, sent: Annotated[Sent | None, Depends(BEARER)]) -> dict:
+    secret = sent.credentials.strip() if sent else ""
     key = request.app.state.engine.store.keys.find(secret)
     if not key:
         raise Problem(401, "This key is not known. Send it as: Authorization: Bearer YOUR_KEY")

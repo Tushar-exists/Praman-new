@@ -3,7 +3,7 @@
 import logging
 import time
 
-from . import evals, pipeline
+from . import evals, orders, pipeline
 from .config import Config
 from .documents import read, split
 from .jobs import Job, Jobs
@@ -85,7 +85,8 @@ class Engine:
         most = self.config.passages
         if len(texts) > most:  # said before the slow part, not after it
             raise Problem(413, f"This file has {len(texts)} passages. A key holds up to {most}.")
-        added = self.store.documents.add(key_id, name, texts, self.models)
+        texts, held_back = orders.separate(texts, self.models.is_order)
+        added = self.store.documents.add(key_id, name, texts, held_back, self.models.embedder)
         return added | {"seconds": round(time.perf_counter() - started, 1)}
 
     def library(self, key_id: str):
@@ -98,6 +99,7 @@ class Engine:
         library = self._library_with_text(key["id"])
         version, settings = self.store.keys.active(key["id"])
         reply = self._reply(pipeline.ask(question, library, settings, self.models), version)
+        reply["held_back"] = self.store.documents.held_back(key["id"])
         if not key["read_only"]:
             reply["id"] = self.store.requests.add(key["id"], question, reply, self.models.names)
         # Never the question, the answer or the key.

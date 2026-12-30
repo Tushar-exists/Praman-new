@@ -20,7 +20,9 @@ def routes(engine: Engine) -> APIRouter:
 
     @api.post("/documents", status_code=201)
     async def upload_document(request: Request, name: str, key: Owner):
-        """The body is the file itself: PDF, text or Markdown. The same name replaces a file."""
+        """The body is the file itself: PDF, Word (.docx), text or Markdown.
+
+        The same name replaces a file."""
         name = re.sub(r"\s+", " ", name).strip()[:120]
         if not name:
             raise Problem(422, "Give the file a name.")

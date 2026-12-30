@@ -7,7 +7,6 @@ from pathlib import Path
 import numpy as np
 
 from ..library import Library
-from ..models import Models
 from ..problem import Problem
 from ..search.graph import Graph
 from ..search.words import WordIndex
@@ -21,11 +20,12 @@ class Documents:
         self._db, self._most_files, self._most_passages = db, most_files, most_passages
         self._open: OrderedDict[str, Library] = OrderedDict()
 
-    def add(self, key_id: str, name: str, texts: list[str], models: Models) -> dict:
+    def add(
+        self, key_id: str, name: str, texts: list[str], held_back: list[bool], embedder
+    ) -> dict:
         """Replaces the document of the same name, if there is one."""
         # The slow part comes first, so that nobody waits for the lock while a model works.
-        vectors = models.embedder.passages([searchable(name, text) for text in texts])
-        orders = models.is_order(texts)
+        vectors = embedder.passages([searchable(name, text) for text in texts])
         with self._db.lock, self._db.open() as db:
             mine = (key_id, name)
             replaced = db.execute("delete from documents where key_id=? and name=?", mine).rowcount
@@ -44,17 +44,17 @@ class Documents:
                 )
             document = db.execute(
                 "insert into documents (key_id, name, embedder, created) values (?,?,?,?)",
-                (key_id, name, models.embedder.name, time.time()),
+                (key_id, name, embedder.name, time.time()),
             ).lastrowid
             db.executemany(
                 "insert into passages (document_id, text, vector, is_order) values (?,?,?,?)",
                 [
                     (document, text, vector.astype("float32").tobytes(), bool(order))
-                    for text, vector, order in zip(texts, vectors, orders, strict=True)
+                    for text, vector, order in zip(texts, vectors, held_back, strict=True)
                 ],
             )
             self._changed(db, key_id, "replaced" if replaced else "added", name)
-        return {"id": document, "name": name, "passages": len(texts), "orders": sum(orders)}
+        return {"id": document, "name": name, "passages": len(texts), "orders": sum(held_back)}
 
     def delete(self, key_id: str, document: int) -> bool:
         with self._db.lock, self._db.open() as db:
@@ -103,6 +103,15 @@ class Documents:
             *(key_id, document),
         )
         return [row["text"] for row in rows]
+
+    def held_back(self, key_id: str) -> list[dict]:
+        """Which documents have passages that no search sees, so that a refusal can say so."""
+        return self._db.all(
+            "select documents.id, name as document, count(*) as passages from documents "
+            "join passages on document_id=documents.id "
+            "where key_id=? and is_order=1 and trusted=0 group by documents.id",
+            key_id,
+        )
 
     def changes(self, key_id: str) -> list[dict]:
         return self._db.all(
