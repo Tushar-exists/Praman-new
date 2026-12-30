@@ -1,44 +1,44 @@
 import { useMemo } from "react";
 import type { Graph } from "../api";
 
-const WIDTH = 760;
-const HEIGHT = 560;
+const WIDTH = 1000;
+const HEIGHT = 680;
+const ROUNDS = 320;
 
 type Spot = { id: number; name: string; links: number; x: number; y: number };
 
-/** A small force layout: links pull, things push each other away, and all drift to the middle. */
+/** A small force layout: links pull their two ends together, all things push each other away, and
+ * everything drifts to the middle. It never starts at random, so a graph always looks the same. */
 function place({ things, links }: Graph["shown"]): Map<number, Spot> {
-  // Starting on a spiral, and never at random, gives the same picture for the same graph.
-  const spots = things.map((thing, i): Spot => {
-    const [angle, far] = [i * 2.4, 14 * Math.sqrt(i + 0.5)];
-    return { ...thing, x: Math.cos(angle) * far, y: Math.sin(angle) * far };
-  });
+  const joined = new Set(links.flatMap(({ source, target }) => [source, target]));
+  const spots = things
+    .filter((thing) => joined.has(thing.id) || links.length === 0)
+    .map((thing, i): Spot => {
+      const [angle, far] = [i * 2.4, 18 * Math.sqrt(i + 0.5)];
+      return { ...thing, x: Math.cos(angle) * far, y: Math.sin(angle) * far };
+    });
   const found = new Map(spots.map((spot) => [spot.id, spot]));
-  const room = Math.sqrt((WIDTH * HEIGHT) / Math.max(1, spots.length)) * 0.75;
-  for (let round = 0; round < 220; round++) {
-    const heat = 14 * (1 - round / 220);
-    const push = new Map(spots.map((spot) => [spot, { x: -spot.x * 0.04, y: -spot.y * 0.06 }]));
+  for (let round = 0; round < ROUNDS; round++) {
+    const heat = 16 * (1 - round / ROUNDS) ** 1.4;
+    const push = new Map(spots.map((spot) => [spot, { x: -spot.x * 0.05, y: -spot.y * 0.075 }]));
     for (const [i, a] of spots.entries()) {
       for (const b of spots.slice(i + 1)) {
         const [x, y] = [a.x - b.x, a.y - b.y];
-        const far = Math.max(1, x * x + y * y);
-        const force = (room * room) / far;
-        push.get(a)!.x += x * force * 0.05;
-        push.get(a)!.y += y * force * 0.05;
-        push.get(b)!.x -= x * force * 0.05;
-        push.get(b)!.y -= y * force * 0.05;
+        const force = 900 / Math.max(30, x * x + y * y);
+        push.get(a)!.x += x * force;
+        push.get(a)!.y += y * force;
+        push.get(b)!.x -= x * force;
+        push.get(b)!.y -= y * force;
       }
     }
     for (const { source, target } of links) {
       const [a, b] = [found.get(source)!, found.get(target)!];
-      const pull = Math.hypot(a.x - b.x, a.y - b.y) / (room * 14);
-      for (const [from, to] of [
-        [a, b],
-        [b, a],
-      ]) {
-        push.get(from)!.x += (to.x - from.x) * pull;
-        push.get(from)!.y += (to.y - from.y) * pull;
-      }
+      const far = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+      const pull = ((far - 42) / far) * 0.35;
+      push.get(a)!.x += (b.x - a.x) * pull;
+      push.get(a)!.y += (b.y - a.y) * pull;
+      push.get(b)!.x += (a.x - b.x) * pull;
+      push.get(b)!.y += (a.y - b.y) * pull;
     }
     for (const [spot, { x, y }] of push) {
       const far = Math.hypot(x, y) || 1;
@@ -46,83 +46,111 @@ function place({ things, links }: Graph["shown"]): Map<number, Spot> {
       spot.y += (y / far) * Math.min(far, heat);
     }
   }
-  const reachX = Math.max(1, ...spots.map((spot) => Math.abs(spot.x)));
-  const reachY = Math.max(1, ...spots.map((spot) => Math.abs(spot.y)));
-  for (const spot of spots) {
-    spot.x = WIDTH / 2 + (spot.x / reachX) * (WIDTH / 2 - 60);
-    spot.y = HEIGHT / 2 + (spot.y / reachY) * (HEIGHT / 2 - 30);
-  }
+  fit(spots);
   return found;
+}
+
+/** Fills the picture, and keeps the shape. */
+function fit(spots: Spot[]): void {
+  const [xs, ys] = [spots.map((spot) => spot.x), spots.map((spot) => spot.y)];
+  const [left, right, top, bottom] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+  const scale = Math.min((WIDTH - 180) / (right - left || 1), (HEIGHT - 110) / (bottom - top || 1), 3);
+  for (const spot of spots) {
+    spot.x = WIDTH / 2 + (spot.x - (left + right) / 2) * scale;
+    spot.y = HEIGHT / 2 + 14 + (spot.y - (top + bottom) / 2) * scale;
+  }
+}
+
+const short = (name: string) => (name.length > 26 ? `${name.slice(0, 25)}…` : name);
+const size = (spot: Spot) => 3.5 + Math.min(8, Math.sqrt(spot.links) * 1.6);
+
+/** Names the best connected things first, and leaves out a name that would cover another one. */
+function named(spots: Spot[], always: Set<number>): Spot[] {
+  const taken: [number, number, number, number][] = [];
+  return [...spots]
+    .sort((a, b) => Number(always.has(b.id)) - Number(always.has(a.id)) || b.links - a.links)
+    .filter((spot) => {
+      const half = short(spot.name).length * 3.3 + 5;
+      const y = spot.y - size(spot) - 9;
+      const box = [spot.x - half, y - 9, spot.x + half, y + 7] as [number, number, number, number];
+      const free = taken.every(([l, t, r, b]) => box[2] < l || box[0] > r || box[3] < t || box[1] > b);
+      if (free) taken.push(box);
+      return free;
+    });
 }
 
 export function GraphPicture(props: Graph["shown"] & { chosen?: number; choose: (id: number) => void }) {
   const { things, links, chosen } = props;
   const spots = useMemo(() => place({ things, links }), [things, links]);
-  const near = new Set(
-    links.flatMap(({ source, target }) => (source === chosen || target === chosen ? [source, target] : [])),
+  const near = useMemo(
+    () =>
+      new Set(links.flatMap(({ source, target }) => (source === chosen || target === chosen ? [source, target] : []))),
+    [links, chosen],
   );
-  const named = new Set([...spots.keys()].slice(0, 22)); // the best connected ones come first
+  const active = chosen !== undefined && spots.has(chosen);
+  const labels = named([...spots.values()], near).filter((spot) => !active || near.has(spot.id));
   return (
-    <svg
-      viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-      role="group"
-      aria-label="The knowledge graph"
-      className="w-full rounded-xl border border-line"
-    >
+    <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} role="group" aria-label="The knowledge graph" className="w-full">
       {links.map(({ source, relation, target }) => {
         const [a, b] = [spots.get(source)!, spots.get(target)!];
         const on = source === chosen || target === chosen;
+        const [bendX, bendY] = [(a.x + b.x) / 2 + (b.y - a.y) * 0.08, (a.y + b.y) / 2 - (b.x - a.x) * 0.08];
         return (
-          <line
+          <path
             key={`${source} ${relation} ${target}`}
-            x1={a.x}
-            y1={a.y}
-            x2={b.x}
-            y2={b.y}
-            className={on ? "stroke-ink" : "stroke-ink/15"}
+            d={`M${a.x} ${a.y}Q${bendX} ${bendY} ${b.x} ${b.y}`}
+            fill="none"
+            strokeWidth={on ? 1.5 : 1}
+            className={`transition-[stroke] duration-200 ${on ? "stroke-ink" : active ? "stroke-ink/6" : "stroke-ink/16"}`}
           />
         );
       })}
-      {[...spots.values()].map(({ id, name, x, y, links: size }) => {
-        const strong = id === chosen || near.has(id);
+      {[...spots.values()].map((spot) => {
+        const on = !active || near.has(spot.id) || spot.id === chosen;
         return (
           <g
-            key={id}
+            key={spot.id}
             role="button"
             tabIndex={0}
-            aria-label={`${name}, ${size} links`}
-            aria-pressed={id === chosen}
-            onClick={() => props.choose(id)}
+            aria-label={`${spot.name}, ${spot.links} links`}
+            aria-pressed={spot.id === chosen}
+            onClick={() => props.choose(spot.id)}
             onKeyDown={(event) => {
               if (event.key !== "Enter" && event.key !== " ") return;
               event.preventDefault();
-              props.choose(id);
+              props.choose(spot.id);
             }}
-            className={`cursor-pointer ${chosen && !strong ? "opacity-35" : ""}`}
+            className="group cursor-pointer"
           >
-            <circle cx={x} cy={y} r={14} fill="transparent" />
+            <title>{spot.name}</title>
+            <circle cx={spot.x} cy={spot.y} r={15} fill="transparent" />
             <circle
-              cx={x}
-              cy={y}
-              r={3 + Math.min(7, Math.sqrt(size) * 1.5)}
-              className={strong ? "fill-ink" : "fill-white stroke-ink/60"}
-              strokeWidth={1.5}
+              cx={spot.x}
+              cy={spot.y}
+              r={size(spot) + (spot.id === chosen ? 2 : 0)}
+              strokeWidth={2}
+              className={`stroke-white transition-[fill] duration-200 group-hover:fill-ink ${
+                spot.id === chosen ? "fill-ink" : on ? "fill-ink/70" : "fill-ink/12"
+              }`}
             />
-            {(named.has(id) || strong) && (
-              <text
-                x={x}
-                y={y - 12}
-                textAnchor="middle"
-                className="fill-ink stroke-white text-[11px] font-medium"
-                strokeWidth={4}
-                paintOrder="stroke"
-              >
-                {name.length > 28 ? `${name.slice(0, 27)}…` : name}
-              </text>
-            )}
           </g>
         );
       })}
+      <g aria-hidden className="pointer-events-none">
+        {labels.map((spot) => (
+          <text
+            key={spot.id}
+            x={spot.x}
+            y={spot.y - size(spot) - 6}
+            textAnchor="middle"
+            strokeWidth={4}
+            paintOrder="stroke"
+            className={`stroke-white text-[12px] ${spot.links > 7 || near.has(spot.id) ? "fill-ink font-semibold" : "fill-ink/60 font-medium"}`}
+          >
+            {short(spot.name)}
+          </text>
+        ))}
+      </g>
     </svg>
   );
 }

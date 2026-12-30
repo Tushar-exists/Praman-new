@@ -1,13 +1,13 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { ReactNode } from "react";
 import type { Runs, Sample } from "../api";
-import { ScoreBar } from "../dashboard/ScoreBar";
 import { useData } from "../data";
 import { SAMPLE } from "../keys";
 import { to } from "../router";
 import { Code, look, Ready } from "../ui/basics";
 import { Connect } from "../ui/Connect";
 import { Logo } from "../ui/Logo";
+import { RunScore } from "../ui/Score";
 import { Demo } from "./Demo";
 import { Clip, WatchFilm } from "./Film";
 import { Questions } from "./Questions";
@@ -180,7 +180,7 @@ function SampleScore() {
         return (
           first && (
             <>
-              <ScoreBar run={first} />
+              <RunScore secret={SAMPLE.secret} run={first} />
               <p className="mt-5 text-sm">
                 <SampleLink path="/app/evals">
                   See every question <ArrowRight className="size-4" aria-hidden />

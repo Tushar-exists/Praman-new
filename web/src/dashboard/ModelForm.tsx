@@ -1,7 +1,7 @@
 import { type FormEvent, useEffect, useState } from "react";
 import { type About, call, type ModelChoice } from "../api";
 import { useAction, useData } from "../data";
-import { Alarm, Button, FIELD, Label } from "../ui/basics";
+import { Alarm, Button, FIELD, Label, Select } from "../ui/basics";
 import { useProject } from "./Shell";
 
 const NAMES: Record<string, string> = {
@@ -50,17 +50,13 @@ export function ModelForm({ action, path, done }: { action: string; path: string
       }}
     >
       <Label text="Provider">
-        <select
-          value={choice.provider}
-          onChange={(event) => change({ provider: event.target.value })}
-          className={`${FIELD} h-10`}
-        >
+        <Select value={choice.provider} onChange={(event) => change({ provider: event.target.value })}>
           {providers.map((name) => (
             <option key={name} value={name}>
               {NAMES[name] ?? name}
             </option>
           ))}
-        </select>
+        </Select>
       </Label>
       {choice.provider !== "own" && (
         <Label
@@ -79,16 +75,11 @@ export function ModelForm({ action, path, done }: { action: string; path: string
       )}
       {models && (
         <Label text="Model" hint="A small, cheap model is usually enough.">
-          <select
-            required
-            value={choice.model}
-            onChange={(event) => change({ model: event.target.value })}
-            className={`${FIELD} h-10`}
-          >
+          <Select required value={choice.model} onChange={(event) => change({ model: event.target.value })}>
             {models.map((name) => (
               <option key={name}>{name}</option>
             ))}
-          </select>
+          </Select>
         </Label>
       )}
       <Alarm>{loading.error ?? starting.error}</Alarm>

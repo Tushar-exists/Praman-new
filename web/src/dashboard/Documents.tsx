@@ -2,7 +2,7 @@ import { Trash2, TriangleAlert, Upload } from "lucide-react";
 import { type DragEvent, useRef, useState } from "react";
 import { type Change, call, type Doc } from "../api";
 import { useAction, useData } from "../data";
-import { Alarm, Button, Ready } from "../ui/basics";
+import { Alarm, Button, Panel, Ready } from "../ui/basics";
 import { count, when } from "../ui/text";
 import { useProject } from "./Shell";
 
@@ -14,34 +14,40 @@ export function Documents() {
   const changes = useData<Change[]>(secret, "/documents/changes");
   const reload = async () => void (await Promise.all([documents.reload(), changes.reload()]));
   return (
-    <div className="space-y-10">
-      {!readOnly && <Drop reload={reload} />}
-      <Ready from={documents}>
-        {(all) =>
-          all.length > 0 && (
-            <ul className="divide-y divide-line border-y border-line">
-              {all.map((one) => (
-                <Row key={one.id} document={one} reload={reload} />
-              ))}
-            </ul>
-          )
-        }
-      </Ready>
-      {Boolean(changes.data?.length) && (
-        <section>
-          <h2 className="mb-3 text-base font-semibold">Changes</h2>
-          <ul className="space-y-2 text-sm">
-            {changes.data!.map((change) => (
-              <li key={change.id} className="flex flex-wrap justify-between gap-x-6">
-                <span>
-                  <span className="text-soft">{SAY[change.action]}</span> {change.name}
-                </span>
-                <span className="text-[13px] text-soft">{when(change.at)}</span>
+    <div className="grid items-start gap-5 lg:grid-cols-[1fr_18rem]">
+      <div className="space-y-5">
+        {!readOnly && <Drop reload={reload} />}
+        <Ready from={documents}>
+          {(all) =>
+            all.length > 0 && (
+              <Panel title={count(all.length, "document")} flush>
+                <ul className="divide-y divide-ink/8">
+                  {all.map((one) => (
+                    <Row key={one.id} document={one} reload={reload} />
+                  ))}
+                </ul>
+              </Panel>
+            )
+          }
+        </Ready>
+      </div>
+      <Panel title="Changes">
+        {changes.data?.length ? (
+          <ol className="space-y-4 text-[13px]">
+            {changes.data.map((change) => (
+              <li key={change.id}>
+                <p className="break-words">
+                  <span className="text-soft">{SAY[change.action]}</span>{" "}
+                  <span className="font-medium">{change.name}</span>
+                </p>
+                <p className="mt-0.5 text-xs text-soft">{when(change.at)}</p>
               </li>
             ))}
-          </ul>
-        </section>
-      )}
+          </ol>
+        ) : (
+          <p className="text-[13px] text-soft">Every added, replaced or deleted document is listed here.</p>
+        )}
+      </Panel>
     </div>
   );
 }
@@ -85,7 +91,7 @@ function Drop({ reload }: { reload: () => Promise<void> }) {
         setOver(false);
         if (!busy) upload(event.dataTransfer.files);
       }}
-      className={`rounded-xl border border-dashed px-6 py-10 text-center transition-colors ${over ? "border-ink bg-wash" : "border-ink/20"}`}
+      className={`rounded-xl border border-dashed px-6 py-9 text-center transition-colors ${over ? "border-ink bg-white" : "border-ink/20 bg-white/50"}`}
     >
       <Button kind="main" busy={busy} onClick={() => input.current!.click()}>
         {!busy && <Upload className="size-4" aria-hidden />}
@@ -129,12 +135,13 @@ function Row({ document, reload }: { document: Doc; reload: () => Promise<void> 
       await reload();
     });
   return (
-    <li className="py-4 text-sm">
-      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-        <div className="min-w-0">
+    <li className="px-5 py-3.5 text-[13px]">
+      <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2">
+        <Kind name={document.name} />
+        <div className="min-w-0 flex-1">
           <p className="font-medium break-words">{document.name}</p>
-          <p className="text-[13px] text-soft">
-            {count(document.passages, "passage")}, {when(document.created)}
+          <p className="text-soft">
+            {count(document.passages, "passage")} · {when(document.created)}
           </p>
         </div>
         {!readOnly &&
@@ -156,6 +163,15 @@ function Row({ document, reload }: { document: Doc; reload: () => Promise<void> 
     </li>
   );
 }
+
+const Kind = ({ name }: { name: string }) => (
+  <span
+    aria-hidden
+    className="grid h-10 w-8 shrink-0 place-items-end rounded-[5px] border border-ink/15 bg-white p-1 font-mono text-[9px] leading-none font-medium text-soft"
+  >
+    {name.split(".").pop()!.slice(0, 3).toUpperCase()}
+  </span>
+);
 
 /** Passages that seem to be written for the AI, not for people. They stay out until allowed. */
 function Orders({ document, reload }: { document: Doc; reload: () => Promise<void> }) {

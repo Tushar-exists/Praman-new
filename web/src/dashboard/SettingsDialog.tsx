@@ -2,7 +2,7 @@ import { type ReactNode, useState } from "react";
 import { call, type Graph, type Limit, type Suggestion, type Switches, type Version } from "../api";
 import { useAction, useData } from "../data";
 import { go } from "../router";
-import { Alarm, Button, Dialog, Ready, Switch } from "../ui/basics";
+import { Alarm, Button, Dialog, Ready, Select, Switch } from "../ui/basics";
 import { inWords, time } from "../ui/text";
 import { useAfterJob } from "./jobs";
 import { useProject } from "./Shell";
@@ -25,7 +25,7 @@ export function SettingsDialog({ close }: { close: () => void }) {
   const { secret } = useProject();
   const versions = useData<Version[]>(secret, "/versions");
   return (
-    <Dialog title="Settings" size="wide" close={close}>
+    <Dialog title="Settings" size="side" close={close}>
       <Ready from={versions}>
         {(all) => <Form active={only(all.find((version) => version.active)!.settings)} close={close} />}
       </Ready>
@@ -56,7 +56,8 @@ function Form({ active, close }: { active: Switches; close: () => void }) {
   return (
     <div>
       {!readOnly && <Suggest use={(switches) => setNow({ ...only(switches), limit: null })} />}
-      <ul className="divide-y divide-line border-y border-line">
+      <Group name="Find" about="Two or more are joined by rank fusion." />
+      <ul className="rail">
         <Row
           name="Word search"
           about="Finds passages that share words with the question. Best for names, codes and numbers."
@@ -88,6 +89,9 @@ function Form({ active, close }: { active: Switches; close: () => void }) {
             ]}
           />
         </Row>
+      </ul>
+      <Group name="Put in order" about="Slower, and more often right." />
+      <ul className="rail">
         <Row
           name="Reranking"
           about="A second model reads the question with each passage, and puts the best ones first."
@@ -108,14 +112,18 @@ function Form({ active, close }: { active: Switches; close: () => void }) {
           set={(second_look) => set({ second_look })}
           blocked={now.rerank ? undefined : "Needs reranking."}
         />
-        <li className="py-4">
+      </ul>
+      <Group name="Answer" about="It quotes the document, or stays silent." />
+      <ul className="rail">
+        <li className="relative py-3.5 pl-8">
+          <Node on={now.limit !== null} />
           <fieldset>
             <legend className="text-sm font-medium">Limit on wrong answers</legend>
             <p className="mt-0.5 text-[13px] text-soft">
               Stays silent more often, so that at most this share of its answers is wrong. Praman accepts a limit
               only when your test proves it with 95% certainty.
             </p>
-            <div className="mt-3 grid gap-2 sm:grid-cols-4">
+            <div className="mt-3 grid grid-cols-4 gap-1 rounded-lg bg-ink/5 p-1">
               <LimitButton chosen={now.limit === null} choose={() => setNow({ ...now, limit: null })} name="Off" />
               {(limits.data ?? []).map((one) => {
                 const problem = readOnly ? "The sample can't be changed." : (untested ?? one.problem);
@@ -135,7 +143,7 @@ function Form({ active, close }: { active: Switches; close: () => void }) {
         </li>
       </ul>
       <Alarm>{limits.error ?? error}</Alarm>
-      <div className="mt-6 flex justify-end gap-2">
+      <div className="sticky bottom-0 -mx-6 -mb-6 mt-6 flex justify-end gap-2 border-t border-ink/8 bg-white/95 px-6 py-4 backdrop-blur">
         <Button onClick={close}>{readOnly ? "Close" : "Cancel"}</Button>
         {!readOnly && (
           <Button kind="main" busy={busy} disabled={same(now, active)} onClick={save}>
@@ -147,6 +155,21 @@ function Form({ active, close }: { active: Switches; close: () => void }) {
   );
 }
 
+const Group = ({ name, about }: { name: string; about: string }) => (
+  <div className="mt-6 mb-1 flex items-baseline gap-2.5">
+    <h3 className="text-[13px] font-semibold">{name}</h3>
+    <p className="text-[13px] text-soft">{about}</p>
+  </div>
+);
+
+/** A step on the line that runs through the sheet: filled when it is on. */
+const Node = ({ on }: { on: boolean }) => (
+  <span
+    aria-hidden
+    className={`absolute top-[1.1rem] left-0 size-[11px] rounded-full border-2 transition-colors duration-300 ${on ? "border-ink bg-ink" : "border-ink/25 bg-white"}`}
+  />
+);
+
 function Row(props: {
   name: string;
   about: string;
@@ -156,7 +179,8 @@ function Row(props: {
   children?: ReactNode;
 }) {
   return (
-    <li className="flex items-start justify-between gap-6 py-4">
+    <li className="relative flex items-start justify-between gap-6 py-3.5 pl-8">
+      <Node on={props.on} />
       <div className="min-w-0">
         <p className="text-sm font-medium">{props.name}</p>
         <p className="mt-0.5 text-[13px] text-soft">{props.about}</p>
@@ -177,17 +201,13 @@ function Choice<T extends number>(props: {
   return (
     <label className="flex items-center gap-2 text-[13px]">
       {props.label}
-      <select
-        value={props.value}
-        onChange={(event) => props.set(Number(event.target.value) as T)}
-        className="h-8 rounded-md border border-line bg-white px-2"
-      >
+      <Select value={props.value} onChange={(event) => props.set(Number(event.target.value) as T)}>
         {props.options.map(([value, text]) => (
           <option key={value} value={value}>
             {text}
           </option>
         ))}
-      </select>
+      </Select>
     </label>
   );
 }
@@ -199,7 +219,7 @@ function LimitButton(props: { name: string; chosen: boolean; choose: () => void;
       aria-pressed={props.chosen}
       disabled={Boolean(props.problem) && !props.chosen}
       onClick={props.choose}
-      className="h-9 rounded-lg border border-line text-sm font-medium transition-colors hover:border-ink/40 disabled:text-ink/35 disabled:hover:border-line aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white"
+      className="h-7 rounded-md text-[13px] font-medium text-soft transition-colors hover:text-ink disabled:text-ink/30 aria-pressed:bg-white aria-pressed:text-ink aria-pressed:shadow-lift"
     >
       {props.name}
     </button>
@@ -217,11 +237,8 @@ function LimitNote(props: { limits?: Limit[]; chosen: Switches["limit"]; unteste
     );
   }
   const reasons = props.untested ? [props.untested] : (props.limits ?? []).flatMap((one) => one.problem ?? []);
-  return [...new Set(reasons)].map((reason) => (
-    <p key={reason} className="mt-2 text-[13px] text-soft">
-      {reason}
-    </p>
-  ));
+  // The loosest limit is the first one within reach, so its reason helps most.
+  return reasons.length > 0 && <p className="mt-2 text-[13px] text-soft">{reasons.at(-1)}</p>;
 }
 
 /** Tries ready-made settings on half of the test questions, and fills in the best one. */
@@ -233,7 +250,7 @@ function Suggest({ use }: { use: (switches: Switches) => void }) {
   const results = suggestion.data?.results;
   const comparing = jobs.running?.kind === "suggestion";
   return (
-    <section className="mb-6 rounded-xl bg-wash p-4">
+    <section className="mb-7 rounded-xl border border-ink/8 bg-wash p-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="max-w-sm text-[13px] text-soft">
           {comparing

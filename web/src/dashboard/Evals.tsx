@@ -2,11 +2,12 @@ import { ArrowRight, Trash2 } from "lucide-react";
 import { type FormEvent, useState } from "react";
 import { type Attempt, call, type Outcome, type Question, type Run, type Runs } from "../api";
 import { useAction, useData } from "../data";
-import { Alarm, Button, Dialog, Empty, FIELD, Label, Ready, Tabs } from "../ui/basics";
+import { Alarm, Button, Chip, Dialog, Empty, FIELD, Label, Panel, Ready, Tabs } from "../ui/basics";
+import { Mark, SHADES } from "../ui/Cells";
+import { RunScore } from "../ui/Score";
 import { count, OUTCOMES, time, when } from "../ui/text";
 import { useAfterJob } from "./jobs";
 import { ModelForm } from "./ModelForm";
-import { ScoreBar, SHADES } from "./ScoreBar";
 import { useProject } from "./Shell";
 
 const VIEWS = ["Results", "Questions"] as const;
@@ -24,35 +25,35 @@ export function Evals() {
     <Ready from={questions}>
       {(all) =>
         all.length === 0 && !runs.data?.runs.length ? (
-          <Empty title="How would you know it works?" action={<AddButtons reload={questions.reload} />}>
-            Add questions whose answers you know. Praman tries them all and shows what happened to each one. Add
-            some that the documents can't answer, too: the right reply to those is a refusal.
-          </Empty>
+          <Panel>
+            <Empty title="How would you know it works?" action={<AddButtons reload={questions.reload} />}>
+              Add questions whose answers you know. Praman tries them all and shows what happened to each one. Add some
+              that the documents can't answer, too: the right reply to those is a refusal.
+            </Empty>
+          </Panel>
         ) : (
-          <>
-            <div className="relative">
-              {!readOnly && (
-                <div className="mb-4 flex justify-end sm:absolute sm:-top-1 sm:right-0 sm:mb-0">
-                  <Button
-                    kind="main"
-                    busy={busy}
-                    disabled={Boolean(jobs.running) || all.length === 0}
-                    onClick={() => run(() => jobs.start("/runs"))}
-                  >
-                    Run test
-                  </Button>
-                </div>
+          <div className="relative">
+            {!readOnly && (
+              <div className="mb-3 flex justify-end sm:absolute sm:right-0 sm:mb-0">
+                <Button
+                  kind="main"
+                  busy={busy}
+                  disabled={Boolean(jobs.running) || all.length === 0}
+                  onClick={() => run(() => jobs.start("/runs"))}
+                >
+                  Run test
+                </Button>
+              </div>
+            )}
+            <Tabs names={VIEWS} chosen={view} choose={setView} label="Evals">
+              <Alarm>{error}</Alarm>
+              {view === "Results" ? (
+                <Ready from={runs}>{(found) => <Results {...found} questions={all.length} />}</Ready>
+              ) : (
+                <Questions all={all} reload={questions.reload} />
               )}
-              <Tabs names={VIEWS} chosen={view} choose={setView} label="Evals">
-                <Alarm>{error}</Alarm>
-                {view === "Results" ? (
-                  <Ready from={runs}>{(found) => <Results {...found} questions={all.length} />}</Ready>
-                ) : (
-                  <Questions all={all} reload={questions.reload} />
-                )}
-              </Tabs>
-            </div>
-          </>
+            </Tabs>
+          </div>
         )
       }
     </Ready>
@@ -60,74 +61,88 @@ export function Evals() {
 }
 
 function Results({ runs, fresh, questions }: Runs & { questions: number }) {
+  const { secret } = useProject();
   const [chosen, setChosen] = useState<number>();
   if (runs.length === 0) {
-    return <Empty title="Not tested yet">{count(questions, "question")} ready. Run the test to see the score.</Empty>;
+    return (
+      <Panel>
+        <Empty title="Not tested yet">{count(questions, "question")} ready. Run the test to see the score.</Empty>
+      </Panel>
+    );
   }
-  const at = Math.max(0, runs.findIndex((run) => run.id === (chosen ?? fresh)));
+  const at = Math.max(
+    0,
+    runs.findIndex((run) => run.id === (chosen ?? fresh)),
+  );
   return (
-    <div className="space-y-10">
-      <ScoreBar run={runs[at]} />
-      {runs[at].id !== fresh && (
-        <p className="text-sm">
-          <span className="font-medium">This is not the score of what is in use now.</span>{" "}
-          <span className="text-soft">It belongs to version {runs[at].version}, as it was on {when(runs[at].created)}.</span>
-        </p>
-      )}
-      <RunTable runs={runs} fresh={fresh} chosen={runs[at].id} choose={setChosen} />
+    <div className="space-y-5">
+      <div className="grid gap-5 lg:grid-cols-[1fr_22rem]">
+        <Panel title={`Version ${runs[at].version}`} action={<Chip>{when(runs[at].created)}</Chip>}>
+          <RunScore
+            key={runs[at].id}
+            secret={secret}
+            run={runs[at]}
+            choose={(id) => document.getElementById(`q${id}`)?.scrollIntoView({ block: "center" })}
+          />
+          {runs[at].id !== fresh && (
+            <p className="mt-4 text-[13px] font-medium">This is not the score of what is in use now.</p>
+          )}
+        </Panel>
+        <RunList runs={runs} fresh={fresh} chosen={runs[at].id} choose={setChosen} />
+      </div>
       <Attempts run={runs[at]} before={runs[at + 1]} />
     </div>
   );
 }
 
-function RunTable(props: { runs: Run[]; fresh: number | null; chosen: number; choose: (id: number) => void }) {
+const OUTCOME_NAMES = Object.keys(OUTCOMES) as Outcome[];
+
+function RunList(props: { runs: Run[]; fresh: number | null; chosen: number; choose: (id: number) => void }) {
   return (
-    <section>
-      <h2 className="mb-3 text-base font-semibold">Test runs</h2>
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[40rem] text-left text-sm tabular-nums">
-          <thead className="text-[13px] text-soft">
-            <tr className="border-b border-line">
-              {["Version", "When", ...Object.values(OUTCOMES).map((one) => one.name), "Time"].map((name) => (
-                <th key={name} scope="col" className="py-2 pr-4 font-normal">
-                  {name}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {props.runs.map((run) => (
-              <tr key={run.id} className={`border-b border-line ${run.id === props.chosen ? "bg-wash" : ""}`}>
-                <td className="py-2.5 pr-4">
-                  <button
-                    type="button"
-                    aria-pressed={run.id === props.chosen}
-                    onClick={() => props.choose(run.id)}
-                    className="font-mono font-medium underline decoration-ink/25 underline-offset-4 hover:decoration-ink"
-                  >
-                    v{run.version}
-                  </button>
-                  {run.id === props.fresh && <span className="ml-2 text-[13px] text-soft">in use</span>}
-                </td>
-                <td className="pr-4 text-soft">{when(run.created)}</td>
-                {(Object.keys(OUTCOMES) as Outcome[]).map((outcome) => (
-                  <td key={outcome} className="pr-4">
-                    {run.score[outcome]}
-                  </td>
-                ))}
-                <td className="text-soft">{time(run.ms)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+    <Panel title="Test runs" flush>
+      <ul className="max-h-[27rem] space-y-1 overflow-auto p-2">
+        {props.runs.map((run) => (
+          <li key={run.id}>
+            <button
+              type="button"
+              aria-pressed={run.id === props.chosen}
+              onClick={() => props.choose(run.id)}
+              className="w-full rounded-lg px-3 py-3 text-left transition-colors hover:bg-ink/4 aria-pressed:bg-ink/5"
+            >
+              <span className="flex items-baseline justify-between text-[13px]">
+                <span className="font-medium">
+                  Version {run.version}
+                  {run.id === props.fresh && <span className="font-normal text-soft"> in use</span>}
+                </span>
+                <span className="text-soft tabular-nums">{time(run.ms)}</span>
+              </span>
+              <span className="mt-2 flex h-2 gap-0.5" aria-hidden>
+                {OUTCOME_NAMES.map(
+                  (outcome) =>
+                    run.score[outcome] > 0 && (
+                      <span
+                        key={outcome}
+                        className={`rounded-[3px] ${SHADES[outcome]}`}
+                        style={{ flexGrow: run.score[outcome], flexBasis: 0 }}
+                      />
+                    ),
+                )}
+              </span>
+              <span className="mt-2 block text-xs text-soft">
+                {run.score.right} right, {run.score.wrong} wrong, {run.score.refused} rightly refused,{" "}
+                {run.score.not_answered} not answered
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
       {new Set(props.runs.map((run) => run.version)).size > 4 && (
-        <p className="mt-3 max-w-prose text-[13px] text-soft">
-          You have tried several versions on the same questions. The best one may just be lucky on them, so add a
-          few new questions before you trust it.
+        <p className="border-t border-ink/8 p-5 text-[13px] text-soft">
+          You have tried several versions on the same questions. The best one may just be lucky on them, so add a few
+          new questions before you trust it.
         </p>
       )}
-    </section>
+    </Panel>
   );
 }
 
@@ -136,6 +151,7 @@ const GOOD = (outcome: Outcome) => outcome === "right" || outcome === "refused";
 
 function Attempts({ run, before }: { run: Run; before?: Run }) {
   const { secret } = useProject();
+  const [only, setOnly] = useState("All");
   const now = useData<Attempt[]>(secret, `/runs/${run.id}`);
   const old = useData<Attempt[]>(before && secret, `/runs/${before?.id}`);
   const was = new Map(old.data?.map((attempt) => [attempt.question_id, attempt.outcome]));
@@ -145,22 +161,40 @@ function Attempts({ run, before }: { run: Run; before?: Run }) {
         const both = attempts.filter((attempt) => was.has(attempt.question_id));
         const better = both.filter((a) => GOOD(a.outcome) && !GOOD(was.get(a.question_id)!)).length;
         const worse = both.filter((a) => !GOOD(a.outcome) && GOOD(was.get(a.question_id)!)).length;
+        const shown = attempts
+          .filter((attempt) => only === "All" || OUTCOMES[attempt.outcome].name === only)
+          .sort((a, b) => WORST_FIRST.indexOf(a.outcome) - WORST_FIRST.indexOf(b.outcome));
         return (
-          <section>
-            <h2 className="text-base font-semibold">Every question</h2>
-            {before && (
-              <p className="mt-1 text-sm text-soft">
-                Against the run before it (version {before.version}): {better} better, {worse} worse.
-              </p>
-            )}
-            <ul className="mt-3 divide-y divide-line border-y border-line">
-              {[...attempts]
-                .sort((a, b) => WORST_FIRST.indexOf(a.outcome) - WORST_FIRST.indexOf(b.outcome))
-                .map((attempt) => (
-                  <AttemptRow key={attempt.question_id} attempt={attempt} was={was.get(attempt.question_id)} />
-                ))}
+          <Panel
+            title="Every question"
+            flush
+            action={
+              before && (
+                <span className="pr-2.5 text-[13px] text-soft">
+                  Against version {before.version}: {better} better, {worse} worse
+                </span>
+              )
+            }
+          >
+            <div className="flex flex-wrap gap-1 border-b border-ink/8 px-3 py-2">
+              {["All", ...WORST_FIRST.map((outcome) => OUTCOMES[outcome].name)].map((name) => (
+                <button
+                  key={name}
+                  type="button"
+                  aria-pressed={name === only}
+                  onClick={() => setOnly(name)}
+                  className="h-7 rounded-md px-2.5 text-[13px] font-medium text-soft transition-colors hover:text-ink aria-pressed:bg-ink/6 aria-pressed:text-ink"
+                >
+                  {name}
+                </button>
+              ))}
+            </div>
+            <ul className="divide-y divide-ink/8">
+              {shown.map((attempt) => (
+                <AttemptRow key={attempt.question_id} attempt={attempt} was={was.get(attempt.question_id)} />
+              ))}
             </ul>
-          </section>
+          </Panel>
         );
       }}
     </Ready>
@@ -171,9 +205,9 @@ function AttemptRow({ attempt, was }: { attempt: Attempt; was?: Outcome }) {
   const { outcome, best } = attempt;
   const answered = outcome === "right" || outcome === "wrong";
   return (
-    <li className="grid gap-x-6 gap-y-1.5 py-4 text-sm sm:grid-cols-[10rem_1fr]">
-      <p className="flex items-center gap-2 self-start font-medium">
-        <span className={`size-2.5 shrink-0 rounded-[3px] ${SHADES[outcome]}`} aria-hidden />
+    <li id={`q${attempt.question_id}`} className="grid gap-x-6 gap-y-1.5 px-5 py-3.5 text-[13px] sm:grid-cols-[8.5rem_1fr]">
+      <p className="flex h-5 items-center gap-2 font-medium">
+        <Mark outcome={outcome} />
         {OUTCOMES[outcome].name}
       </p>
       <div className="min-w-0 space-y-1">
@@ -213,19 +247,17 @@ function AttemptRow({ attempt, was }: { attempt: Attempt; was?: Outcome }) {
 function Questions({ all, reload }: { all: Question[]; reload: () => Promise<void> }) {
   const { secret, readOnly } = useProject();
   const { error, run } = useAction();
+  const without = all.filter((one) => one.answer === null).length;
   return (
-    <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-soft">
-          {count(all.length, "question")}, {all.filter((one) => one.answer === null).length} without an answer in the
-          documents
-        </p>
-        {!readOnly && <AddButtons reload={reload} />}
-      </div>
+    <Panel
+      flush
+      title={`${count(all.length, "question")}, ${without} without an answer in the documents`}
+      action={!readOnly && <AddButtons reload={reload} />}
+    >
       <Alarm>{error}</Alarm>
-      <ul className="divide-y divide-line border-y border-line">
+      <ul className="divide-y divide-ink/8">
         {all.map((one) => (
-          <li key={one.id} className="flex items-start justify-between gap-4 py-3 text-sm">
+          <li key={one.id} className="flex items-start justify-between gap-4 px-5 py-3 text-[13px]">
             <div className="min-w-0">
               <p dir="auto" className="font-medium">
                 {one.question}
@@ -252,7 +284,7 @@ function Questions({ all, reload }: { all: Question[]; reload: () => Promise<voi
           </li>
         ))}
       </ul>
-    </div>
+    </Panel>
   );
 }
 
@@ -317,7 +349,7 @@ function AddQuestion({ close, reload }: { close: () => void; reload: () => Promi
             maxLength={300}
             value={none ? "" : answer}
             onChange={(event) => setAnswer(event.target.value)}
-            className={`${FIELD} disabled:bg-wash`}
+            className={FIELD}
           />
         </Label>
         <label className="flex items-center gap-2 text-sm">

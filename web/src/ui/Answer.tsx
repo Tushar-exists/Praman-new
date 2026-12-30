@@ -1,5 +1,8 @@
+import { FileText } from "lucide-react";
 import type { Reply } from "../api";
+import { Panel } from "./basics";
 import { STEPS, time } from "./text";
+import { Timeline } from "./Timeline";
 
 const REFUSED: Record<NonNullable<Reply["reason"]>, string> = {
   no_proof: "None of the passages holds a good enough answer, so Praman doesn't guess.",
@@ -7,53 +10,65 @@ const REFUSED: Record<NonNullable<Reply["reason"]>, string> = {
   search_skipped: "The searches that are switched on can't work for this question.",
 };
 
-export function Proof(props: { before: string; answer: string; after: string }) {
-  return (
-    <p dir="auto" className="whitespace-pre-line">
-      {props.before}
-      <mark>{props.answer}</mark>
-      {props.after}
-    </p>
-  );
-}
-
-/** One reply: the answer, the words that prove it, and what each step did. */
+/** One reply: the answer, the page that proves it, and what each step did. */
 export function Answer({ reply }: { reply: Reply }) {
   const { proof } = reply;
   const others = reply.sources.filter((_, i) => i + 1 !== proof?.source);
+  const total = Object.values(reply.timings_ms).reduce((sum, ms) => sum + ms, 0);
   return (
-    <article className="enter space-y-6">
-      <div>
-        <p className="text-[13px] text-soft">{reply.answer ? "Answer" : "Refused"}</p>
-        <p dir="auto" className="mt-1 text-2xl font-semibold tracking-tight">
-          {reply.answer ?? "I couldn't find this in the documents."}
-        </p>
-        {reply.reason && <p className="mt-2 max-w-prose text-sm text-soft">{REFUSED[reply.reason]}</p>}
+    <article className="enter grid items-start gap-5 lg:grid-cols-[1fr_17rem]">
+      <div className="min-w-0 space-y-5">
+        <header className="px-1 py-2">
+          <p dir="auto" className="text-3xl leading-tight font-semibold tracking-[-0.03em] break-words">
+            {reply.answer ?? "I couldn't find this in the documents."}
+          </p>
+          {reply.reason && <p className="mt-2 max-w-prose text-sm text-soft">{REFUSED[reply.reason]}</p>}
+        </header>
+        {proof && reply.answer && (
+          <section
+            aria-label="Proof"
+            className="sweep rounded-xl border border-ink/8 bg-white px-6 py-7 shadow-sheet sm:px-10 sm:py-9"
+          >
+            <SourceLine source={reply.sources[proof.source - 1]} />
+            <p dir="auto" className="text-[15px] leading-7 whitespace-pre-line text-ink/70">
+              {proof.before}
+              <mark className="text-ink">{reply.answer}</mark>
+              {proof.after}
+            </p>
+          </section>
+        )}
+        {others.length > 0 && (
+          <Panel title={proof ? "Also read" : "What it read"} flush>
+            <ul className="divide-y divide-ink/8">
+              {others.map((source) => (
+                <li key={source.text}>
+                  <details className="group px-5 py-3.5 text-[13px]">
+                    <summary className="list-none [&::-webkit-details-marker]:hidden">
+                      <span dir="auto" className="line-clamp-2 text-soft group-open:hidden">
+                        {source.text}
+                      </span>
+                      <span className="hidden font-medium group-open:inline">Close</span>
+                    </summary>
+                    <div className="mt-3">
+                      <SourceLine source={source} />
+                      <p dir="auto" className="leading-6 whitespace-pre-line">
+                        {source.text}
+                      </p>
+                    </div>
+                  </details>
+                </li>
+              ))}
+            </ul>
+          </Panel>
+        )}
       </div>
-      {proof && reply.answer && (
-        <section aria-label="Proof" className="sweep rounded-xl border border-line p-5">
-          <SourceLine source={reply.sources[proof.source - 1]} />
-          <Proof before={proof.before} answer={reply.answer} after={proof.after} />
-        </section>
-      )}
-      <Trace reply={reply} />
-      {others.length > 0 && (
-        <details className="group rounded-xl border border-line">
-          <summary className="px-5 py-3.5 text-sm font-medium">
-            {proof ? "Other passages it read" : "Passages it read"} ({others.length})
-          </summary>
-          <ol className="divide-y divide-line border-t border-line">
-            {others.map((source) => (
-              <li key={source.text} className="p-5 text-sm leading-relaxed">
-                <SourceLine source={source} />
-                <p dir="auto" className="whitespace-pre-line">
-                  {source.text}
-                </p>
-              </li>
-            ))}
-          </ol>
-        </details>
-      )}
+      <Panel title="How it got there" className="lg:sticky lg:top-20">
+        <Timeline reply={reply} />
+        <p className="mt-4 flex justify-between border-t border-ink/8 pt-3 text-[13px]">
+          <span className="text-soft">Version {reply.version}</span>
+          <span className="font-mono text-xs font-medium tabular-nums">{time(total)}</span>
+        </p>
+      </Panel>
     </article>
   );
 }
@@ -61,39 +76,14 @@ export function Answer({ reply }: { reply: Reply }) {
 function SourceLine({ source }: { source: Reply["sources"][number] }) {
   const found = Object.entries(source.ranks).filter(([name]) => name !== "final");
   return (
-    <p className="mb-3 flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-soft">
+    <p className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-soft">
+      <FileText className="-mr-1 size-3.5" aria-hidden />
       <span className="font-medium text-ink">{source.document}</span>
       {found.map(([name, rank]) => (
         <span key={name}>
-          {STEPS[name]}: place {rank}
+          {STEPS[name] ?? name} #{rank}
         </span>
       ))}
     </p>
-  );
-}
-
-function Trace({ reply }: { reply: Pick<Reply, "timings_ms" | "skipped" | "version"> }) {
-  const steps = Object.entries(reply.timings_ms);
-  const total = steps.reduce((sum, [, ms]) => sum + ms, 0);
-  return (
-    <section aria-label="Steps" className="text-sm">
-      <p className="mb-2 text-[13px] text-soft">
-        Version {reply.version}, {time(total)} in total
-      </p>
-      <ul className="divide-y divide-line border-y border-line">
-        {steps.map(([name, ms]) => (
-          <li key={name} className="flex justify-between gap-4 py-2">
-            <span>{STEPS[name]}</span>
-            <span className="font-mono text-[13px] tabular-nums">{time(ms)}</span>
-          </li>
-        ))}
-        {Object.entries(reply.skipped).map(([name, why]) => (
-          <li key={name} className="flex justify-between gap-4 py-2 text-soft">
-            <span className="shrink-0">{STEPS[name]}</span>
-            <span className="text-right text-[13px]">Not run. {why}</span>
-          </li>
-        ))}
-      </ul>
-    </section>
   );
 }

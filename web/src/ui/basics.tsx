@@ -1,15 +1,15 @@
-import { Check, Copy, LoaderCircle } from "lucide-react";
-import { type ButtonHTMLAttributes, type ReactNode, useEffect, useId, useRef, useState } from "react";
+import { Check, ChevronDown, Copy, LoaderCircle, X } from "lucide-react";
+import { type ButtonHTMLAttributes, type ReactNode, type SelectHTMLAttributes, useEffect, useId, useRef, useState } from "react";
 import type { Loaded } from "../data";
 
 const LOOKS = {
-  main: "bg-ink text-white hover:bg-ink/85 disabled:bg-ink/25",
-  line: "border border-line bg-white hover:border-ink/40 disabled:text-ink/35 disabled:hover:border-line",
-  bare: "text-soft hover:text-ink disabled:text-ink/30",
+  main: "bg-ink text-white shadow-lift hover:bg-[#2a2a2e] disabled:bg-ink/25",
+  line: "border border-ink/12 bg-white shadow-lift hover:border-ink/25 hover:bg-wash disabled:text-ink/35 disabled:hover:border-ink/12 disabled:hover:bg-white",
+  bare: "text-soft hover:bg-ink/5 hover:text-ink disabled:text-ink/30",
 };
 export function look(kind: keyof typeof LOOKS = "line", big = false): string {
-  const size = big ? "h-12 px-6 text-[15px]" : kind === "bare" ? "h-9 px-1.5" : "h-9 px-3.5";
-  return `inline-flex items-center justify-center gap-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${size} ${LOOKS[kind]}`;
+  const size = big ? "h-12 rounded-[10px] px-6 text-[15px]" : "h-8 rounded-lg px-3 text-[13px]";
+  return `inline-flex items-center justify-center gap-1.5 font-medium whitespace-nowrap transition-[background-color,border-color,color,scale] active:scale-[0.98] ${size} ${LOOKS[kind]}`;
 }
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
@@ -32,7 +32,45 @@ export function Button({ kind, big, busy, disabled, className, children, ...rest
 }
 
 export const FIELD =
-  "w-full rounded-lg border border-line bg-white px-3 py-2 text-sm placeholder:text-ink/40 hover:border-ink/30";
+  "h-9 w-full rounded-lg border border-ink/12 bg-white px-3 text-sm shadow-lift placeholder:text-ink/40 hover:border-ink/25 disabled:bg-wash";
+
+export function Select({ className, ...rest }: SelectHTMLAttributes<HTMLSelectElement>) {
+  return (
+    <span className={`relative block ${className ?? ""}`}>
+      <select {...rest} className={`${FIELD} appearance-none pr-9`} />
+      <ChevronDown className="pointer-events-none absolute top-2.5 right-3 size-4 text-soft" aria-hidden />
+    </span>
+  );
+}
+
+/** One block of a page: a title, an action and its content on a white sheet. */
+export function Panel(props: {
+  title?: ReactNode;
+  action?: ReactNode;
+  flush?: boolean;
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <section className={`min-w-0 rounded-xl border border-ink/8 bg-white shadow-lift ${props.className ?? ""}`}>
+      {props.title && (
+        <div className="flex min-h-12 items-center justify-between gap-4 border-b border-ink/8 py-2 pr-2.5 pl-5">
+          <h2 className="text-sm font-semibold !tracking-tight">{props.title}</h2>
+          {props.action}
+        </div>
+      )}
+      <div className={props.flush ? "" : "p-5"}>{props.children}</div>
+    </section>
+  );
+}
+
+export function Chip({ children }: { children: ReactNode }) {
+  return (
+    <span className="inline-flex h-6 items-center gap-1.5 rounded-md bg-ink/5 px-2 text-xs font-medium whitespace-nowrap text-ink/75">
+      {children}
+    </span>
+  );
+}
 
 export function Label({ text, hint, children }: { text: string; hint?: string; children: ReactNode }) {
   return (
@@ -68,10 +106,10 @@ export function Switch(props: {
       aria-label={props.label}
       disabled={props.disabled}
       onClick={() => props.set(!props.on)}
-      className="relative h-6 w-10 shrink-0 rounded-full bg-ink/20 transition-colors aria-checked:bg-ink disabled:opacity-35"
+      className="relative h-5 w-[34px] shrink-0 rounded-full bg-ink/20 transition-colors aria-checked:bg-ink disabled:opacity-35"
     >
       <span
-        className={`absolute top-0.5 left-0.5 size-5 rounded-full bg-white shadow-sm transition-transform ${props.on ? "translate-x-4" : ""}`}
+        className={`absolute top-0.5 left-0.5 size-4 rounded-full bg-white shadow-sm transition-transform duration-200 ease-out ${props.on ? "translate-x-3.5" : ""}`}
       />
     </button>
   );
@@ -126,7 +164,7 @@ export function Tabs<T extends string>(props: {
   );
 }
 
-export function CopyButton({ text, label = "Copy" }: { text: string; label?: string }) {
+export function CopyButton({ text, label = "Copy", dark }: { text: string; label?: string; dark?: boolean }) {
   const [copied, setCopied] = useState(false);
   useEffect(() => {
     if (!copied) return;
@@ -134,8 +172,12 @@ export function CopyButton({ text, label = "Copy" }: { text: string; label?: str
     return () => clearTimeout(timer);
   }, [copied]);
   return (
-    <Button onClick={() => navigator.clipboard.writeText(text).then(() => setCopied(true))}>
-      {copied ? <Check className="size-4" aria-hidden /> : <Copy className="size-4" aria-hidden />}
+    <Button
+      kind={dark ? "bare" : "line"}
+      className={dark ? "!text-white/80 hover:!bg-white/10 hover:!text-white" : ""}
+      onClick={() => navigator.clipboard.writeText(text).then(() => setCopied(true))}
+    >
+      {copied ? <Check className="size-3.5" aria-hidden /> : <Copy className="size-3.5" aria-hidden />}
       <span aria-live="polite">{copied ? "Copied" : label}</span>
     </Button>
   );
@@ -143,14 +185,14 @@ export function CopyButton({ text, label = "Copy" }: { text: string; label?: str
 
 export function Code({ text, title, wrap }: { text: string; title?: string; wrap?: boolean }) {
   return (
-    <figure className="overflow-hidden rounded-xl border border-line">
-      <figcaption className="flex items-center justify-between gap-3 border-b border-line bg-wash py-1.5 pr-1.5 pl-4">
-        <span className="truncate text-[13px] text-soft">{title}</span>
-        <CopyButton text={text} />
+    <figure className="overflow-hidden rounded-xl bg-ink text-white shadow-sheet">
+      <figcaption className="flex items-center justify-between gap-3 border-b border-white/10 py-1.5 pr-1.5 pl-4">
+        <span className="truncate text-[13px] text-white/60">{title}</span>
+        <CopyButton text={text} dark />
       </figcaption>
       <pre
         tabIndex={0}
-        className={`max-h-[26rem] overflow-auto p-4 font-mono text-[13px] leading-relaxed whitespace-pre-wrap ${wrap ? "" : "sm:whitespace-pre"}`}
+        className={`max-h-[26rem] overflow-auto p-4 font-mono text-[13px] leading-relaxed text-white/90 whitespace-pre-wrap ${wrap ? "" : "sm:whitespace-pre"}`}
       >
         {text}
       </pre>
@@ -159,7 +201,7 @@ export function Code({ text, title, wrap }: { text: string; title?: string; wrap
 }
 
 /** A pop-up. It uses the browser's own dialog, which keeps the focus inside and closes on Escape. */
-const SIZES = { small: "sm:w-[30rem]", wide: "sm:w-[42rem]", film: "sm:w-[70rem]" };
+const SIZES = { small: "sm:w-[28rem]", side: "side slide-in sm:w-[31rem]", film: "sm:w-[70rem]" };
 
 export function Dialog(props: { title: string; close: () => void; size?: keyof typeof SIZES; children: ReactNode }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -172,10 +214,15 @@ export function Dialog(props: { title: string; close: () => void; size?: keyof t
       onClose={props.close}
       onClick={(event) => event.target === dialog.current && dialog.current.close()}
       aria-label={props.title}
-      className={`w-full rounded-2xl border border-line bg-white shadow-2xl ${SIZES[props.size ?? "small"]}`}
+      className={`w-full rounded-2xl border border-ink/10 bg-white text-ink shadow-float ${SIZES[props.size ?? "small"]}`}
     >
-      <div className="enter p-6">
-        <h2 className="mb-5 text-xl font-semibold">{props.title}</h2>
+      <div className="p-6">
+        <div className="mb-5 flex items-center justify-between">
+          <h2 className="text-lg font-semibold">{props.title}</h2>
+          <Button kind="bare" className="-mr-2 !px-2" aria-label="Close" onClick={() => dialog.current?.close()}>
+            <X className="size-4" aria-hidden />
+          </Button>
+        </div>
         {props.children}
       </div>
     </dialog>
@@ -204,8 +251,8 @@ export function Ready<T>({ from, children }: { from: Loaded<T>; children: (data:
 
 export function Empty({ title, children, action }: { title: string; children: ReactNode; action?: ReactNode }) {
   return (
-    <div className="rounded-xl border border-dashed border-ink/20 px-6 py-12 text-center">
-      <p className="font-medium">{title}</p>
+    <div className="px-6 py-12 text-center">
+      <p className="text-[15px] font-semibold tracking-tight">{title}</p>
       <p className="mx-auto mt-1.5 max-w-md text-sm text-soft">{children}</p>
       {action && <div className="mt-5 flex flex-wrap justify-center gap-2">{action}</div>}
     </div>

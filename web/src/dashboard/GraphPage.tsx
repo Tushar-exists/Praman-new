@@ -2,7 +2,7 @@ import { Search } from "lucide-react";
 import { useDeferredValue, useState } from "react";
 import type { Graph, ThingLink } from "../api";
 import { useData } from "../data";
-import { Button, Dialog, Empty, FIELD, Ready } from "../ui/basics";
+import { Button, Dialog, Empty, FIELD, Panel, Ready } from "../ui/basics";
 import { count } from "../ui/text";
 import { GraphPicture } from "./GraphPicture";
 import { useAfterJob } from "./jobs";
@@ -33,17 +33,19 @@ export function GraphPage() {
           );
           if (found.links === 0) {
             return (
-              <Empty title="No graph yet" action={build}>
+              <Panel>
+                <Empty title="No graph yet" action={build}>
                 {found.unread || readOnly
                   ? "A language model reads your documents and notes how things are connected: who leads what, what belongs where. Praman then follows those links to answer questions that need two places at once."
                   : "Add a document first. Then a graph can be built from it."}
-              </Empty>
+                </Empty>
+              </Panel>
             );
           }
           return (
-            <div className="space-y-5">
-              <div className="flex flex-wrap items-center gap-3">
-                <div className="relative w-full sm:w-72">
+            <Panel flush className="overflow-hidden">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-ink/8 p-2.5">
+                <div className="relative w-full sm:w-64">
                   <Search className="absolute top-2.5 left-3 size-4 text-soft" aria-hidden />
                   <input
                     aria-label="Find a thing"
@@ -53,21 +55,25 @@ export function GraphPage() {
                     className={`${FIELD} !pl-9`}
                   />
                 </div>
-                <p className="mr-auto text-sm text-soft">
+                <p className="mr-auto px-1 text-[13px] text-soft">
                   {count(found.things, "thing")}, {count(found.links, "link")}
-                  {found.things > found.shown.things.length && `. Showing ${found.shown.things.length}`}
+                  {found.things > found.shown.things.length && ". The best connected are shown"}
                 </p>
                 {build}
               </div>
-              <div className="grid items-start gap-5 lg:grid-cols-[1fr_20rem]">
+              <div className="grid lg:grid-cols-[1fr_20rem]">
                 {found.shown.things.length ? (
-                  <GraphPicture {...found.shown} chosen={thing} choose={setThing} />
+                  <GraphPicture {...found.shown} chosen={thing ?? found.shown.things[0].id} choose={setThing} />
                 ) : (
                   <Empty title="Nothing found">No thing in the graph has this in its name.</Empty>
                 )}
-                <Links thing={thing} choose={setThing} />
+                <div className="border-ink/8 max-lg:border-t lg:relative lg:border-l">
+                  <div className="overflow-auto p-5 lg:absolute lg:inset-0">
+                    <Links thing={thing ?? found.shown.things[0]?.id} choose={setThing} />
+                  </div>
+                </div>
               </div>
-            </div>
+            </Panel>
           );
         }}
       </Ready>
@@ -88,15 +94,15 @@ function Links({ thing, choose }: { thing?: number; choose: (id: number) => void
   const { secret } = useProject();
   const links = useData<ThingLink[]>(thing ? secret : undefined, `/graph/things/${thing}`);
   if (!thing) {
-    return <p className="text-sm text-soft">Choose a thing to see its links, and the passage behind each one.</p>;
+    return <p className="text-[13px] text-soft">Choose a thing to see its links, and the passage behind each one.</p>;
   }
   return (
     <Ready from={links}>
       {(all) => (
-        <ul className="max-h-[36rem] divide-y divide-line overflow-auto border-y border-line text-sm">
+        <ul className="-my-3.5 divide-y divide-ink/8 text-[13px]">
           {all.map((link) => (
-            <li key={`${link.source_id} ${link.relation} ${link.target_id} ${link.text}`} className="py-3">
-              <p>
+            <li key={`${link.source_id} ${link.relation} ${link.target_id} ${link.text}`} className="py-3.5">
+              <p className="leading-5">
                 <Thing id={link.source_id} name={link.source} at={thing} choose={choose} />{" "}
                 <span className="text-soft">{link.relation}</span>{" "}
                 <Thing id={link.target_id} name={link.target} at={thing} choose={choose} />
