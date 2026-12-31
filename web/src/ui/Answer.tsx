@@ -77,6 +77,17 @@ export function Answer({ reply, children }: { reply: Reply; children?: ReactNode
       </div>
       <Panel title="How it got there" className="lg:sticky lg:top-20">
         <Timeline reply={reply} />
+        {reply.confidence !== null && (
+          <div className="mt-4 border-t border-ink/8 pt-3 text-[13px]">
+            <p className="flex justify-between">
+              <span className="font-medium">Confidence</span>
+              <span className="font-mono text-xs tabular-nums">{Math.round(reply.confidence * 100)}%</span>
+            </p>
+            <p className="mt-1 text-soft">
+              {proof ? "The estimated chance that this is right." : "The best try was too unlikely to be right."}
+            </p>
+          </div>
+        )}
         <p className="mt-4 flex justify-between border-t border-ink/8 pt-3 text-[13px]">
           <span className="text-soft">Version {reply.version}</span>
           <span className="font-mono text-xs font-medium tabular-nums">{time(total)}</span>

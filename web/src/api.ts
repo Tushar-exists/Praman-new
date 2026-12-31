@@ -37,6 +37,7 @@ export type Reply = {
   proof: Proof | null;
   sources: Source[];
   version: number;
+  confidence: number | null;
   timings_ms: Record<string, number>;
   skipped: Record<string, string>;
   held_back: { id: number; document: string; passages: number }[];

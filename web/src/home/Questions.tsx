@@ -30,7 +30,7 @@ export function Questions() {
     ],
     [
       "How fast is it?",
-      "On a laptop without a GPU, most answers take 5 to 15 seconds. Turning off reranking or second look makes them faster, and your test shows what that costs in right answers.",
+      "On a laptop without a GPU, most answers take 3 to 8 seconds. Turning off reranking or second look makes them faster, and your test shows what that costs in right answers.",
     ],
   ];
   return (

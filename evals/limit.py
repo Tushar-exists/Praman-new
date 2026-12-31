@@ -3,8 +3,9 @@ questions that have no answer.
 
     uv run python -m evals.limit 300
 
-It downloads the test (4 MB) and takes about 3 seconds for a question on a laptop. The threshold
-is chosen on one half of the questions. The numbers printed come from the other half."""
+It downloads the test (4 MB) and takes about 3 seconds for a question on a laptop. The confidence
+was not learned from these articles. The threshold is chosen on one half of the questions, and the
+numbers printed for a limit come from the other half."""
 
 import json
 import random
@@ -13,8 +14,6 @@ import tempfile
 from dataclasses import asdict
 from pathlib import Path
 
-import httpx
-
 from praman import evals
 from praman.config import Config
 from praman.engine import Engine
@@ -22,12 +21,11 @@ from praman.models import Models
 from praman.settings import Settings
 from praman.store import Store
 
-SQUAD = "https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v2.0.json"
+from .development import not_learned_from
 
 
 def main(count: int) -> None:
-    articles = httpx.get(SQUAD, timeout=60).raise_for_status().json()["data"]
-    chosen = random.Random(11).sample(articles, 6)
+    chosen = random.Random(11).sample(not_learned_from(), 6)
     questions = [
         {"question": q["question"], "answer": q["answers"][0]["text"] if q["answers"] else None}
         for article in chosen

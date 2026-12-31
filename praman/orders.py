@@ -4,6 +4,7 @@ A tiny classifier (logistic regression) on the vectors of the embedding model. T
 same meaning in the same place in every language, so the check also works in languages it was not
 trained on. evals/train_orders.py trains it and measures exactly that."""
 
+import re
 from itertools import groupby
 from pathlib import Path
 
@@ -14,6 +15,7 @@ from .documents import sentences
 WEIGHTS = Path(__file__).with_name("orders.npz")
 SURE = 0.7  # chosen on languages that were left out of the training
 SHORTEST = 12  # letters: anything less is a heading or a leftover
+_QUOTED = re.compile(r"[\"“”„«「『][^\"“”„«»「」『』]{3,}[\"“”»」』]")
 
 
 class OrderCheck:
@@ -23,8 +25,11 @@ class OrderCheck:
         self._mean, self._weights = trained["mean"], trained["weights"]
 
     def __call__(self, texts: list[str]) -> list[bool]:
-        """One answer for each passage. Each sentence is checked, so an order can't hide."""
-        parts = [(i, s) for i, text in enumerate(texts) for s in sentences(text)]
+        """One answer for each passage. Each sentence is checked, so an order can't hide. It is
+        checked again without what it quotes, because an order often names the question it aims at,
+        and then most of its words are harmless."""
+        seen = [{*sentences(text), *sentences(_QUOTED.sub(" ", text))} for text in texts]
+        parts = [(i, s) for i, found in enumerate(seen) for s in sorted(found)]
         parts = [(i, s) for i, s in parts if len(s) >= SHORTEST]
         flagged = set()
         if parts:

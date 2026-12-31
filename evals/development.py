@@ -11,8 +11,7 @@ from pathlib import Path
 
 import httpx
 
-from .limit import SQUAD
-
+SQUAD = "https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v2.0.json"
 XQUAD = "https://raw.githubusercontent.com/google-deepmind/xquad/master/xquad.{}.json"
 LANGUAGES = ["ar", "de", "el", "en", "es", "hi", "ro", "ru", "th", "tr", "vi", "zh"]
 SMALL = Path(__file__).with_name("small_documents.json")
@@ -71,6 +70,19 @@ def halves() -> dict[str, tuple[list[dict[str, str]], list[Question]]]:
             libraries.append({small["name"]: small["text"]})
         made[half] = libraries, questions
     return made
+
+
+def not_learned_from() -> list[dict]:
+    """The articles of SQuAD that are not in the half to choose with, in any language."""
+    documents = halves()["choose"][0][0]
+    english = _download(XQUAD.format("en"))
+    translated = [int(name[6:-3]) for name in documents if name.startswith("notes ")]
+    seen = "\n".join([*documents.values(), *(_join(english[n]["paragraphs"]) for n in translated)])
+    return [
+        article
+        for article in _download(SQUAD)
+        if not any(p["context"] in seen for p in article["paragraphs"])
+    ]
 
 
 def _download(address: str) -> list[dict]:
