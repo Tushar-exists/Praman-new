@@ -5,15 +5,17 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 
+from .confidence import chance, leads
 from .library import Library
 from .models import Models
 from .search.fuse import fuse
 from .search.meaning import nearest
 from .search.rerank import rerank
-from .search.second_look import WIDE, is_weak, look_again
+from .search.second_look import is_weak, look_again
 from .settings import Settings
 
-READ = 5  # passages the reader sees
+WIDE = 100  # passages that each search returns
+READ_UNRANKED = 5  # without reranking, the right passage often stands lower
 
 
 @dataclass
@@ -30,7 +32,8 @@ class Result:
     proof: dict | None = None  # which source, and its text before and after the answer
     best: str | None = None  # the likeliest answer, even when it is not good enough to give
     best_source: int = 0  # the position in `sources` that it was read from
-    reader_score: float | None = None
+    confidence: float | None = None  # the chance that `best` is right, from 0 to 1
+    signs: list[tuple] = field(default_factory=list)  # what `confidence` is made of: see _read()
     sources: list[Source] = field(default_factory=list)
     lists: dict[str, list[int]] = field(default_factory=dict)  # passages after each step, in order
     timings_ms: dict[str, float] = field(default_factory=dict)  # one entry for each step that ran
@@ -61,9 +64,11 @@ def ask(question: str, library: Library, settings: Settings, models: Models) -> 
         result.reason = "nothing_found"
         return result
 
+    scores = {}
     if settings.rerank:
-        ranking = _reorder(question, ranking, library, settings, models, result)
-    best = ranking[:READ]
+        scores = _reorder(question, ranking, library, settings, models, result)
+        ranking = list(scores)
+    best = ranking[: settings.read if settings.rerank else READ_UNRANKED]
     result.lists["final"] = best
     lists = searches | {"final": best}
     result.sources = [
@@ -74,7 +79,7 @@ def ask(question: str, library: Library, settings: Settings, models: Models) -> 
         )
         for position in best
     ]
-    _read(question, settings, models, result)
+    _read(question, [scores.get(position) for position in best], settings, models, result)
     return result
 
 
@@ -103,7 +108,8 @@ def _search(question, library, settings, models, result) -> dict[str, list[int]]
     return found
 
 
-def _reorder(question, ranking, library, settings, models, result) -> list[int]:
+def _reorder(question, ranking, library, settings, models, result) -> dict[int, float]:
+    """The score of every compared passage, best first."""
     with result.step("rerank"):
         first = ranking[: settings.compare]
         scored = rerank(question, first, library.texts, models.reranker)
@@ -115,31 +121,43 @@ def _reorder(question, ranking, library, settings, models, result) -> list[int]:
             result.skipped["second_look"] = "There were no more passages to compare."
         else:
             with result.step("second_look"):
-                scored = look_again(question, ranking, scored, library.texts, models.reranker)
+                further = settings.look_further
+                scored = look_again(
+                    question, ranking, scored, further, library.texts, models.reranker
+                )
             result.lists["second_look"] = [position for position, _ in scored]
-    return [position for position, _ in scored]
+    return dict(scored)
 
 
-def _read(question, settings, models, result) -> None:
+def _read(question, rerank_scores, settings, models, result) -> None:
+    """Reads each passage for itself, then takes the answer that is most likely right."""
+    texts = [source.text for source in result.sources]
     with result.step("read"):
-        spans = models.reader.read(question, [source.text for source in result.sources])
-    best = max(range(len(spans)), key=lambda i: spans[i].score)
-    span = spans[best]
-    result.reader_score = round(span.score, 2)
-    # The tokenizer counts the space before a word as part of it.
-    text = result.sources[best].text
-    marked = text[span.start : span.end]
-    start = span.start + len(marked) - len(marked.lstrip())
-    answer = marked.strip().rstrip(".,;:。、")
-    if answer:
-        result.best, result.best_source = answer, best
-    if not answer or result.reader_score < settings.answer_above:
+        spans = models.reader.read(question, texts)
+    places = [_tidy(text, span.start, span.end) for text, span in zip(texts, spans, strict=True)]
+    answers = [text[start:end] for text, (start, end) in zip(texts, places, strict=True)]
+    scores = [span.score for span in spans]
+    result.signs = list(zip(answers, scores, leads(answers, scores), rerank_scores, strict=True))
+    chances = [chance(*signs) if answer else 0.0 for answer, *signs in result.signs]
+    best = max(range(len(chances)), key=chances.__getitem__)
+    result.confidence = round(chances[best], 3)
+    if answers[best]:
+        result.best, result.best_source = answers[best], best
+    if not answers[best] or result.confidence < settings.answer_above:
         result.reason = "no_proof"
         return
-    result.answer = answer
+    result.answer = answers[best]
     # Not positions: Python and JavaScript count an emoji differently, which would move the mark.
+    start, end = places[best]
     result.proof = {
         "source": best + 1,
-        "before": text[:start],
-        "after": text[start + len(answer) :],
+        "before": texts[best][:start],
+        "after": texts[best][end:],
     }
+
+
+def _tidy(text: str, start: int, end: int) -> tuple[int, int]:
+    """The tokenizer counts the space before a word as part of it, and a full stop after it."""
+    marked = text[start:end]
+    start += len(marked) - len(marked.lstrip())
+    return start, start + len(marked.strip().rstrip(".,;:。、"))

@@ -9,8 +9,11 @@ from .search.words import SPACELESS
 from .word_file import read_word
 
 WORDS = 110  # in a passage: short enough for the models to read whole
+TAIL = 40  # a shorter rest of a section stays with the passage before it
+TITLE = 12  # words: a longer line without a full stop is not a heading
 
 _MARKUP = re.compile(r"^ {0,3}(?:#{1,6}|[-*>]) +|\*\*", re.MULTILINE)
+_HEADING = re.compile(r"^( {0,3}#{1,6} .*)$", re.MULTILINE)
 _LINE_BREAK = re.compile(rf"(?<=[{SPACELESS}])[ \t]*\n\s*(?=[{SPACELESS}])")
 _SENTENCE_END = re.compile(r"\n|(?<=[.!?।॥؟۔።])\s+|(?<=[。！？])|$")
 _UNIT = re.compile(rf"[{SPACELESS}]|[^\s{SPACELESS}]{{1,40}}")
@@ -49,7 +52,7 @@ def read(raw: bytes, name: str = "") -> str:
         raise Unreadable(WRONG_KIND)
     if not text.strip():
         raise Unreadable(EMPTY)
-    return _MARKUP.sub("", text)
+    return text
 
 
 def _read_pdf(raw: bytes) -> str:
@@ -62,21 +65,46 @@ def _read_pdf(raw: bytes) -> str:
 
 
 def split(text: str) -> list[str]:
-    """Passages of whole sentences. Each is an unbroken piece of the text, so a quote from it is a
-    quote from the document. Only the white space is tidied."""
-    paragraphs = re.split(r"\n\s*\n", text)
-    text = "\n".join(" ".join(_LINE_BREAK.sub("", p).split()) for p in paragraphs)
-    passages, start, end, size = [], 0, 0, 0
-    for piece_start, piece_end, piece_size in _pieces(text):
-        if size and size + piece_size > WORDS:
-            passages.append(text[start:end])
-            size = 0
-        if not size:
-            start = piece_start
-        end, size = piece_end, size + piece_size
-    if size:
-        passages.append(text[start:end])
-    return list(dict.fromkeys(p.strip() for p in passages))
+    """Passages of whole sentences that never cross into the next section. Each is an unbroken
+    piece of the text, so a quote from it is a quote from the document. Only the white space and
+    the Markdown signs are tidied."""
+    passages = []
+    for section in _sections(text):
+        cuts, size = [], 0
+        for start, end, words in _pieces(section):
+            if not cuts or size + words > WORDS:
+                cuts.append((start, end))
+                size = 0
+            cuts[-1] = (cuts[-1][0], end)
+            size += words
+        if len(cuts) > 1 and size < TAIL:  # it may be the condition of the rule before it
+            _, end = cuts.pop()
+            cuts[-1] = (cuts[-1][0], end)
+        passages += [section[start:end].strip() for start, end in cuts]
+    return list(dict.fromkeys(passages))
+
+
+def _sections(text: str) -> list[str]:
+    """Each heading with the text under it. A title right above a heading stays with it."""
+    sections, only_headings = [""], True
+    for block in re.split(r"\n\s*\n", _HEADING.sub(r"\n\n\1\n\n", text)):
+        plain = " ".join(_LINE_BREAK.sub("", _MARKUP.sub("", block)).split())
+        if not plain:
+            continue
+        heading = _is_heading(block.strip(), plain)
+        if heading and not only_headings:
+            sections.append("")
+        only_headings = heading and (only_headings or not sections[-1])
+        sections[-1] += ("\n" if sections[-1] else "") + plain
+    return sections
+
+
+def _is_heading(block: str, plain: str) -> bool:
+    """A Markdown heading, or a short line on its own that doesn't end like a sentence."""
+    if block.startswith("#"):
+        return True
+    alone = "\n" not in block and not _MARKUP.match(block) and "|" not in block
+    return alone and _size(plain) <= TITLE and not re.search(r"[.!:;,।॥۔。！：；]$", plain)
 
 
 def sentences(text: str) -> list[str]:
@@ -91,7 +119,7 @@ def _pieces(text: str):
         start = end = begin
         size = 0.0
         for unit in _UNIT.finditer(text, begin, stop.start()):
-            weight = 0.5 if re.match(f"[{SPACELESS}]", unit[0]) else 1  # two signs, about a word
+            weight = _weight(unit[0])
             if size + weight > WORDS:
                 yield start, end, size
                 size = 0.0
@@ -101,3 +129,11 @@ def _pieces(text: str):
         if size:
             yield start, end, size
         begin = stop.end()
+
+
+def _weight(unit: str) -> float:
+    return 0.5 if re.match(f"[{SPACELESS}]", unit) else 1  # two signs are about a word
+
+
+def _size(text: str) -> float:
+    return sum(_weight(unit) for unit in _UNIT.findall(text))

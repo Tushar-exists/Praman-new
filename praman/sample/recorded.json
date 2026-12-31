@@ -19,37 +19,37 @@
    "69-83K"
   ],
   [
-   0,
+   1,
    "United States",
    "launches",
    "Apollo 11"
   ],
   [
-   0,
+   1,
    "Apollo 11",
    "launch date",
    "July 16"
   ],
   [
-   0,
+   1,
    "Apollo 11",
    "bound for",
    "Moon"
   ],
   [
-   0,
+   1,
    "Neil A. Armstrong",
    "first astronaut on",
    "Moon"
   ],
   [
-   0,
+   1,
    "Neil A. Armstrong",
    "from",
    "Wapakoneta, Ohio"
   ],
   [
-   0,
+   1,
    "Neil A. Armstrong",
    "aged",
    "38-year-old"
@@ -70,19 +70,7 @@
    1,
    "plaque",
    "signed by",
-   "Armstrong"
-  ],
-  [
-   1,
-   "plaque",
-   "signed by",
    "Michael Collins"
-  ],
-  [
-   1,
-   "plaque",
-   "signed by",
-   "Edwin E. Aldrin, Jr."
   ],
   [
    1,
@@ -91,37 +79,31 @@
    "Apollo 11"
   ],
   [
-   1,
-   "Edwin E. Aldrin, Jr.",
-   "crew member of",
-   "Apollo 11"
+   2,
+   "plaque",
+   "signed by",
+   "Armstrong"
   ],
   [
-   1,
+   2,
    "plaque",
    "fastened to",
    "descent stage of the lunar module"
   ],
   [
-   1,
+   2,
    "plaque",
    "bears map of",
    "Earth"
   ],
   [
-   1,
+   2,
    "Armstrong",
    "will emplant",
    "American flag"
   ],
   [
-   1,
-   "Edwin E. Aldrin, Jr.",
-   "will emplant",
-   "American flag"
-  ],
-  [
-   1,
+   2,
    "American flag",
    "emplanted on",
    "Moon"
@@ -139,85 +121,85 @@
    "District of Columbia"
   ],
   [
-   2,
+   3,
    "Armstrong",
    "length of lunar stay",
    "22-hour"
   ],
   [
-   2,
+   3,
    "Aldrin",
    "length of lunar stay",
    "22-hour"
   ],
   [
-   2,
+   3,
    "Armstrong",
    "time outside, up to",
    "2 hours and 40 minutes"
   ],
   [
-   2,
+   3,
    "Aldrin",
    "time outside, up to",
    "2 hours and 40 minutes"
   ],
   [
-   2,
+   3,
    "Apollo 11",
    "launch time",
    "9:32 a.m. EDT July 16"
   ],
   [
-   2,
+   3,
    "Apollo 11",
    "launches from",
    "Kennedy Space Center Launch Complex 39-A"
   ],
   [
-   2,
+   3,
    "Kennedy Space Center Launch Complex 39-A",
    "belongs to",
    "National Aeronautics and Space Administration"
   ],
   [
-   3,
+   4,
    "Apollo 11",
    "fifth manned flight of",
    "Apollo"
   ],
   [
-   3,
+   4,
    "President Kennedy",
    "set national goal on",
    "May 25, 1961"
   ],
   [
-   3,
+   4,
    "Armstrong",
    "commander of",
    "Apollo 11"
   ],
   [
-   3,
+   4,
    "Collins",
    "Command Module Pilot of",
    "Apollo 11"
   ],
   [
-   3,
+   4,
    "Aldrin",
    "Lunar Module Pilot of",
    "Apollo 11"
   ],
   [
-   3,
+   4,
    "Collins",
    "aged",
    "38"
   ],
   [
-   3,
+   4,
    "Aldrin",
    "aged",
    "39"
@@ -271,253 +253,253 @@
    "USAF"
   ],
   [
-   4,
+   5,
    "James A. Lovell",
    "backup commander of",
    "Apollo 11"
   ],
   [
-   4,
+   5,
    "William A. Anders",
    "backup command module pilot of",
    "Apollo 11"
   ],
   [
-   4,
+   5,
    "Fred W. Haise",
    "backup lunar module pilot of",
    "Apollo 11"
   ],
   [
-   4,
+   5,
    "James A. Lovell",
    "crew member of",
    "Apollo 8"
   ],
   [
-   5,
+   6,
    "Apollo 11",
    "launches from",
    "Launch Complex 39-A"
   ],
   [
-   5,
+   6,
    "Apollo 11",
    "voyages to",
    "Moon"
   ],
   [
-   5,
+   6,
    "Apollo 11",
    "voyage duration",
    "three-day"
   ],
   [
-   5,
+   6,
    "Apollo 11",
    "first parks in",
    "100-nautical mile circular Earth parking orbit"
   ],
   [
-   6,
+   7,
    "Saturn V launch vehicle third stage",
    "injects into translunar trajectory",
    "Apollo 11"
   ],
   [
-   6,
+   7,
    "Saturn V launch vehicle third stage",
    "restarts over",
    "Pacific"
   ],
   [
-   6,
+   7,
    "command/service module",
    "separates from",
    "Saturn third stage"
   ],
   [
-   6,
+   7,
    "command/service module",
    "docks with",
    "lunar module"
   ],
   [
-   6,
+   7,
    "lunar module",
    "nested in",
    "spacecraft LM adapter"
   ],
   [
-   6,
+   7,
    "command/service module",
    "separates after TLI by",
    "About a half hour"
   ],
   [
-   7,
+   8,
    "Saturn third stage",
    "vents propellant through",
    "engine bell"
   ],
   [
-   7,
+   8,
    "Saturn third stage",
    "will miss",
    "Moon"
   ],
   [
-   7,
+   8,
    "Saturn third stage",
    "will go into",
    "solar orbit"
   ],
   [
-   7,
+   8,
    "Apollo 11",
    "coasts in",
    "passive thermal control mode"
   ],
   [
-   8,
+   9,
    "Apollo 11",
    "first inserted into",
    "60-by-170-nautical mile elliptical lunar orbit"
   ],
   [
-   8,
+   9,
    "60-by-170-nautical mile elliptical lunar orbit",
    "later adjusted to",
    "near-circular 54 x 66 nm"
   ],
   [
-   8,
+   9,
    "service propulsion system",
    "has thrust of",
    "20,500-pound"
   ],
   [
-   8,
+   9,
    "service propulsion system",
    "used for",
    "lunar orbit insertion burns (LOI)"
   ],
   [
-   8,
+   9,
    "lunar orbit insertion burns (LOI)",
    "made behind",
    "Moon"
   ],
   [
-   8,
+   9,
    "lunar orbit insertion burns (LOI)",
    "made out of sight of",
    "Manned Space Flight Network stations"
   ],
   [
-   8,
+   9,
    "Armstrong",
    "will man and check out",
    "lunar module"
   ],
   [
-   8,
+   9,
    "Aldrin",
    "will man and check out",
    "lunar module"
   ],
   [
-   8,
+   9,
    "lunar module",
    "checked out after entering lunar orbit",
    "21 hours"
   ],
   [
-   9,
+   10,
    "LM descent propulsion system",
    "places into elliptical orbit",
    "LM"
   ],
   [
-   9,
+   10,
    "LM",
    "orbit low point above Moon",
    "50,000 feet"
   ],
   [
-   9,
+   10,
    "pericynthion",
    "low point above",
    "Moon"
   ],
   [
-   9,
+   10,
    "LM crew",
    "performs",
    "Four basic maneuvers"
   ],
   [
-   9,
+   10,
    "Four basic maneuvers",
    "use",
    "small maneuvering and attitude thrusters"
   ],
   [
-   9,
+   10,
    "LM",
    "docks with",
    "command module"
   ],
   [
-   9,
+   10,
    "docking",
    "after liftoff from Moon",
    "three and a half hours"
   ],
   [
-   10,
+   11,
    "boost out of lunar orbit",
    "planned after Earth liftoff",
    "135 hours"
   ],
   [
-   10,
+   11,
    "boost out of lunar orbit",
    "follows jettison of",
    "LM ascent stage"
   ],
   [
-   10,
+   11,
    "lunar samples",
    "stowed aboard",
    "command module"
   ],
   [
-   10,
+   11,
    "film",
    "stowed aboard",
    "command module"
   ],
   [
-   10,
+   11,
    "transearth injection burn",
    "optional delay of",
    "12-hour"
   ],
   [
-   10,
+   11,
    "rendezvous sequence",
    "to be flown on",
    "Apollo 11"
   ],
   [
-   10,
+   11,
    "rendezvous sequence",
    "flown in Earth orbit on",
    "Apollo 9"
   ],
   [
-   10,
+   11,
    "rendezvous sequence",
    "flown in lunar orbit with",
    "Apollo 10"
@@ -529,97 +511,79 @@
    "Apollo 11"
   ],
   [
-   11,
+   12,
    "Apollo 11",
    "launched from",
    "Kennedy Space Center Launch Complex 39A"
   ],
   [
-   11,
+   12,
    "Apollo 11",
    "launch azimuth from",
    "72 degrees"
   ],
   [
-   11,
+   12,
    "Apollo 11",
    "launch azimuth up to",
    "106 degrees"
   ],
   [
-   11,
+   12,
    "azimuth",
    "permits injection from",
    "Earth parking orbit"
   ],
   [
-   11,
+   12,
    "Earth parking orbit",
    "injection into",
    "free-return circumlunar trajectory"
   ],
   [
-   11,
+   12,
    "launch windows",
    "influenced by",
    "daylight launch"
   ],
   [
-   11,
+   12,
    "launch windows",
    "influenced by",
    "proper Sun angles"
   ],
   [
-   12,
-   "Apollo 11",
-   "planned launch date",
-   "July 16"
-  ],
-  [
-   12,
-   "Apollo 11",
-   "liftoff planned at",
-   "9:32 a.m. EDT"
-  ],
-  [
-   12,
-   "Apollo 11",
-   "launch azimuth",
-   "72 degrees"
-  ],
-  [
-   12,
+   13,
    "Saturn V first stage",
    "has thrust of",
    "7.6-million-pound"
   ],
   [
-   12,
+   13,
    "Saturn V first stage",
    "boosts space vehicle to altitude",
    "36.3 nm"
   ],
   [
-   12,
+   13,
    "Saturn V first stage",
    "increases vehicle velocity to",
    "9030.6 fps"
   ],
   [
-   12,
+   13,
    "Saturn V first stage",
    "powered flight lasts",
    "2 minutes 40.8 seconds"
   ],
   [
-   12,
+   13,
    "Saturn V first stage",
    "thrust builds to",
    "9,088,419 pounds"
   ],
   [
-   12,
+   13,
    "Saturn V first stage",
    "falls into",
    "Atlantic Ocean"
@@ -643,37 +607,37 @@
    "885 nm"
   ],
   [
-   13,
+   14,
    "J-2 engines",
    "outer engines burn for",
    "6 minutes 29 seconds"
   ],
   [
-   13,
+   14,
    "J-2 engines",
    "center engine cut off at",
    "4 minutes 56 seconds"
   ],
   [
-   13,
+   14,
    "S-II",
    "plunges into",
    "Atlantic Ocean"
   ],
   [
-   13,
+   14,
    "Atlantic Ocean",
    "impact downrange from",
    "Kennedy Space Center"
   ],
   [
-   13,
+   14,
    "S-II",
    "impacts downrange about",
    "2,300 nm"
   ],
   [
-   13,
+   14,
    "S-II",
    "impacts after liftoff",
    "20 minutes"
@@ -691,484 +655,454 @@
    "S-II"
   ],
   [
-   14,
-   "third stage (S-IVB)",
-   "first burn lasts",
-   "145 seconds"
-  ],
-  [
-   14,
-   "third stage (S-IVB)",
-   "inserts space vehicle into",
-   "circular Earth parking orbit"
-  ],
-  [
-   14,
+   15,
    "circular Earth parking orbit",
    "begins downrange at",
    "4,818 nm"
   ],
   [
-   14,
+   15,
    "Earth orbital insertion",
    "velocity",
    "25,567 fps"
   ],
   [
-   14,
+   15,
    "Earth orbital insertion",
    "occurs at",
    "11 minutes 50 seconds ground elapsed time (GET)"
   ],
   [
-   14,
+   15,
    "circular Earth parking orbit",
    "inclination",
    "32.6 degrees"
   ],
   [
-   14,
+   15,
    "command module",
    "systems back up",
    "Saturn instrument unit inertial platform"
   ],
   [
-   15,
+   16,
    "command module computer",
    "feeds hand controller inputs to",
    "Saturn instrument unit"
   ],
   [
-   15,
+   16,
    "Apollo 11",
    "remains in",
    "Earth parking orbit"
   ],
   [
-   15,
+   16,
    "Apollo 11",
    "orbits before TLI for",
    "one-and-one-half revolutions"
   ],
   [
-   15,
+   16,
    "Carnarvon, Australia, Manned Space Flight Network station",
    "relays final go for",
    "translunar injection (TLI) burn"
   ],
   [
-   16,
+   17,
    "S-IVB third-stage engine",
    "restarts over",
    "mid-Pacific"
   ],
   [
-   16,
+   17,
    "S-IVB third-stage engine",
    "restarts at",
    "2:44:15 GET"
   ],
   [
-   16,
+   17,
    "S-IVB third-stage engine",
    "injects toward Moon",
    "Apollo 11"
   ],
   [
-   16,
+   17,
    "S-IVB third-stage engine",
    "restarts during",
    "Earth parking orbit"
   ],
   [
-   16,
+   17,
    "TLI",
    "cutoff velocity",
    "35,533 fps"
   ],
   [
-   16,
+   17,
    "TLI",
    "velocity increase of",
    "9971 fps"
   ],
   [
-   16,
+   17,
    "TLI",
    "targeted overspeed of",
    "6 fps"
   ],
   [
-   16,
+   17,
    "TLI",
    "compensates in advance for",
    "SPS evasive maneuver"
   ],
   [
-   16,
+   17,
    "TLI",
    "places on free-return trajectory",
    "Apollo 11"
   ],
   [
-   16,
+   17,
    "SM RCS thrusters",
    "can make",
    "midcourse corrections"
   ],
   [
-   17,
+   18,
    "Apollo 11",
    "crew separates",
    "command/service module"
   ],
   [
-   17,
+   18,
    "command/service module",
    "separates from",
    "spacecraft lunar module adapter (SLA)"
   ],
   [
-   17,
+   18,
    "command/service module",
    "thrusts away from",
    "S-IVB"
   ],
   [
-   17,
+   18,
    "command/service module",
    "docks with",
    "lunar module"
   ],
   [
-   17,
+   18,
    "command/service module",
    "separates after liftoff at",
    "about three hours"
   ],
   [
-   17,
+   18,
    "command/service module",
    "separates after TLI burn by",
    "25 minutes"
   ],
   [
-   17,
+   18,
    "lunar module",
    "docking expected at",
    "about three hours and 21 minutes GET"
   ],
   [
-   17,
+   18,
    "command module surge tank",
    "pressurizes",
    "LM"
   ],
   [
-   18,
+   19,
    "spacecraft",
    "ejected from",
    "spacecraft LM adapter"
   ],
   [
-   18,
+   19,
    "spacecraft",
    "ejected at",
    "4:09 GET"
   ],
   [
-   18,
+   19,
    "spacecraft",
    "ejected by",
    "spring devices"
   ],
   [
-   18,
+   19,
    "spring devices",
    "located at",
    "LM landing gear \"knee\" attach points"
   ],
   [
-   18,
+   19,
    "midcourse correction burns",
    "planned during",
    "translunar coast phase"
   ],
   [
-   18,
+   19,
    "midcourse correction burns",
    "depend on trajectory from",
    "TLI maneuver"
   ],
   [
-   18,
+   19,
    "midcourse correction burns",
    "planned at",
    "TLI +9 hours"
   ],
   [
-   18,
+   19,
    "midcourse correction burns",
    "planned at",
    "TLI +24 hours"
   ],
   [
-   18,
+   19,
    "midcourse correction burns",
    "planned at",
    "lunar orbit insertion (LOI) -22 hours"
   ],
   [
-   18,
+   19,
    "midcourse correction burns",
    "planned at",
    "LOI -5 hours"
   ],
   [
-   19,
+   20,
    "spacecraft",
    "coasts in",
    "passive thermal control (PTC)"
   ],
   [
-   19,
+   20,
    "passive thermal control (PTC)",
    "stabilizes response to",
    "solar exposure"
   ],
   [
-   19,
+   20,
    "lunar orbit insertion burns",
    "first made at",
    "75:54:28 GET"
   ],
   [
-   19,
+   20,
    "lunar orbit insertion burns",
    "first made at altitude",
    "about 80 nm"
   ],
   [
-   19,
+   20,
    "LOI-1",
    "retrograde velocity change of",
    "2,924 fps"
   ],
   [
-   19,
+   20,
    "LOI-1",
    "inserts into lunar orbit",
    "Apollo 11"
   ],
   [
-   19,
+   20,
    "Apollo 11",
    "enters orbit of",
    "60x170-nm"
   ],
   [
-   20,
+   21,
    "LOI-2",
    "performed at",
    "80:09:30 GET"
   ],
   [
-   20,
+   21,
    "LOI-2",
    "adjusts orbit to",
    "54x65-nm orbit"
   ],
   [
-   20,
+   21,
    "54x65-nm orbit",
    "becomes circular at",
    "60 nm"
   ],
   [
-   20,
+   21,
    "LOI-2",
    "burn of",
    "157.8 fps"
   ],
   [
-   20,
+   21,
    "LOI",
    "performed with",
    "SPS engine"
   ],
   [
-   20,
+   21,
    "spacecraft",
    "out of contact with",
    "MSFN stations"
   ],
   [
-   20,
+   21,
    "lunar module pilot",
    "enters for checkout",
    "lunar module"
   ],
   [
-   20,
+   21,
    "lunar module pilot",
    "returns to",
    "command module"
   ],
   [
-   21,
+   22,
    "lunar module",
    "to land at",
    "Apollo site 2"
   ],
   [
-   21,
+   22,
    "Undocking",
    "takes place at",
    "100:09:50 GET"
   ],
   [
-   21,
+   22,
    "service module RCS",
    "burn of",
    "2.5 fps"
   ],
   [
-   21,
+   22,
    "service module RCS",
    "places in equiperiod orbit",
    "CSM"
   ],
   [
-   21,
+   22,
    "CSM",
    "maximum separation",
    "2.2 nm"
   ],
   [
-   21,
+   22,
    "descent orbit insertion burn",
    "made with",
    "lunar module descent engine"
   ],
   [
-   21,
+   22,
    "descent orbit insertion burn",
    "burn of",
    "74.2 fps"
   ],
   [
-   21,
+   22,
    "descent orbit insertion burn",
    "made at",
    "101:38:48 GET"
   ],
   [
-   21,
+   22,
    "descent orbit insertion burn",
    "made on",
    "lunar farside"
   ],
   [
-   22,
+   23,
    "DOI maneuver",
    "lowers pericynthion of",
    "LM"
   ],
   [
-   22,
+   23,
    "LM",
    "pericynthion lowered to",
    "50,000 feet"
   ],
   [
-   22,
+   23,
    "LM",
    "pericynthion uprange of",
    "landing site 2"
   ],
   [
-   22,
+   23,
    "powered descent initiation",
    "begins at",
    "102:53:13 GET"
   ],
   [
-   22,
+   23,
    "powered descent initiation",
    "uses",
    "LM descent engine"
   ],
   [
-   22,
+   23,
    "PDI maneuver",
    "starts before touchdown by",
    "260 nm"
   ],
   [
-   22,
+   23,
    "burn",
    "starts at",
    "10 per cent throttle"
   ],
   [
-   22,
+   23,
    "burn",
    "remainder at",
    "40 per cent throttle"
   ],
   [
-   23,
+   24,
    "spacecraft",
    "windows up at",
    "45,000 feet"
   ],
   [
-   23,
+   24,
    "LM landing radar",
    "data integrated by",
    "LM guidance computer"
   ],
   [
-   23,
+   24,
    "braking phase",
    "ends at",
    "7,000 feet"
   ],
   [
-   23,
+   24,
    "approach phase",
    "start called",
    "high gate"
   ],
   [
-   23,
+   24,
    "landing phase",
    "start called",
    "low gate"
   ],
   [
-   23,
+   24,
    "landing phase",
    "starts at",
    "500 feet"
-  ],
-  [
-   24,
-   "Armstrong",
-   "spends about 22 hours on",
-   "lunar surface"
-  ],
-  [
-   24,
-   "Aldrin",
-   "spends about 22 hours on",
-   "lunar surface"
-  ],
-  [
-   24,
-   "lunar module",
-   "touchdown at",
-   "102:47:11 GET"
   ],
   [
    24,
@@ -1183,7 +1117,25 @@
    "three fps"
   ],
   [
-   24,
+   25,
+   "Armstrong",
+   "spends about 22 hours on",
+   "lunar surface"
+  ],
+  [
+   25,
+   "Aldrin",
+   "spends about 22 hours on",
+   "lunar surface"
+  ],
+  [
+   25,
+   "lunar module",
+   "touchdown at",
+   "102:47:11 GET"
+  ],
+  [
+   25,
    "oxygen purge system units (OPS)",
    "attached to",
    "portable life support system (PLSS) backpacks"
@@ -1195,31 +1147,31 @@
    "112:30 GET"
   ],
   [
-   25,
+   26,
    "commander",
    "first to step onto",
    "lunar surface"
   ],
   [
-   25,
+   26,
    "lunar module pilot",
    "films movements of",
    "commander"
   ],
   [
-   25,
+   26,
    "commander",
    "deploys",
    "TV"
   ],
   [
-   25,
+   26,
    "LM pilot",
    "leaves LM after commander by",
    "about 25 minutes"
   ],
   [
-   25,
+   26,
    "Early Apollo Scientific Experiments Package (EASEP)",
    "deployed on",
    "lunar surface"
@@ -1237,43 +1189,43 @@
    "suit pocket"
   ],
   [
-   26,
+   27,
    "loose materials",
    "collected up to",
    "130 pounds"
   ],
   [
-   26,
+   27,
    "core samples",
    "stowed in",
    "air-tight sample return containers"
   ],
   [
-   26,
+   27,
    "SWC experiment",
    "placed for return in",
    "SRC"
   ],
   [
-   26,
+   27,
    "SWC experiment",
    "measures constituents of",
    "solar wind"
   ],
   [
-   26,
+   27,
    "Dr. Johannes Geiss",
    "principal experimenter of",
    "SWC experiment"
   ],
   [
-   26,
+   27,
    "Dr. Johannes Geiss",
    "affiliated with",
    "University of Bern"
   ],
   [
-   26,
+   27,
    "University of Bern",
    "located in",
    "Switzerland"
@@ -1297,25 +1249,25 @@
    "about 100 feet"
   ],
   [
-   27,
+   28,
    "PLSS backpacks",
    "jettisoned through",
    "LM front hatch"
   ],
   [
-   27,
+   28,
    "modularized equipment stowage assembly (MESA)",
    "located on",
    "LM descent stage"
   ],
   [
-   27,
+   28,
    "modularized equipment stowage assembly (MESA)",
    "houses",
    "Equipment for collecting and stowing lunar surface samples"
   ],
   [
-   27,
+   28,
    "commander",
    "unstows equipment from",
    "MESA"
@@ -1327,49 +1279,49 @@
    "loose lunar surface material"
   ],
   [
-   28,
+   29,
    "Extension handle",
    "fits",
    "large scoop"
   ],
   [
-   28,
+   29,
    "Extension handle",
    "fits",
    "core tubes"
   ],
   [
-   28,
+   29,
    "Extension handle",
    "fits",
    "hammer"
   ],
   [
-   28,
+   29,
    "Tongs",
    "collect",
    "samples of rock"
   ],
   [
-   28,
+   29,
    "Gnomon",
    "reference for",
    "lunar surface photography"
   ],
   [
-   28,
+   29,
    "Hammer",
    "drives",
    "core tubes"
   ],
   [
-   28,
+   29,
    "contingency lunar sample return container",
    "stowed in",
    "LM cabin"
   ],
   [
-   28,
+   29,
    "contingency lunar sample return container",
    "used by",
    "commander"
@@ -1387,43 +1339,43 @@
    "one liter"
   ],
   [
-   29,
+   30,
    "commander",
    "stows in pressure suit pocket",
    "contingency sample"
   ],
   [
-   29,
+   30,
    "commander",
    "deploys",
    "Early Apollo Scientific Experiments Package (EASEP)"
   ],
   [
-   29,
+   30,
    "lunar module pilot",
    "deploys",
    "Early Apollo Scientific Experiments Package (EASEP)"
   ],
   [
-   29,
+   30,
    "commander",
    "deploys",
    "Solar Wind Composition (SWC) experiment"
   ],
   [
-   29,
+   30,
    "lunar module pilot",
    "deploys",
    "Solar Wind Composition (SWC) experiment"
   ],
   [
-   29,
+   30,
    "LM ascent stage",
    "lifts off after",
    "22-hour"
   ],
   [
-   29,
+   30,
    "LM ascent stage",
    "rendezvous with",
    "CSM"
@@ -1447,3481 +1399,3403 @@
    "6,055 fps"
   ],
   [
-   30,
+   31,
    "LM crew",
    "computes rendezvous with",
    "CSM"
   ],
   [
-   30,
+   31,
    "CSM",
    "distance ahead of LM",
    "255 nm"
   ],
   [
-   30,
+   31,
    "LM RCS thrusters",
    "used by",
    "LM"
   ],
   [
-   30,
+   32,
    "Apollo 11",
    "prime recovery line in",
    "mid-Pacific"
   ],
   [
-   30,
+   32,
    "prime recovery line",
    "runs along",
    "175th west meridian of longitude"
   ],
   [
-   30,
+   32,
    "prime recovery line",
    "above",
    "15 degrees north latitude"
   ],
   [
-   30,
+   32,
    "prime recovery line",
    "jogs below equator to",
    "165 degrees west longitude"
   ],
   [
-   31,
+   32,
    "USS Hornet",
    "prime recovery ship of",
    "Apollo 11"
   ],
   [
-   31,
+   32,
    "USS Hornet",
    "stationed near",
    "end-of-mission aiming point"
   ],
   [
-   31,
+   32,
    "Splashdown",
    "latitude",
    "10.6 degrees north"
   ],
   [
-   31,
+   32,
    "Splashdown",
    "longitude",
    "172.5 degrees west"
   ],
   [
-   31,
+   32,
    "Splashdown",
    "ground elapsed time",
    "195 hrs 15 min"
   ],
   [
-   31,
+   32,
    "lunar landing mission",
    "launched on",
    "July 16"
   ],
   [
-   31,
+   33,
    "antipode",
    "directly opposite",
    "Moon"
   ],
   [
-   31,
+   33,
    "antipode",
    "projected through center of",
    "Earth"
   ],
   [
-   32,
+   33,
    "Launch abort landing areas",
    "extend downrange from Kennedy Space Center",
    "3,200 nautical miles"
   ],
   [
-   32,
+   33,
    "Launch abort landing areas",
    "extend downrange from",
    "Kennedy Space Center"
   ],
   [
-   32,
+   33,
    "destroyer USS New",
    "on station in",
    "launch abort area"
   ],
   [
-   32,
+   33,
    "insertion tracking ship USNS Vanguard",
    "on station in",
    "launch abort area"
   ],
   [
-   32,
+   33,
    "minesweeper-countermeasures ship USS Ozark",
    "on station in",
    "launch abort area"
   ],
   [
-   32,
+   34,
    "13 HC-130 aircraft",
    "on standby at",
    "Guam"
   ],
   [
-   32,
+   34,
    "13 HC-130 aircraft",
    "on standby at",
    "Hawaii"
   ],
   [
-   32,
+   34,
    "13 HC-130 aircraft",
    "on standby at",
    "Bermuda"
   ],
   [
-   32,
+   34,
    "13 HC-130 aircraft",
    "on standby at",
    "Lajes, Azores"
   ],
   [
-   32,
+   34,
    "13 HC-130 aircraft",
    "on standby at",
    "Ascension Island"
   ],
   [
-   32,
+   34,
    "13 HC-130 aircraft",
    "on standby at",
    "Mauritius"
   ],
   [
-   32,
+   34,
    "13 HC-130 aircraft",
    "on standby at",
    "Panama Canal Zone"
   ],
   [
-   33,
+   34,
    "Apollo 11 recovery operations",
    "directed from",
    "Recovery Operations Control Room"
   ],
   [
-   33,
+   34,
    "Recovery Operations Control Room",
    "located in",
    "Mission Control Center"
   ],
   [
-   33,
+   34,
    "Apollo 11 recovery operations",
    "supported by",
    "Atlantic Recovery Control Center"
   ],
   [
-   33,
+   34,
    "Apollo 11 recovery operations",
    "supported by",
    "Pacific Recovery Control Center"
   ],
   [
-   33,
+   34,
    "Atlantic Recovery Control Center",
    "located in",
    "Norfolk, Va."
   ],
   [
-   33,
+   34,
    "Pacific Recovery Control Center",
    "located in",
    "Kunia, Hawaii"
   ],
   [
-   33,
+   35,
    "Apollo 11 crew",
    "will don",
    "biological isolation garments"
   ],
   [
-   33,
+   35,
    "recovery swimmer",
    "passes through spacecraft hatch",
    "biological isolation garments"
   ],
   [
-   33,
+   35,
    "Apollo 11 crew",
    "carried by helicopter to",
    "Hornet"
   ],
   [
-   33,
+   35,
    "Apollo 11 crew",
    "will enter",
    "Mobile Quarantine Facility (MQF)"
   ],
   [
-   33,
+   35,
    "Apollo 11 crew",
    "enters quarantine facility after landing",
    "about 90 minutes"
   ],
   [
-   34,
+   35,
    "MQF",
    "offloaded at",
    "Ford Island, Hawaii"
   ],
   [
-   34,
+   35,
    "MQF",
    "loaded on",
    "C-141 aircraft"
   ],
   [
-   34,
+   35,
    "C-141 aircraft",
    "flies to",
    "Ellington AFB, Texas"
   ],
   [
-   34,
+   35,
    "MQF",
    "trucked to",
    "Lunar Receiving Laboratory (LRL)"
   ],
   [
-   34,
+   35,
    "crew",
    "arrives at",
    "Lunar Receiving Laboratory (LRL)"
   ],
   [
-   34,
+   36,
    "crew",
    "arrival date",
    "July 27"
   ],
   [
-   34,
+   36,
    "crew",
    "will go into",
    "LRL Crew Reception area"
   ],
   [
-   34,
+   36,
    "crew",
    "quarantined for",
    "21 days"
   ],
   [
-   34,
-   "command module",
-   "arrives later at",
-   "Lunar Receiving Laboratory (LRL)"
-  ],
-  [
-   34,
+   37,
    "Two television cameras",
    "carried aboard",
    "Apollo 11"
   ],
   [
-   35,
+   37,
    "color camera",
    "same type used on",
    "Apollo 10"
   ],
   [
-   35,
+   37,
    "color camera",
    "stowed for use aboard",
    "command module"
   ],
   [
-   35,
+   37,
    "black-and-white Apollo lunar television camera",
    "stowed in",
    "LM descent stage"
   ],
   [
-   35,
+   37,
    "black-and-white Apollo lunar television camera",
    "televises first step onto",
    "Moon"
   ],
   [
-   35,
+   37,
    "black-and-white Apollo lunar television camera",
    "weighs",
    "7.25 pounds"
   ],
   [
-   35,
+   37,
    "black-and-white Apollo lunar television camera",
    "draws",
    "6.5 watts"
   ],
   [
-   35,
+   37,
    "black-and-white Apollo lunar television camera",
    "powered by",
    "24-32 volts DC"
   ],
   [
-   35,
+   37,
    "black-and-white Apollo lunar television camera",
    "scan rate",
    "10 frames-per-second"
   ],
   [
-   35,
+   37,
    "black-and-white Apollo lunar television camera",
    "resolution",
    "320 lines-per-frame"
   ],
   [
-   35,
-   "black-and-white Apollo lunar television camera",
-   "stowed in",
-   "MESA (Modular Equipment Stowage Assembly)"
-  ],
-  [
-   35,
+   38,
    "MESA (Modular Equipment Stowage Assembly)",
    "located in",
    "LM descent stage"
   ],
   [
-   35,
+   38,
    "Armstrong",
    "starts down",
    "LM ladder"
   ],
   [
-   36,
+   38,
    "TV camera",
    "swings down on",
    "MESA"
   ],
   [
-   36,
+   38,
    "Armstrong",
    "will mount",
    "TV camera"
   ],
   [
-   36,
+   39,
    "Apollo lunar television camera",
    "built by",
    "Westinghouse Electric Corp., Aerospace Division"
   ],
   [
-   36,
+   39,
    "Westinghouse Electric Corp., Aerospace Division",
    "located in",
    "Baltimore, Md."
   ],
   [
-   37,
+   39,
    "color TV camera",
    "made by",
    "Westinghouse"
   ],
   [
-   37,
+   39,
    "color TV camera",
    "weighs",
    "12-pound"
   ],
   [
-   37,
+   39,
    "three-inch monitor",
    "mountable in",
    "command module"
   ],
   [
-   37,
+   39,
    "black-and-white signal",
    "converted to color at",
    "Mission Control Center"
   ],
   [
-   38,
+   40,
    "70mm Hasselblad electric camera",
    "stowed aboard",
    "command module"
   ],
   [
-   38,
+   40,
    "Hasselblad 70mm lunar surface superwide angle cameras",
    "stowed aboard",
    "LM"
   ],
   [
-   38,
+   40,
    "35mm stereo close-up camera",
    "stowed in",
    "LM MESA"
   ],
   [
-   38,
+   40,
    "Maurer 16mm data acquisition cameras",
    "carried in",
    "CSM"
   ],
   [
-   38,
+   40,
    "Maurer 16mm data acquisition cameras",
    "carried in",
    "LM"
   ],
   [
-   38,
+   40,
    "Armstrong",
    "will use",
    "Hasselblad lunar surface camera"
   ],
   [
-   38,
+   40,
    "Aldrin",
    "will use",
    "Hasselblad lunar surface camera"
   ],
   [
-   39,
+   41,
    "35mm stereo close-up camera",
    "stowed in",
    "MESA"
   ],
   [
-   39,
+   41,
    "35mm stereo close-up camera",
    "shoots",
    "24mm square color stereo pairs"
   ],
   [
-   39,
+   41,
    "35mm stereo close-up camera",
    "equipped with",
    "stand-off hood"
   ],
   [
-   40,
+   42,
    "film casette",
    "stowed in",
    "commander's contingency sample container pocket"
   ],
   [
-   40,
+   42,
    "camera body",
    "left on",
    "lunar surface"
   ],
   [
-   40,
+   43,
    "craters",
    "range in diameter up to",
    "180 miles"
   ],
   [
-   40,
+   43,
    "craters",
    "thought formed by impact of",
    "meteorites"
   ],
   [
-   41,
+   43,
    "Gravity",
    "one-sixth that of",
    "Earth"
   ],
   [
-   41,
+   43,
    "Micrometeoroids",
    "pelt",
    "Moon"
   ],
   [
-   42,
+   44,
    "Lunar Orbiter spacecraft",
    "spacecraft of",
    "NASA"
   ],
   [
-   42,
+   45,
    "Moon",
    "has diameter",
    "2,160 miles"
   ],
   [
-   42,
+   45,
    "Moon",
    "has circumference",
    "6,790 miles"
   ],
   [
-   42,
+   45,
    "Moon",
    "mean distance from Earth",
    "238,857 miles"
   ],
   [
-   43,
-   "Apollo Site Selection Board",
-   "board of",
-   "NASA"
-  ],
-  [
-   43,
-   "Apollo Site Selection Board",
-   "studies landing sites for",
-   "Apollo lunar module"
-  ],
-  [
-   43,
+   45,
    "Month",
    "lasts",
    "27 days, 7 hours, 43 minutes"
   ],
   [
-   43,
+   45,
    "Mean velocity in orbit",
    "is",
    "2,287 miles per hour"
   ],
   [
-   43,
+   45,
    "Escape velocity",
    "is",
    "1.48 miles per second"
   ],
   [
-   44,
+   46,
+   "Apollo Site Selection Board",
+   "board of",
+   "NASA"
+  ],
+  [
+   46,
+   "Apollo Site Selection Board",
+   "studies landing sites for",
+   "Apollo lunar module"
+  ],
+  [
+   46,
    "Lunar Orbiter spacecraft",
    "provided photographs for selection of",
    "final sites"
   ],
   [
-   44,
+   46,
    "Surveyor spacecraft",
    "provided photos and surface data for",
    "final sites"
   ],
   [
-   44,
+   46,
    "Surveyor spacecraft",
    "soft-landed on",
    "Moon"
   ],
   [
-   44,
+   47,
    "original sites",
    "located on visible side of",
    "Moon"
   ],
   [
-   44,
+   47,
    "original sites",
    "east and west of Moon's center within",
    "45 degrees"
   ],
   [
-   44,
+   47,
    "original sites",
    "north and south of equator within",
    "5 degrees"
   ],
   [
-   45,
-   "Apollo spacecraft",
-   "used for",
-   "Apollo 11 mission"
-  ],
-  [
-   45,
-   "Apollo spacecraft",
-   "comprises",
-   "Command Module 107"
-  ],
-  [
-   45,
-   "Apollo spacecraft",
-   "comprises",
-   "Service Module 107"
-  ],
-  [
-   45,
-   "Apollo spacecraft",
-   "comprises",
-   "Lunar Module 5"
-  ],
-  [
-   45,
-   "Apollo spacecraft",
-   "comprises",
-   "spacecraft-lunar module adapter (SLA)"
-  ],
-  [
-   45,
-   "Apollo spacecraft",
-   "comprises",
-   "launch escape system"
-  ],
-  [
-   45,
+   49,
    "approach path and landing area",
    "slope less than",
    "2 degrees"
   ],
   [
-   46,
+   50,
+   "Apollo spacecraft",
+   "used for",
+   "Apollo 11 mission"
+  ],
+  [
+   50,
+   "Apollo spacecraft",
+   "comprises",
+   "Command Module 107"
+  ],
+  [
+   50,
+   "Apollo spacecraft",
+   "comprises",
+   "Service Module 107"
+  ],
+  [
+   50,
+   "Apollo spacecraft",
+   "comprises",
+   "Lunar Module 5"
+  ],
+  [
+   50,
+   "Apollo spacecraft",
+   "comprises",
+   "spacecraft-lunar module adapter (SLA)"
+  ],
+  [
+   50,
+   "Apollo spacecraft",
+   "comprises",
+   "launch escape system"
+  ],
+  [
+   50,
    "SLA",
    "mating structure atop",
    "S-IVB stage"
   ],
   [
-   46,
+   50,
    "S-IVB stage",
    "stage of",
    "Saturn V launch vehicle"
   ],
   [
-   46,
+   50,
    "SLA",
    "housing for",
    "lunar module"
   ],
   [
-   46,
+   50,
    "Launch Escape System (LES)",
    "propels to safety",
    "command module"
   ],
   [
-   46,
+   50,
    "Launch Escape System (LES)",
    "mounted by four frangible bolts to",
    "command module"
   ],
   [
-   46,
+   51,
    "launch escape system motor",
    "thrust",
    "147,000 pound-thrust"
   ],
   [
-   46,
+   51,
    "pitch control motor",
    "thrust",
    "2,400-pound-thrust"
   ],
   [
-   46,
+   51,
    "tower jettison motor",
    "thrust",
    "31,500-pound-thrust"
   ],
   [
-   46,
-   "Launch Escape System (LES)",
-   "height",
-   "33 feet"
-  ],
-  [
-   46,
-   "Launch Escape System (LES)",
-   "base diameter",
-   "four feet"
-  ],
-  [
-   46,
-   "Launch Escape System (LES)",
-   "weighs",
-   "8,910 pounds"
-  ],
-  [
-   47,
+   51,
    "Command Module (CM)",
    "height",
    "11 feet 5 inches"
   ],
   [
-   47,
+   51,
    "Command Module (CM)",
    "base diameter",
    "12 feet 10 inches"
   ],
   [
-   47,
+   51,
    "Command Module (CM)",
    "launch weight",
    "12,250 pounds"
   ],
   [
-   47,
+   52,
    "Heat-shields",
    "made of",
    "brazed stainless steel honeycomb"
   ],
   [
-   47,
+   52,
    "Heat-shields",
    "outer layer of",
    "phenolic epoxy resin"
   ],
   [
-   47,
+   52,
    "Heat-shields",
    "thickness at apex",
    "0.7 inch"
   ],
   [
-   47,
+   52,
    "Heat-shields",
    "thickness at aft end",
    "2.7 inches"
   ],
   [
-   47,
+   53,
    "lunar module",
    "designed for operations near and on",
    "Moon"
   ],
   [
-   48,
+   53,
    "lunar module",
    "height",
    "22 feet 11 inches"
   ],
   [
-   48,
+   53,
    "lunar module",
    "width diagonally across landing gear",
    "31 feet"
   ],
   [
-   48,
+   53,
    "ascent stage",
    "stage of",
    "lunar module"
   ],
   [
-   48,
+   53,
    "descent stages",
    "stage of",
    "lunar module"
   ],
   [
-   48,
+   53,
    "ascent stage",
    "joined by four explosive bolts and umbilicals to",
    "descent stages"
   ],
   [
-   48,
+   53,
    "ascent stage",
    "rendezvous and docking with",
    "CSM"
   ],
   [
-   48,
+   53,
    "crew compartment",
    "section of",
    "ascent stage"
   ],
   [
-   48,
+   53,
    "midsection",
    "section of",
    "ascent stage"
   ],
   [
-   48,
+   53,
    "aft equipment bay",
    "section of",
    "ascent stage"
   ],
   [
-   48,
+   54,
    "crew compartment",
    "pressurized to",
    "4.8 psig"
   ],
   [
-   48,
+   54,
    "midsection",
    "pressurized to",
    "4.8 psig"
   ],
   [
-   48,
+   54,
    "LM cabin",
    "volume",
    "235 cubic feet"
   ],
   [
-   49,
+   54,
    "ascent stage",
    "height",
    "12 feet 4 inches"
   ],
   [
-   49,
+   54,
    "ascent stage",
    "diameter",
    "14 feet 1 inch"
   ],
   [
-   49,
+   54,
    "cylindrical crew compartment",
    "made of",
    "machined longerons"
   ],
   [
-   49,
+   54,
    "cylindrical crew compartment",
    "made of",
    "fusion-welded aluminum sheet"
   ],
   [
-   49,
+   54,
    "cylindrical crew compartment",
    "diameter",
    "92 inches"
   ],
   [
-   49,
+   54,
    "cylindrical crew compartment",
    "depth",
    "42 inches"
   ],
   [
-   49,
+   55,
    "Two flight stations",
    "equipped with",
    "control and display panels"
   ],
   [
-   49,
+   55,
    "Two flight stations",
    "equipped with",
    "two front windows"
   ],
   [
-   49,
+   55,
    "Two flight stations",
    "equipped with",
    "overhead docking window"
   ],
   [
-   49,
+   55,
    "alignment optical telescope",
    "located between",
    "two flight stations"
   ],
   [
-   49,
-   "cylindrical crew compartment",
-   "habitable volume",
-   "160 cubic feet"
-  ],
-  [
-   50,
+   56,
    "Apollo 11 spacecraft",
    "boosted by",
    "sixth Saturn V launch vehicle"
   ],
   [
-   50,
+   56,
    "Saturn V launch vehicle",
    "height",
    "281-foot"
   ],
   [
-   50,
+   56,
    "Saturn V launch vehicle",
    "payload to 105 nm Earth orbit",
    "125-ton"
   ],
   [
-   50,
+   56,
    "Saturn V launch vehicle",
    "boosts to lunar orbit",
    "about 50 tons"
   ],
   [
-   50,
+   56,
    "Saturn V launch vehicle",
    "developed by",
    "NASA-Marshall Space Flight Center"
   ],
   [
-   50,
+   57,
    "third Saturn V (AS-503)",
    "carried",
    "Apollo 8"
   ],
   [
-   51,
+   57,
    "Saturn V rockets",
    "launched on",
    "November 9, 1967"
   ],
   [
-   51,
+   57,
    "Saturn V rockets",
    "launched on",
    "April 4, 1968"
   ],
   [
-   51,
+   57,
    "Saturn V rockets",
    "launched on",
    "December 21, 1968"
   ],
   [
-   51,
+   57,
    "Saturn V rockets",
    "launched on",
    "March 3, 1969"
   ],
   [
-   51,
+   57,
    "Saturn V rockets",
    "launched on",
    "May 18, 1969"
   ],
   [
-   51,
+   57,
    "Saturn V rockets",
    "carried crew of",
    "Apollo 8"
   ],
   [
-   51,
+   57,
    "Saturn V rockets",
    "carried crew of",
    "9"
   ],
   [
-   51,
+   57,
    "Saturn V rockets",
    "carried crew of",
    "10"
   ],
   [
-   51,
+   58,
    "Range Safety Officer",
    "may act against hazard from",
    "remaining intact vehicle"
   ],
   [
-   52,
+   58,
    "first stage (S-IC)",
    "developed jointly by",
    "National Aeronautics and Space Administration's Marshall Space Flight Center"
   ],
   [
-   52,
+   58,
    "first stage (S-IC)",
    "developed jointly by",
    "Boeing Co."
   ],
   [
-   52,
+   58,
    "first stage (S-IC)",
    "has thrust of",
    "7.6 million pound"
   ],
   [
-   52,
+   58,
    "Marshall Center",
    "assembled",
    "four S-IC stages"
   ],
   [
-   52,
+   58,
    "Boeing",
    "assembles",
    "Subsequent flight stages"
   ],
   [
-   52,
+   58,
    "Michoud Assembly Facility",
    "located in",
    "New Orleans"
   ],
   [
-   52,
+   58,
    "Boeing",
    "assembles stages at",
    "Michoud Assembly Facility"
   ],
   [
-   52,
+   58,
    "booster stage",
    "height",
    "138 feet"
   ],
   [
-   52,
+   58,
    "booster stage",
    "diameter",
    "33 feet"
   ],
   [
-   52,
+   58,
    "five engines",
    "burn",
    "kerosene (RP-1) fuel"
   ],
   [
-   52,
+   58,
    "five engines",
    "burn",
    "liquid oxygen"
   ],
   [
-   52,
+   59,
    "five F-1 engines",
    "propellant flow rate",
    "29,364.5 pounds (2,230 gallons) per second"
   ],
   [
-   53,
+   59,
    "Space Division of North American Rockwell Corp.",
    "builds",
    "S-II stage"
   ],
   [
-   53,
+   59,
    "S-II stage",
    "built at",
    "Seal Beach, California"
   ],
   [
-   53,
+   59,
    "S-II stage",
    "has thrust of",
    "1 million pound"
   ],
   [
-   53,
+   59,
    "Four of the engines",
    "mounted on",
    "ring"
   ],
   [
-   53,
+   59,
    "Four of the engines",
    "mounted at intervals of",
    "90 degree"
   ],
   [
-   53,
+   59,
    "fifth engine",
    "mounted rigidly in",
    "center"
   ],
   [
-   54,
+   60,
    "S-II for Apollo 11",
    "static tested by",
    "North American Rockwell"
   ],
   [
-   54,
+   60,
    "S-II for Apollo 11",
    "static tested at",
    "NASA-Mississippi Test Facility"
   ],
   [
-   54,
+   60,
    "S-II for Apollo 11",
    "static tested on",
    "September 3, 1968"
   ],
   [
-   54,
+   60,
    "S-II for Apollo 11",
    "shipped to test site via",
    "Panama Canal"
   ],
   [
-   54,
+   60,
    "third stage (S-IVB)",
    "developed by",
    "McDonnell Douglas Astronautics Co."
   ],
   [
-   54,
+   60,
    "stage",
    "length",
    "81 foot 7 inch"
   ],
   [
-   54,
+   60,
    "stage",
    "diameter",
    "33 foot"
   ],
   [
-   54,
+   60,
    "forward skirt",
    "attaches to",
    "third stage"
   ],
   [
-   54,
+   60,
    "interstage section",
    "attaches to",
    "first stage"
   ],
   [
-   54,
+   60,
    "liquid oxygen tank",
    "separated by insulted common bulkhead from",
    "hydrogen tank"
   ],
   [
-   54,
+   60,
    "engines",
    "mounted on",
    "thrust structure"
   ],
   [
-   55,
+   61,
    "stage",
    "passed static firing test at",
    "Sacramento, Calif."
   ],
   [
-   55,
+   61,
    "stage",
    "passed static firing test on",
    "July 17, 1968"
   ],
   [
-   55,
+   61,
    "stage",
    "flown to",
    "NASA-Kennedy Space Center"
   ],
   [
-   55,
+   61,
    "stage",
    "flown by",
    "Super Guppy"
   ],
   [
-   55,
+   61,
    "S-IVB",
    "length",
    "58 feet 4 inches"
   ],
   [
-   55,
+   61,
    "S-IVB",
    "diameter",
    "21 feet 8 inches"
   ],
   [
-   55,
+   61,
    "S-IVB",
    "dry weight",
    "25,000 pounds"
   ],
   [
-   55,
+   61,
    "S-IVB",
    "weight at first ignition",
    "262,000 pounds"
   ],
   [
-   55,
+   61,
    "liquid oxygen",
    "temperature",
    "293 degrees below zero Fahrenheit"
   ],
   [
-   55,
+   61,
    "liquid hydrogen",
    "temperature",
    "423 degrees below zero"
   ],
   [
-   56,
+   62,
    "J-2 engine",
    "produces maximum thrust of",
    "230,000 pounds"
   ],
   [
-   56,
+   62,
    "instrument unit (IU)",
    "has height of",
    "three feet"
   ],
   [
-   56,
+   62,
    "instrument unit (IU)",
    "has diameter of",
    "21 feet 8 inches"
   ],
   [
-   56,
+   62,
    "instrument unit (IU)",
    "weighs",
    "4,306 pounds"
   ],
   [
-   56,
+   62,
    "instrument unit (IU)",
    "contains",
    "guidance, navigation and control equipment"
   ],
   [
-   56,
+   62,
    "path-adaptive guidance scheme",
    "used in",
    "Saturn V instrument unit"
   ],
   [
-   56,
+   62,
    "programmed trajectory",
    "used during",
    "first stage boost"
   ],
   [
-   57,
+   63,
    "International Business Machines Corp.",
    "prime contractor for",
    "instrument unit"
   ],
   [
-   57,
+   63,
    "International Business Machines Corp.",
    "supplier of",
    "guidance signal processor"
   ],
   [
-   57,
+   63,
    "International Business Machines Corp.",
    "supplier of",
    "guidance computer"
   ],
   [
-   57,
+   63,
    "Saturn V",
    "has",
    "41 rocket engines"
   ],
   [
-   57,
+   63,
    "41 rocket engines",
    "minimum thrust rating",
    "72 pounds"
   ],
   [
-   57,
+   63,
    "41 rocket engines",
    "maximum thrust rating over",
    "1.5 million pounds"
   ],
   [
-   57,
+   63,
    "five F-1 engines",
    "part of",
    "first stage"
   ],
   [
-   57,
+   63,
    "five F-1 engines",
    "burn",
    "RP-1 (kerosene)"
   ],
   [
-   57,
+   63,
    "five F-1 engines",
    "burn",
    "liquid oxygen"
   ],
   [
-   58,
+   64,
    "Engines in the first stage",
    "liftoff thrust each",
    "1,530,771 pounds"
   ],
   [
-   58,
+   64,
    "Engines in the first stage",
    "thrust each before cutoff",
    "1,817,684 pounds"
   ],
   [
-   58,
+   64,
    "F-1 engine",
    "weighs almost",
    "10 tons"
   ],
   [
-   58,
+   64,
    "F-1 engine",
    "height more than",
    "18 feet"
   ],
   [
-   58,
+   64,
    "F-1 engine",
    "nozzle-exit diameter nearly",
    "14 feet"
   ],
   [
-   58,
+   64,
    "F-1 engine",
    "consumes per second almost",
    "three tons"
   ],
   [
-   58,
+   64,
    "cluster of five J-2 engines",
    "main propulsion for",
    "second stage"
   ],
   [
-   58,
+   64,
    "cluster of five J-2 engines",
    "burns",
    "liquid hydrogen"
   ],
   [
-   58,
+   64,
    "cluster of five J-2 engines",
    "burns",
    "liquid oxygen"
   ],
   [
-   59,
+   65,
    "Each engine",
    "mean thrust more than",
    "227,000 pounds"
   ],
   [
-   59,
+   65,
    "Each engine",
    "mean thrust at mixture ratio",
    "5:1"
   ],
   [
-   59,
+   65,
    "stage",
    "total mean thrust more than",
    "1.135 million pounds"
   ],
   [
-   59,
+   65,
    "J-2",
    "weighs",
    "3,500-pound"
   ],
   [
-   59,
+   65,
    "J-2",
    "more efficient than",
    "F-1"
   ],
   [
-   59,
+   65,
    "J-2",
    "burns",
    "hydrogen"
   ],
   [
-   59,
+   65,
    "F-1",
    "produced by",
    "Rocketdyne Division of North American Rockwell Corp."
   ],
   [
-   59,
+   65,
    "J-2",
    "produced by",
    "Rocketdyne Division of North American Rockwell Corp."
   ],
   [
-   60,
+   66,
    "Saturn V launch vehicle",
    "has in-flight measurement count",
    "1,348 measurements"
   ],
   [
-   60,
+   66,
    "center engine of the S-II",
    "was cut off early during",
    "Apollo 10 flight"
   ],
   [
-   60,
+   66,
    "longitudinal oscillations",
    "reported by astronauts on",
    "Apollo 9 mission"
   ],
   [
-   61,
+   67,
    "intravehicular pressure garment assembly",
    "worn by",
    "command module pilot"
   ],
   [
-   61,
+   67,
    "extravehicular pressure garment assembly",
    "worn by",
    "commander"
   ],
   [
-   61,
+   67,
    "extravehicular pressure garment assembly",
    "worn by",
    "lunar module pilot"
   ],
   [
-   61,
+   67,
    "extravehicular version",
    "has over basic suit",
    "integral thermal/meteoroid garment"
   ],
   [
-   61,
+   67,
    "basic pressure garment",
    "includes",
    "nomex comfort layer"
   ],
   [
-   61,
+   67,
    "basic pressure garment",
    "includes",
    "neoprene-coated nylon pressure bladder"
   ],
   [
-   61,
+   67,
    "basic pressure garment",
    "includes",
    "nylon restraint layer"
   ],
   [
-   62,
+   68,
    "extravehicular suit",
    "part of",
    "extravehicular mobility unit (EMU)"
   ],
   [
-   62,
+   68,
    "liquid cooling garment",
    "part of",
    "extravehicular mobility unit (EMU)"
   ],
   [
-   62,
+   68,
    "portable life support system (PLSS)",
    "part of",
    "extravehicular mobility unit (EMU)"
   ],
   [
-   62,
+   68,
    "oxygen purge system",
    "part of",
    "extravehicular mobility unit (EMU)"
   ],
   [
-   62,
+   68,
    "lunar extravehicular visor assembly",
    "part of",
    "extravehicular mobility unit (EMU)"
   ],
   [
-   62,
+   68,
    "extravehicular mobility unit (EMU)",
    "provides life support for",
    "four-hour mission"
   ],
   [
-   62,
+   68,
    "EMU",
    "total weight",
    "183 pounds"
   ],
   [
-   62,
+   68,
    "intravehicular suit",
    "weighs",
    "35.6 pounds"
   ],
   [
-   62,
+   68,
    "PLSS",
    "circulates cooling water through",
    "Liquid cooling garment"
   ],
   [
-   62,
+   68,
    "Liquid cooling garment",
    "replaces during EVA",
    "constant wear-garment"
   ],
   [
-   63,
+   69,
    "Portable life support system",
    "supplies oxygen at",
    "3.9 psi"
   ],
   [
-   63,
+   69,
    "Portable life support system",
    "supplies cooling water to",
    "liquid cooling garment"
   ],
   [
-   63,
+   69,
    "lithium hydroxide canister",
    "cleanses return oxygen for",
    "Portable life support system"
   ],
   [
-   63,
+   69,
    "Oxygen purge system",
    "mounted atop",
    "PLSS"
   ],
   [
-   63,
+   69,
    "Oxygen purge system",
    "provides contingency supply for",
    "30-minute"
   ],
   [
-   63,
+   69,
    "two two-pound bottles",
    "pressurized to",
    "5,880 psia"
   ],
   [
-   63,
+   70,
    "Apollo 11 crew",
    "selects menu from",
    "food selection list"
   ],
   [
-   63,
+   70,
    "food selection list",
    "comprises",
    "More than 70 items"
   ],
   [
-   64,
+   70,
    "Balanced meals for five days",
    "packed in",
    "man/day overwraps"
   ],
   [
-   64,
+   70,
    "snack pantry",
    "permits locating food for",
    "crew"
   ],
   [
-   64,
+   71,
    "dispenser for drinking water",
    "water source in",
    "command module"
   ],
   [
-   64,
+   71,
    "two water spigots",
    "water source in",
    "command module"
   ],
   [
-   64,
+   71,
    "two water spigots",
    "located at",
    "food preparation station"
   ],
   [
-   64,
+   71,
    "two water spigots",
    "one supplies water at",
    "about 155 degrees F"
   ],
   [
-   64,
+   71,
    "two water spigots",
    "other supplies water at",
    "about 55 degrees F"
   ],
   [
-   65,
+   71,
    "Command module potable water",
    "supplied from",
    "service module fuel cell byproduct water"
   ],
   [
-   65,
+   71,
    "food bag",
    "kneaded for",
    "about three minutes"
   ],
   [
-   65,
+   71,
    "germicide pills",
    "attached to",
    "food bags"
   ],
   [
-   65,
+   71,
    "bags",
    "stowed in",
    "waste disposal compartments"
   ],
   [
-   65,
+   72,
    "two-ounce tube of toothpaste",
    "packaged with",
    "food"
   ],
   [
-   65,
+   72,
    "toothbrush",
    "packaged with",
    "food"
   ],
   [
-   66,
+   72,
    "man-meal package",
    "contains",
    "3.5-by-four-inch wet-wipe cleansing towel"
   ],
   [
-   66,
+   72,
    "three packages of 12-by-12-inch dry towels",
    "stowed beneath",
    "command module pilot's couch"
   ],
   [
-   66,
+   72,
    "package",
    "contains",
    "seven towels"
   ],
   [
-   66,
+   72,
    "medical kit",
    "contains",
    "three motion sickness injectors"
   ],
   [
-   66,
+   72,
    "medical kit",
    "contains",
    "three pain suppression injectors"
   ],
   [
-   66,
+   72,
    "medical kit",
    "contains",
    "two-ounce bottle first aid ointment"
   ],
   [
-   66,
+   72,
    "medical kit",
    "contains",
    "three nasal sprays"
   ],
   [
-   66,
+   72,
    "medical kit",
    "contains",
    "12 adhesive bandages"
   ],
   [
-   66,
+   72,
    "medical kit",
    "contains",
    "one oral thermometer"
   ],
   [
-   66,
+   72,
    "medical kit",
    "contains",
    "four spare crew biomedical harnesses"
   ],
   [
-   66,
+   73,
    "medical kit",
    "contains",
    "72 aspirin"
   ],
   [
-   66,
+   73,
    "medical kit",
    "contains",
    "60 antibiotic"
   ],
   [
-   67,
+   73,
    "survival kit",
    "stowed in",
    "two rucksacks"
   ],
   [
-   67,
+   73,
    "survival kit",
    "stowed in",
    "right-hand forward equipment bay"
   ],
   [
-   67,
+   73,
    "right-hand forward equipment bay",
    "above",
    "lunar module pilot"
   ],
   [
-   67,
+   73,
    "rucksack No. 1",
    "contains",
    "two combination survival lights"
   ],
   [
-   67,
+   73,
    "rucksack No. 1",
    "contains",
    "one desalter kit"
   ],
   [
-   67,
+   73,
    "rucksack No. 1",
    "contains",
    "one radio beacon"
   ],
   [
-   67,
+   73,
    "rucksack No. 1",
    "contains",
    "one knife in sheath"
   ],
   [
-   67,
+   73,
    "rucksack No. 1",
    "contains",
    "three water containers"
   ],
   [
-   67,
+   74,
    "crewmen of Apollo 11",
    "training per mission hour",
    "more than five hours"
   ],
   [
-   67,
+   74,
    "lunar-orbit mission",
    "duration",
    "eight-day"
   ],
   [
-   68,
+   74,
    "Apollo 11 crew training syllabus",
    "included hours of training",
    "More than 1,000 hours"
   ],
   [
-   68,
+   74,
    "Apollo 11 crewmen",
    "took part in checkouts at",
    "North American Rockwell plant"
   ],
   [
-   68,
+   74,
    "North American Rockwell plant",
    "located in",
    "Downey, Calif."
   ],
   [
-   68,
+   74,
    "Apollo 11 crewmen",
    "took part in checkouts at",
    "Grumman Aircraft Engineering Corp."
   ],
   [
-   68,
+   74,
    "Grumman Aircraft Engineering Corp.",
    "located in",
    "Bethpage, N.Y."
   ],
   [
-   68,
+   74,
    "Apollo 11 crewmen",
    "took part in prelaunch testing at",
    "NASA Kennedy Space Center"
   ],
   [
-   68,
+   75,
    "Apollo Guidance and Navigation system",
    "briefings held at",
    "Massachusetts Institute of Technology Instrumentation Laboratory"
   ],
   [
-   69,
+   75,
    "command module and lunar module simulators",
    "located at",
    "MSC"
   ],
   [
-   69,
+   75,
    "command module and lunar module simulators",
    "located at",
    "KSC"
   ],
   [
-   69,
+   75,
    "command module and lunar module simulators",
    "training hours per man",
    "More than 400 hours"
   ],
   [
-   69,
+   75,
    "closed-loop simulations",
    "conducted with",
    "flight controllers"
   ],
   [
-   69,
+   75,
    "flight controllers",
    "based in",
    "Mission Control Center"
   ],
   [
-   69,
+   75,
    "MSC Flight Acceleration Facility manned centrifuge",
    "used for",
    "Entry corridor deceleration profiles"
   ],
   [
-   69,
+   76,
    "Apollo 11 scientific experiments",
    "stowed in",
    "LM's scientific equipment bay"
   ],
   [
-   69,
+   76,
    "LM's scientific equipment bay",
    "located in",
    "descent stage"
   ],
   [
-   69,
+   76,
    "Apollo 11 scientific experiments",
    "deployed near",
    "touchdown point of the lunar module"
   ],
   [
-   70,
+   76,
    "Early Apollo Scientific Experiments Package (EASEP)",
    "carried only on",
    "Apollo 11"
   ],
   [
-   70,
+   76,
    "Apollo Lunar Surface Experiment Package (ALSEP)",
    "carried on",
    "subsequent Apollo lunar landing missions"
   ],
   [
-   70,
+   76,
    "Early Apollo Scientific Experiments Package (EASEP)",
    "consists of",
    "passive seismic experiments package (PSEP)"
   ],
   [
-   70,
+   76,
    "Early Apollo Scientific Experiments Package (EASEP)",
    "consists of",
    "laser ranging retro-reflector (LRRR)"
   ],
   [
-   70,
-   "Early Apollo Scientific Experiments Package (EASEP)",
-   "total weight",
-   "about 170 pounds"
-  ],
-  [
-   70,
-   "Early Apollo Scientific Experiments Package (EASEP)",
-   "occupies",
-   "12 cubic feet"
-  ],
-  [
-   70,
-   "passive seismic experiments package (PSEP)",
-   "uses",
-   "three long-period seismometers"
-  ],
-  [
-   70,
-   "passive seismic experiments package (PSEP)",
-   "uses",
-   "one short-period vertical seismometer"
-  ],
-  [
-   70,
-   "passive seismic experiments package (PSEP)",
-   "measures",
-   "meteoroid impacts"
-  ],
-  [
-   70,
-   "passive seismic experiments package (PSEP)",
-   "measures",
-   "moonquakes"
-  ],
-  [
-   71,
+   78,
    "seismic experiment package",
    "has subsystem",
    "structure/thermal subsystem"
   ],
   [
-   71,
+   78,
    "seismic experiment package",
    "has subsystem",
    "electrical power subsystem"
   ],
   [
-   71,
+   78,
    "seismic experiment package",
    "has subsystem",
    "data subsystem"
   ],
   [
-   71,
+   78,
    "seismic experiment package",
    "has subsystem",
    "passive seismic experiment subsystem"
   ],
   [
-   71,
+   78,
    "electrical power subsystem",
    "generates",
    "34 to 46 watts"
   ],
   [
-   71,
+   78,
    "electrical power subsystem",
    "powered by",
    "solar panel array"
   ],
   [
-   71,
+   78,
    "data subsystem",
    "receives uplink commands from",
    "MSFN"
   ],
   [
-   71,
+   78,
    "passive seismic experiment subsystem",
    "measures",
    "lunar seismic activity"
   ],
   [
-   71,
+   78,
    "laser ranging retro-reflector experiment",
    "is",
    "retro-reflector array"
   ],
   [
-   71,
+   78,
    "retro-reflector array",
    "aimed toward",
    "Earth"
   ],
   [
-   71,
+   78,
    "retro-reflector array",
    "built of",
    "cubes of fused silica"
   ],
   [
-   72,
+   79,
    "Laser ranging beams",
    "measure",
    "Earth-Moon distances"
   ],
   [
-   72,
+   79,
    "McDonald Observatory",
    "beams lasers to",
    "LRRR"
   ],
   [
-   72,
+   79,
    "McDonald Observatory",
    "located at",
    "Ft. Davis, Tex."
   ],
   [
-   72,
+   79,
    "Lick Observatory",
    "beams lasers to",
    "LRRR"
   ],
   [
-   72,
+   79,
    "Lick Observatory",
    "located at",
    "Mt. Hamilton, Calif."
   ],
   [
-   72,
+   79,
    "Catalina Station",
    "station of",
    "University of Arizona"
   ],
   [
-   72,
+   79,
    "Catalina Station",
    "beams lasers to",
    "LRRR"
   ],
   [
-   72,
+   79,
    "Dr. C. O. Alley",
    "affiliated with",
    "University of Maryland"
   ],
   [
-   72,
+   79,
    "Dr. C. O. Alley",
    "principal investigator for",
    "Laser Ranging Retro Reflector"
   ],
   [
-   72,
+   79,
    "Dr. Garry Latham",
    "affiliated with",
    "Lamont Geological Observatory"
   ],
   [
-   72,
+   79,
    "Dr. Garry Latham",
    "principal investigator for",
    "Passive Seismic Experiments Package"
   ],
   [
-   73,
+   80,
    "Apollo Lunar Radioisotopic Heater (ALRH)",
    "developed by",
    "Atomic Energy Commission"
   ],
   [
-   73,
+   80,
    "isotopic heater system",
    "built into",
    "passive seismometer experiment package"
   ],
   [
-   73,
+   80,
    "Apollo 11 astronauts",
    "will leave on",
    "Moon"
   ],
   [
-   73,
+   80,
    "isotopic heater system",
    "protects",
    "seismic recorder"
   ],
   [
-   73,
+   80,
    "Apollo Lunar Radioisotopic Heater (ALRH)",
    "fueled with",
    "plutonium 238"
   ],
   [
-   73,
+   80,
    "each of the two heaters",
    "fuel amount",
    "about 1.2 ounces"
   ],
   [
-   74,
+   81,
    "lunar night",
    "lasts",
    "340-hour"
   ],
   [
-   74,
+   81,
    "15-watt heaters",
    "keep warm",
    "seismometer"
   ],
   [
-   74,
+   81,
    "seismometer",
    "minimum temperature",
    "-65 degrees below zero F."
   ],
   [
-   74,
+   81,
    "heaters",
    "diameter and length",
    "three inches"
   ],
   [
-   74,
+   81,
    "heaters",
    "weigh each",
    "two pounds and two ounces"
   ],
   [
-   74,
+   81,
    "complete seismometer package",
    "weighs",
    "100 pounds"
   ],
   [
-   74,
+   81,
    "plutonium fuel",
    "encased in",
    "tantalum-tungsten alloy"
   ],
   [
-   74,
+   81,
    "plutonium fuel",
    "encased in",
    "platinum-rhodium alloy"
   ],
   [
-   74,
+   81,
    "plutonium fuel",
    "encased in",
    "titanium"
   ],
   [
-   74,
+   81,
    "plutonium fuel",
    "encased in",
    "fibrous carbon"
   ],
   [
-   74,
+   81,
    "plutonium fuel",
    "encased in",
    "graphite"
   ],
   [
-   74,
+   81,
    "outside layer",
    "made of",
    "stainless steel"
   ],
   [
-   75,
+   81,
    "Sandia Laboratories",
    "located at",
    "Albuquerque, New Mexico"
   ],
   [
-   75,
+   81,
    "Sandia Laboratories",
    "performed",
    "Extensive safety analyses and tests"
   ],
   [
-   75,
+   82,
    "NASA's John F. Kennedy Space Center",
    "performs launch of",
    "Apollo 11 space vehicle"
   ],
   [
-   75,
+   82,
    "government-industry team",
    "team size",
    "about 500"
   ],
   [
-   75,
+   82,
    "government-industry team",
    "conducts",
    "final countdown"
   ],
   [
-   75,
+   82,
    "Firing Room 1",
    "part of",
    "Launch Control Center (LCC)"
   ],
   [
-   75,
+   82,
    "government-industry team",
    "works from",
    "Firing Room 1"
   ],
   [
-   75,
+   82,
    "more than 5,000 persons",
    "back up",
    "firing room team"
   ],
   [
-   75,
+   82,
    "more than 5,000 persons",
    "involved in launch operations at",
    "KSC"
   ],
   [
-   76,
+   82,
    "lunar module",
    "flight hardware of",
    "Apollo 11"
   ],
   [
-   76,
+   82,
    "lunar module",
    "first Apollo 11 flight hardware at",
    "KSC"
   ],
   [
-   76,
+   83,
    "LM",
    "moved into",
    "altitude chamber"
   ],
   [
-   76,
+   83,
    "altitude chamber",
    "located in",
    "Manned Spacecraft Operations Building"
   ],
   [
-   76,
+   83,
    "LM",
    "initially inspected in",
    "January"
   ],
   [
-   76,
+   83,
    "altitude chamber",
    "simulated altitudes above",
    "200,000 feet"
   ],
   [
-   76,
+   83,
    "assembled spacecraft",
    "moved to VAB on",
    "April 14"
   ],
   [
-   76,
+   83,
    "assembled spacecraft",
    "mated in VAB to",
    "launch vehicle"
   ],
   [
-   77,
+   84,
    "Pad A",
    "destination of move from",
    "VAB"
   ],
   [
-   77,
+   84,
    "Pad A",
    "destination of move on",
    "May 21"
   ],
   [
-   77,
+   84,
    "Apollo 10",
    "enroute to",
    "Moon"
   ],
   [
-   77,
+   84,
    "Apollo 11",
    "fifth launch at",
    "Pad A"
   ],
   [
-   77,
+   84,
    "Pad A",
    "part of",
    "Complex 39"
   ],
   [
-   77,
+   84,
    "Saturn V",
    "first two unmanned launches at",
    "Pad A"
   ],
   [
-   77,
+   84,
    "Apollo 8",
    "launched from",
    "Pad A"
   ],
   [
-   77,
+   84,
    "Apollo 10",
    "only launch to date from",
    "Pad B"
   ],
   [
-   78,
+   85,
    "RP-1",
    "fuel of",
    "launch vehicle first stage"
   ],
   [
-   78,
+   85,
    "hypergolic fuels",
    "loaded aboard",
    "space vehicle"
   ],
   [
-   78,
+   85,
    "countdown demonstration test",
    "final major test of",
    "space vehicle"
   ],
   [
-   78,
+   85,
    "CDDT",
    "conducted for",
    "Apollo 11"
   ],
   [
-   78,
+   85,
    "CDDT",
    "wet portion ran down to",
    "T-8.9 seconds"
   ],
   [
-   78,
+   85,
    "astronaut crew",
    "did not participate in",
    "wet CDDT"
   ],
   [
-   79,
+   86,
    "Launch Complex 39",
    "located at",
    "Kennedy Space Center"
   ],
   [
-   79,
+   86,
    "Launch Complex 39",
    "built specifically for",
    "Apollo Saturn V"
   ],
   [
-   79,
+   86,
    "Apollo Saturn V",
    "will carry astronauts to",
    "Moon"
   ],
   [
-   79,
+   86,
    "Vehicle Assembly Building",
    "heart of",
    "Launch Complex 39"
   ],
   [
-   79,
-   "Vehicle Assembly Building",
-   "covers",
-   "eight acres"
-  ],
-  [
-   79,
+   86,
    "space vehicle",
    "assembled and tested in",
    "Vehicle Assembly Building"
   ],
   [
-   79,
+   87,
    "space vehicle",
    "height",
    "363-foot-tall"
   ],
   [
-   80,
+   87,
    "VAB",
    "contains space of",
    "129,482,000 cubic feet"
   ],
   [
-   80,
+   87,
    "VAB",
    "has length of",
    "716 feet"
   ],
   [
-   80,
+   87,
    "VAB",
    "has width of",
    "518 feet"
   ],
   [
-   80,
+   87,
    "VAB",
    "covers floor space of",
    "343,500 square feet"
   ],
   [
-   80,
+   87,
    "VAB",
    "foundation rests on",
    "4,225 steel pilings"
   ],
   [
-   80,
+   87,
    "4,225 steel pilings",
    "each has diameter of",
    "16 inches"
   ],
   [
-   80,
+   87,
    "4,225 steel pilings",
    "driven to bedrock from",
    "150 to 170 feet"
   ],
   [
-   80,
+   87,
    "4,225 steel pilings",
    "end-to-end length",
    "123 miles"
   ],
   [
-   80,
+   87,
    "high bay area",
    "has height of",
    "525 feet"
   ],
   [
-   80,
+   87,
    "low bay area",
    "has height of",
    "210 feet"
   ],
   [
-   80,
+   87,
    "transfer aisle",
    "services",
    "high bay area"
   ],
   [
-   80,
+   87,
    "transfer aisle",
    "services",
    "low bay area"
   ],
   [
-   81,
+   88,
    "low bay work area",
    "has width of",
    "approximately 442 feet"
   ],
   [
-   81,
+   88,
    "low bay work area",
    "has length of",
    "274 feet"
   ],
   [
-   81,
+   88,
    "low bay work area",
    "contains",
    "eight stage-preparation and checkout cells"
   ],
   [
-   81,
+   88,
    "eight stage-preparation and checkout cells",
    "simulate interface with",
    "instrument unit"
   ],
   [
-   81,
+   88,
    "instrument unit",
    "part of",
    "Saturn V launch vehicle"
   ],
   [
-   81,
+   88,
    "Apollo 11 launch vehicle upper stages",
    "arrived at",
    "Kennedy Space Center"
   ],
   [
-   81,
+   88,
    "Apollo 11 launch vehicle upper stages",
    "moved to",
    "low bay of the VAB"
   ],
   [
-   81,
+   88,
    "second and third stages",
    "tested in",
    "low bay of the VAB"
   ],
   [
-   81,
+   88,
    "second and third stages",
    "mated with",
    "S-IC first stage"
   ],
   [
-   81,
+   88,
    "S-IC first stage",
    "atop",
    "Mobile Launcher"
   ],
   [
-   81,
+   88,
    "Mobile Launcher",
    "located in",
    "high bay area"
   ],
   [
-   82,
+   89,
    "high bay",
    "assembles and checks out",
    "launch vehicle"
   ],
   [
-   82,
+   89,
    "high bay",
    "assembles and checks out",
    "spacecraft"
   ],
   [
-   82,
+   89,
    "high bay",
    "contains",
    "four separate bays"
   ],
   [
-   82,
+   89,
    "four separate bays",
    "number equipped",
    "three bays"
   ],
   [
-   82,
+   89,
    "four separate bays",
    "includes reserved bay",
    "the fourth"
   ],
   [
-   82,
+   89,
    "Work platforms",
    "located in",
    "high bays"
   ],
   [
-   82,
+   89,
    "high bay",
    "has",
    "five platforms"
   ],
   [
-   82,
+   89,
    "Work platforms",
    "as high as",
    "three-story buildings"
   ],
   [
-   82,
+   89,
    "five platforms",
    "each consists of",
    "two bi-parting sections"
   ],
   [
-   82,
+   89,
    "two bi-parting sections",
    "provide access of",
    "360-degree"
   ],
   [
-   83,
+   90,
    "air conditioning system",
    "has capacity of",
    "10,000-ton"
   ],
   [
-   83,
+   90,
    "air conditioning system",
    "sufficient to cool",
    "about 3,000 homes"
   ],
   [
-   83,
+   90,
    "office, laboratory, and workshop complex",
    "located in",
    "low bay area of the VAB"
   ],
   [
-   83,
+   90,
    "VAB",
    "has",
    "141 lifting devices"
   ],
   [
-   83,
+   90,
    "141 lifting devices",
    "includes",
    "two 250-ton high-lift bridge cranes"
   ],
   [
-   83,
+   90,
    "mobile launchers",
    "carried by",
    "transporter vehicles"
   ],
   [
-   83,
+   90,
    "mobile launchers",
    "move through",
    "four doors"
   ],
   [
-   83,
+   90,
    "four doors",
    "located in",
    "high bay area"
   ],
   [
-   83,
+   90,
    "four doors",
    "width at base",
    "152 feet"
   ],
   [
-   83,
+   90,
    "four doors",
    "height at base section",
    "114 feet"
   ],
   [
-   83,
+   90,
    "four doors",
    "narrows to",
    "76 feet"
   ],
   [
-   84,
+   91,
    "Total door height",
    "is",
    "456 feet"
   ],
   [
-   84,
+   91,
    "Launch Control Center (LCC)",
    "adjacent to",
    "VAB"
   ],
   [
-   84,
+   91,
    "mobile launcher",
    "launch base and umbilical tower for",
    "space vehicle"
   ],
   [
-   84,
+   91,
    "Complex 39",
    "uses",
    "Three mobile launchers"
   ],
   [
-   84,
+   91,
    "launcher base",
    "height",
    "25 feet"
   ],
   [
-   84,
+   91,
    "launcher base",
    "length",
    "160 feet"
   ],
   [
-   84,
+   91,
    "launcher base",
    "width",
    "135 feet"
   ],
   [
-   84,
+   91,
    "launcher base",
    "positioned on",
    "six steel pedestals"
   ],
   [
-   84,
+   91,
    "six steel pedestals",
    "height",
    "22 feet"
   ],
   [
-   85,
+   92,
    "four extendable columns",
    "stiffen",
    "mobile launcher"
   ],
   [
-   85,
+   92,
    "umbilical tower",
    "extends above launch platform",
    "398 feet"
   ],
   [
-   85,
+   92,
    "umbilical tower",
    "mounted on",
    "launcher base"
   ],
   [
-   85,
+   92,
    "hammerhead crane",
    "at top of",
    "umbilical tower"
   ],
   [
-   85,
+   92,
    "hammerhead crane",
    "hook height",
    "376 feet"
   ],
   [
-   85,
+   92,
    "hammerhead crane",
    "traverse radius",
    "85 feet"
   ],
   [
-   85,
+   92,
    "12-million-pound mobile launcher",
    "height on pedestals",
    "445 feet"
   ],
   [
-   85,
+   92,
    "12-million-pound mobile launcher",
    "weight",
    "12-million-pound"
   ],
   [
-   85,
+   92,
    "The base",
    "covers",
    "half an acre"
   ],
   [
-   85,
+   92,
    "The base",
    "built of",
    "25-foot steel girders"
   ],
   [
-   86,
+   93,
    "umbilical tower",
    "has",
    "nine hydraulically-operated service arms"
   ],
   [
-   86,
+   93,
    "service arms",
    "support lines for",
    "vehicle umbilical systems"
   ],
   [
-   86,
+   93,
    "service arms",
    "provide spacecraft access for",
    "astronaut crew"
   ],
   [
-   86,
+   93,
    "Apollo spacecraft access arm",
    "partially retracted at",
    "T-43 minutes"
   ],
   [
-   86,
+   93,
    "A third service arm",
    "released at",
    "T-30 seconds"
   ],
   [
-   86,
+   93,
    "a fourth",
    "released at about",
    "T-16.5 seconds"
   ],
   [
-   86,
+   93,
    "remaining five arms",
    "swing back after",
    "T-0"
   ],
   [
-   87,
+   94,
    "transporter",
    "has",
    "leveling system"
   ],
   [
-   87,
+   94,
    "leveling system",
    "keeps vertical within",
    "plus-or-minus 10 minutes of arc"
   ],
   [
-   87,
+   94,
    "transporter",
    "overall height",
    "20 feet"
   ],
   [
-   87,
+   94,
    "mobile launcher",
    "mounted for transport on",
    "top deck"
   ],
   [
-   87,
+   94,
    "deck",
    "size",
    "90 by 90 feet"
   ],
   [
-   87,
+   94,
    "transporter",
    "moves on",
    "roadway"
   ],
   [
-   87,
+   94,
    "roadway",
    "width",
    "131 feet"
   ],
   [
-   87,
+   94,
    "roadway",
    "divided by",
    "median strip"
   ],
   [
-   87,
+   94,
    "roadway",
    "designed for combined weight",
    "about 18 million pounds"
   ],
   [
-   88,
+   95,
    "river rock",
    "depth on",
    "curves"
   ],
   [
-   88,
+   95,
    "river rock",
    "depth on",
    "straightway"
   ],
   [
-   88,
+   95,
    "river rock",
    "depth on curves",
    "eight inches"
   ],
   [
-   88,
+   95,
    "river rock",
    "depth on straightway",
    "six inches"
   ],
   [
-   88,
+   95,
    "mobile service structure",
    "height",
    "402-foot"
   ],
   [
-   88,
+   95,
    "mobile service structure",
    "weight",
    "9.8-million-pound"
   ],
   [
-   88,
+   95,
    "mobile service structure",
    "services",
    "Apollo launch vehicle"
   ],
   [
-   88,
+   95,
    "mobile service structure",
    "provides access to",
    "Saturn launch vehicle"
   ],
   [
-   88,
+   95,
    "mobile service structure",
    "provides access to",
    "Apollo spacecraft"
   ],
   [
-   88,
+   95,
    "transporter",
    "deposits",
    "mobile launcher"
   ],
   [
-   88,
+   95,
    "transporter",
    "returns to",
    "parking area"
   ],
   [
-   88,
+   95,
    "parking area",
    "distance from pad A",
    "about 7,000 feet"
   ],
   [
-   89,
+   96,
    "mobile service structure",
    "moved to",
    "launch pad"
   ],
   [
-   89,
+   96,
    "mobile service structure",
    "secured to",
    "four mount mechanisms"
   ],
   [
-   89,
+   96,
    "mobile service structure",
    "removed at",
    "about T-11 hours"
   ],
   [
-   89,
+   96,
    "mobile service structure",
    "returned to",
    "parking area"
   ],
   [
-   89,
+   96,
    "water deluge system",
    "provides",
    "a million gallons"
   ],
   [
-   89,
+   96,
    "water deluge system",
    "used during launch of",
    "Apollo 11"
   ],
   [
-   89,
+   96,
    "spray system",
    "cools",
    "service arms"
   ],
   [
-   89,
+   96,
    "five Saturn F-1 engines",
    "heat affects",
    "service arms"
   ],
   [
-   90,
+   97,
    "29 water nozzles",
    "located on deck of",
    "mobile launcher"
   ],
   [
-   90,
+   97,
    "deck deluge",
    "initial duration",
    "30 seconds"
   ],
   [
-   90,
+   97,
    "deck deluge",
    "initial flow rate",
    "50,000 gallons-per-minute"
   ],
   [
-   90,
+   97,
    "deck deluge",
    "reduced flow rate",
    "20,000 gallons-per-minute"
   ],
   [
-   90,
+   97,
    "flame trench",
    "width",
    "58 feet"
   ],
   [
-   90,
+   97,
    "flame trench",
    "base height above sea level",
    "approximately six feet"
   ],
   [
-   90,
+   97,
    "trench and deflector",
    "height",
    "approximately 42 feet"
   ],
   [
-   90,
+   98,
    "Mission Control Center",
    "located at",
    "Manned Spacecraft Center"
   ],
   [
-   90,
+   98,
    "Manned Spacecraft Center",
    "located in",
    "Houston"
   ],
   [
-   90,
+   98,
    "Mission Control Center",
    "focal point for",
    "Apollo flight control activities"
   ],
   [
-   91,
+   98,
    "center",
    "receives data from",
    "Manned Space Flight Network"
   ],
   [
-   91,
+   98,
    "center",
    "processes data through",
    "Mission Control Center Real-Time Computer Complex"
   ],
   [
-   91,
+   98,
    "center",
    "displays data in",
    "Mission Operations Control Room"
   ],
   [
-   91,
+   98,
    "center",
    "displays data in",
    "staff support rooms"
   ],
   [
-   91,
+   98,
    "85-foot antennas",
    "located near",
    "Madrid, Spain"
   ],
   [
-   91,
+   98,
    "85-foot antennas",
    "located near",
    "Goldstone, Calif."
   ],
   [
-   91,
+   98,
    "85-foot antennas",
    "located near",
    "Canberra, Australia"
   ],
   [
-   91,
+   98,
    "85-foot antennas",
    "spaced apart by",
    "about 120 degrees"
   ],
   [
-   91,
+   98,
    "large antennas",
    "keep in view",
    "Moon"
   ],
   [
-   92,
+   99,
    "NASA Communications Network",
    "transmits data to",
    "Houston"
   ],
   [
-   92,
+   99,
    "85-foot antennas",
    "receive television from",
    "spacecraft"
   ],
   [
-   93,
+   100,
    "210-foot diameter antennas",
    "located in",
    "California"
   ],
   [
-   93,
+   100,
    "210-foot diameter antennas",
    "located in",
    "Australia"
   ],
   [
-   93,
+   100,
    "210-foot diameter antennas",
    "augment television coverage of",
    "Apollo 11"
   ],
   [
-   93,
+   100,
    "Goddard Space Flight Center",
    "located in",
    "Greenbelt, Md."
   ],
   [
-   93,
+   100,
    "primary switching center",
    "is at",
    "Goddard Space Flight Center"
   ],
   [
-   93,
+   101,
    "USNS Vanguard",
    "station of",
    "Manned Space Flight Network"
   ],
   [
-   93,
+   101,
    "Redstone",
    "station of",
    "Manned Space Flight Network"
   ],
   [
-   93,
+   101,
    "Mercury",
    "station of",
    "Manned Space Flight Network"
   ],
   [
-   93,
+   101,
    "Huntsville",
    "station of",
    "Manned Space Flight Network"
   ],
   [
-   94,
+   101,
    "Vanguard",
    "stationed southeast of",
    "Bermuda"
   ],
   [
-   94,
+   101,
    "Vanguard",
    "stationed about",
    "1,000 miles"
   ],
   [
-   94,
+   101,
    "Vanguard",
    "part of",
    "Atlantic recovery fleet"
   ],
   [
-   94,
+   101,
    "Vanguard",
    "bridges gap during",
    "Earth orbit insertion"
   ],
   [
-   95,
+   102,
    "CM tunnel",
    "part of",
    "CM"
   ],
   [
-   95,
+   102,
    "LM",
    "docks with",
    "CM"
   ],
   [
-   95,
+   103,
    "oxygen",
    "flow rate in CM",
    "0.8 lbs/hr"
   ],
   [
-   96,
+   103,
    "flotation collar",
    "attached to",
    "command module"
   ],
   [
-   96,
+   103,
    "swimmer",
    "wears",
    "biological isolation garment (BIG)"
   ],
   [
-   96,
+   103,
    "swimmer",
    "opens",
    "spacecraft hatch"
   ],
   [
-   96,
+   103,
    "swimmer",
    "passes into spacecraft",
    "three BIGs"
   ],
   [
-   96,
+   103,
    "crew",
    "dons",
    "BIGs"
   ],
   [
-   96,
+   103,
    "crew",
    "egresses into",
    "life raft"
   ],
   [
-   96,
+   103,
    "life raft",
    "contains",
    "decontaminant solution"
   ],
   [
-   96,
+   104,
    "crew",
    "dons BIGs in under",
    "5 minutes"
   ],
   [
-   96,
+   104,
    "suit",
    "fabricated of",
    "light weight cloth fabric"
   ],
   [
-   96,
+   104,
    "suit",
    "serves as",
    "biological barrier"
   ],
   [
-   97,
+   104,
    "face mask",
    "built into",
    "hood area"
   ],
   [
-   97,
+   104,
    "face mask",
    "has",
    "plastic visor"
   ],
   [
-   97,
+   104,
    "face mask",
    "has",
    "air inlet flapper valve"
   ],
   [
-   97,
+   104,
    "face mask",
    "has",
    "air outlet biological filter"
   ],
   [
-   97,
+   104,
    "Mobile Quarantine Facility",
    "houses",
    "six people"
   ],
   [
-   97,
+   104,
    "Mobile Quarantine Facility",
    "houses occupants up to",
    "10 days"
   ],
   [
-   97,
+   104,
    "Mobile Quarantine Facility",
    "includes",
    "lounge area"
   ],
   [
-   97,
+   104,
    "Mobile Quarantine Facility",
    "includes",
    "galley"
   ],
   [
-   97,
+   104,
    "Mobile Quarantine Facility",
    "includes",
    "sleep/bath area"
   ],
   [
-   97,
+   104,
    "Specially packaged and controlled meals",
    "prepared in",
    "micro-wave oven"
   ],
   [
-   98,
+   105,
    "Manned Spacecraft Center Lunar Receiving Laboratory",
    "quarantines and tests",
    "lunar samples"
   ],
   [
-   98,
+   105,
    "Manned Spacecraft Center Lunar Receiving Laboratory",
    "quarantines and tests",
    "spacecraft"
   ],
   [
-   98,
+   105,
    "Manned Spacecraft Center Lunar Receiving Laboratory",
    "quarantines and tests",
    "flight crews"
   ],
   [
-   98,
+   105,
    "36 scientists and scientific groups",
    "represent",
    "20 institutions"
   ],
   [
-   98,
+   105,
    "20 institutions",
    "located in",
    "Australia"
   ],
   [
-   98,
+   105,
    "20 institutions",
    "located in",
    "Canada"
   ],
   [
-   98,
+   105,
    "20 institutions",
    "located in",
    "Federal Republic of Germany"
   ],
   [
-   98,
+   105,
    "20 institutions",
    "located in",
    "Japan"
   ],
   [
-   98,
+   105,
    "20 institutions",
    "located in",
    "United Kingdom"
   ],
   [
-   98,
+   105,
    "Lunar sample return containers",
    "first brought to",
    "vacuum laboratory"
   ],
   [
-   98,
+   105,
    "Lunar sample return containers",
    "opened in",
    "ultra-clean vacuum system"
   ],
   [
-   98,
+   105,
    "36 scientists and scientific groups",
    "selected in",
    "open world-wide competition"
   ],
   [
-   99,
+   106,
    "radiation counting lab",
    "located below",
    "LRL"
   ],
   [
-   99,
+   106,
    "radiation counting lab",
    "depth below ground floor",
    "50 feet"
   ],
   [
-   99,
+   106,
    "radiation counting lab",
    "assays",
    "lunar samples"
   ],
   [
-   99,
+   106,
    "radiation counting lab",
    "uses",
    "gamma ray spectrometry techniques"
   ],
   [
-   99,
+   106,
    "lunar sample",
    "quarantined for",
    "50 to 80 days"
   ],
   [
-   99,
+   106,
    "LRL",
    "has",
    "vacuum system"
   ],
   [
-   99,
+   106,
    "vacuum chamber",
    "operates at pressure",
    "10^-7 torr"
   ],
   [
-   99,
+   106,
    "LRL",
    "covers",
    "83,000 square feet"
   ],
   [
-   99,
+   106,
    "Germ-free mice",
    "exposed to",
    "lunar material"
   ],
   [
-   99,
+   106,
    "Germ-free mice",
    "observed for",
    "21 days"

@@ -35,7 +35,9 @@ class Settings(Switches):
 
     format: int = 1
     weak_below: float = 0.65  # best rerank score that triggers a second look
-    answer_above: float = 3.0  # how sure the reader must be to answer
+    look_further: int = 30  # passages that a second look adds
+    read: int = 3  # passages that the reader sees after reranking
+    answer_above: float = 0.65  # the chance of being right
 
     def without_limit(self) -> Switches:
         """Two versions that differ only in the limit find the same passages."""

@@ -121,6 +121,7 @@ class Engine:
             "proof": result.proof,
             "sources": [vars(source) for source in result.sources],
             "version": version,
+            "confidence": result.confidence,
             "timings_ms": result.timings_ms,
             "skipped": result.skipped,
         }

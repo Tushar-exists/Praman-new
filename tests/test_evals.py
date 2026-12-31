@@ -3,6 +3,7 @@ import time
 import pytest
 
 from praman import evals
+from praman.settings import Settings
 
 TOWER = "Tokyo Tower was finished in 1958."
 RIGHT = {"question": "When was Tokyo Tower finished?", "answer": "in 1958"}
@@ -88,7 +89,7 @@ def test_a_big_enough_test_can(client, key, run):
     run()
     assert client.post("/v1/settings", json={"limit": 10}, headers=key).json() == {"version": 2}
     settings = client.get("/v1/versions", headers=key).json()[0]["settings"]
-    assert (settings["limit"], settings["answer_above"]) == (10, 5.0)
+    assert settings["limit"] == 10 and Settings().answer_above < settings["answer_above"] < 1
     assert client.get("/v1/runs", headers=key).json()["fresh"] is None
 
 
@@ -102,18 +103,23 @@ def test_the_limit_is_checked_on_the_other_half():
     def rows(wrong, right):
         return [
             {"best": "a", "expected": e, "score": s}
-            for e, s in [("a", 9.0)] * right + [("b", 5.0)] * wrong
+            for e, s in [("a", 0.9)] * right + [("b", 0.7)] * wrong
         ]
 
     found = evals.find_limit(10, choose=rows(10, 30), check=rows(0, 30))
-    assert found["answer_above"] == 9.0
+    assert found["answer_above"] == 0.9
     assert found["problem"] is None
     lucky = evals.find_limit(
         10,
         choose=rows(0, 30),
-        check=rows(0, 20) + [{"best": "a", "expected": "b", "score": 9.0}] * 9,
+        check=rows(0, 20) + [{"best": "a", "expected": "b", "score": 0.9}] * 9,
     )
     assert "9 of 29" in lucky["problem"]
+
+
+def test_a_limit_never_lets_unsure_answers_through():
+    unsure = [{"best": "a", "expected": "a", "score": 0.3}] * 50
+    assert evals.find_limit(20, choose=unsure, check=unsure)["answers"] == 0
 
 
 @pytest.mark.parametrize(

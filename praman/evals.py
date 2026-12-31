@@ -6,7 +6,7 @@ from dataclasses import dataclass
 
 from .models import Models
 from .pipeline import ask
-from .search.words import holds, tokens
+from .search.words import same
 from .settings import Settings
 
 OUTCOMES = ("right", "refused", "not_answered", "wrong")  # "refused" means rightly refused
@@ -22,21 +22,10 @@ class Attempt:
     question: str
     expected: str | None
     best: str | None
-    score: float | None
+    score: float | None  # the chance that it is right
     document: str | None
     outcome: str
     ms: float
-
-
-def same(answer: str, expected: str) -> bool:
-    """The answer holds the whole expected one, or they share at least half of their words, as in
-    the public benchmark (an F1 of 0.5). Every number must be the same: "20 days" shares half its
-    words with "18 days"."""
-    ours, theirs = tokens(answer), tokens(expected)
-    numbers = [{w for w in words if any(map(str.isdigit, w))} for words in (ours, theirs)]
-    shared = sum(min(ours.count(w), theirs.count(w)) for w in set(theirs))
-    alike = shared > 0 and 4 * shared >= len(ours) + len(theirs)
-    return numbers[0] == numbers[1] and (alike or holds(answer, expected))
 
 
 def judge(best: str | None, score: float | None, expected: str | None, answer_above: float) -> str:
@@ -55,9 +44,9 @@ def try_question(row: dict, library, settings: Settings, models: Models) -> Atte
         question=row["question"],
         expected=row["answer"],
         best=result.best,
-        score=result.reader_score,
+        score=result.confidence,
         document=result.sources[result.best_source].document if result.best else None,
-        outcome=judge(result.best, result.reader_score, row["answer"], settings.answer_above),
+        outcome=judge(result.best, result.confidence, row["answer"], settings.answer_above),
         ms=round(sum(result.timings_ms.values()), 1),
     )
 
@@ -148,13 +137,16 @@ def answers_needed(limit: int) -> int:
 
 def find_limit(limit: int, choose: list[dict], check: list[dict]) -> dict:
     """Sets the threshold on one half of a test run, and checks it on the other half. Both use the
-    same strict rule: a threshold that only just fits one half would mostly fail on the other."""
+    same strict rule: a threshold that only just fits one half would mostly fail on the other. A
+    limit never makes Praman answer more often than it does without one."""
 
     def wrong(row: dict) -> bool:
         return judge(row["best"], row["score"], row["expected"], -math.inf) == "wrong"
 
     threshold, mistakes = None, 0
-    answers = sorted((r for r in choose if r["best"] is not None), key=lambda r: -r["score"])
+    usual = Settings().answer_above
+    sure = [r for r in choose if r["best"] is not None and r["score"] >= usual]
+    answers = sorted(sure, key=lambda r: -r["score"])
     for place, row in enumerate(answers, 1):
         mistakes += wrong(row)
         tied = place < len(answers) and answers[place]["score"] == row["score"]

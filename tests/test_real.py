@@ -47,6 +47,14 @@ def test_the_right_words_are_quoted(ask, question, answer):
     assert answer in (ask(question)["answer"] or "")
 
 
+def test_a_text_gives_the_same_numbers_next_to_a_longer_one():
+    """A wrong conversion ignores the mask, and then the filled-up end counts as words."""
+    embedder = Models.load().embedder
+    [alone] = embedder.passages(["Phones must be silent."])
+    together = embedder.passages(["Phones must be silent.", HANDBOOK])
+    assert alone @ together[0] > 0.9999
+
+
 def test_a_question_without_an_answer_is_refused(ask):
     assert ask("What is the wifi password?")["status"] == "refused"
 
