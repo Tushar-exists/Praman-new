@@ -9,9 +9,14 @@ updates:
     directory: /web
     schedule: { interval: weekly }
     groups: { site: { patterns: ["*"] } }
+    ignore: # follows the version of Node, which is raised by hand
+      - { dependency-name: "@types/node", update-types: ["version-update:semver-major"] }
   - package-ecosystem: docker
     directory: /
     schedule: { interval: weekly }
+    ignore: # raised by hand, in every place at once: Python here, in pyproject.toml and in CI
+      - { dependency-name: python, update-types: ["version-update:semver-minor"] }
+      - { dependency-name: node, update-types: ["version-update:semver-major"] }
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly }

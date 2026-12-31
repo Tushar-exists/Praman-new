@@ -93,6 +93,7 @@ praman/
 web/             the site: home page and dashboard
 tests/           stand-in models, so the tests need no downloads
 web/e2e/         the site in a real browser, on the same stand-ins
+compose.public.yaml  adds HTTPS and the limits for strangers
 .github/         the checks, the release, and a smoke test for any running server
 ```
 

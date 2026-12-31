@@ -1,6 +1,7 @@
 import threading
 import time
 from collections import defaultdict, deque
+from contextlib import contextmanager
 
 from .problem import Problem
 
@@ -23,3 +24,20 @@ class Limiter:
             if len(calls) >= most:
                 raise Problem(429, message)
             calls.append(now)
+
+
+class Room:
+    """How much work a server takes on at once. Past that it says so at once, because a question
+    that waits for minutes looks like a server that is broken."""
+
+    def __init__(self, places: int):
+        self._places = threading.Semaphore(places)
+
+    @contextmanager
+    def enter(self):
+        if not self._places.acquire(blocking=False):
+            raise Problem(503, "Many people are asking right now. Try again in a minute.")
+        try:
+            yield
+        finally:
+            self._places.release()

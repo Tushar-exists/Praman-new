@@ -28,8 +28,8 @@ Upload documents and ask. Praman returns **the exact words that answer you, mark
 With Docker:
 
 ```bash
-git clone https://github.com/Tushar-exists/Praman
-cd Praman
+git clone https://github.com/Tushar-exists/Praman-new
+cd Praman-new
 docker compose up
 ```
 
@@ -110,7 +110,7 @@ Measured on 31 December 2026 with the settings of a new key, on a laptop (Ryzen 
 | **SQuAD 2.0,** English, half written to trick a reader | 300 | 122 | 115 | 18 | 45 |
 | **The sample,** Apollo 11, 11 languages, hard wording | 50 | 13 | 13 | 17 | 7 |
 
-**What this means.** When it answers, 87% of the answers are right on the first test, 73% on the second and 65% on the third. It misses many answers that are there, above all when the question is in another language than the document. Test it on your own documents before you depend on it: that is what the Evals page is for.
+**What this means.** On the first test, 152 questions have an answer in the documents. Praman gives the right one to 89 of them, 59%, and stays silent on most others. When it answers, 87% of the answers are right on the first test, 73% on the second and 65% on the third. It misses many answers that are there, above all when the question is in another language than the document. Test it on your own documents before you depend on it: that is what the Evals page is for.
 
 - **Speed:** about 1 second in a small file, 4 seconds on average in a long one, up to 10 for a hard question. It needs about 4 GB of memory.
 - **Without reranking and second look,** the sample gives 12 right, 13 rightly refused, 18 not answered and 7 wrong, in 2.9 instead of 3.7 seconds.
@@ -120,6 +120,8 @@ Measured on 31 December 2026 with the settings of a new key, on a laptop (Ryzen 
 
 **How honest are these numbers?** The confidence was learned on other questions and other documents than the first test. The bar for an answer was first 0.65. It was lowered to 0.5 after a run of the sample showed that Praman was too quiet, so read the sample and the first test as slightly flattering. The second test had no part in that choice, but some of its articles are also in the first. The sample and all tests can be repeated with the scripts in [evals](evals).
 
+**What it misses, and what comes next.** On other questions, kept for development, 54 of 151 with an answer got silence. In 22 of those, Praman had the right words but was not sure enough. In 28 it never read them out, and 27 of these were asked in another language than the document: the search ranks the right passage too low. So better search across languages is the plan for 0.2, before any new feature.
+
 ## Settings of the server
 
 | Variable | Default | |
@@ -127,14 +129,29 @@ Measured on 31 December 2026 with the settings of a new key, on a laptop (Ryzen 
 | `PRAMAN_DATA` | `data` | Where documents and keys are stored |
 | `PRAMAN_HOST`, `PRAMAN_PORT` | `127.0.0.1`, `8000` | Address |
 | `PRAMAN_PUBLIC` | `0` | `1` for a server open to strangers: limits visitors and deletes unused projects |
+| `PRAMAN_CONTACT` | none | An email address or a link, shown on the privacy page |
+| `PRAMAN_WAITING` | `8` | Questions and files that are worked on or wait at once. Past that, the server says it is busy |
 | `PRAMAN_KEEP_DAYS` | `30` | How long an unused project lives on a public server |
 | `PRAMAN_KEYS_PER_DAY`, `PRAMAN_QUESTIONS_PER_MINUTE`, `PRAMAN_TESTS_PER_DAY` | `10`, `60`, `30` | Limits |
 | `PRAMAN_FILES`, `PRAMAN_PASSAGES`, `PRAMAN_TEST_QUESTIONS` | `50`, `2000`, `200` | Limits for one key |
 | `PRAMAN_MODEL_URL` | none | An OpenAI-style address, such as a local Ollama, for the graph and test questions |
 
-Put HTTPS in front before you open a server to others. Behind a proxy, set `FORWARDED_ALLOW_IPS` to its address, so that each visitor gets their own limit.
+Behind a proxy of your own, set `FORWARDED_ALLOW_IPS` to its address, so that each visitor gets their own limit.
 
 ## Run a server
+
+For yourself, `docker compose up` is enough. **For everybody,** take a computer with more than 4 GB of memory and a lasting disk, point a domain at it, and open ports 80 and 443:
+
+```bash
+PRAMAN_DOMAIN=praman.example.com PRAMAN_CONTACT=you@example.com \
+  docker compose -f compose.yaml -f compose.public.yaml up --build -d
+```
+
+Caddy gets the HTTPS certificate and renews it. The limits for strangers are on, unused projects are deleted, and `/privacy` says what is kept. Before you share the address:
+
+- Run the smoke test below from another computer, and let a free uptime monitor watch `/health`.
+- Restore a backup once on that server. Delete backups after 30 days, because deleted projects live on in them.
+- Set a spending limit at your host.
 
 - **Watch it:** `/health` answers with the version. `python3 .github/smoke.py https://your-server` makes a key, uploads, asks and cleans up.
 - **Back up,** also while it runs: `docker compose exec praman python -m praman.backup /data/backup.db`, or `uv run python -m praman.backup backup.db`. Then copy the file to another computer.

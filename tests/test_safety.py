@@ -42,6 +42,7 @@ def test_a_public_server_limits_visitors_and_deletes_unused_keys(server):
     client = server(public=True, keys_per_day=2)
     first = client.post("/v1/keys", json={"name": "a"}).json()["key"]
     client.app.state.engine.store.keys._db.run("update keys set used=0")
+    client.app.state.engine.tidy()
     assert client.post("/v1/keys", json={"name": "b"}).status_code == 201
     gone = client.get("/v1/key", headers={"Authorization": f"Bearer {first}"})
     assert gone.status_code == 401

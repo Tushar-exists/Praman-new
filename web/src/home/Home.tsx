@@ -13,7 +13,7 @@ import { Clip, WatchFilm } from "./Film";
 import { Questions } from "./Questions";
 import { SampleLink } from "./SampleLink";
 
-const GITHUB = "https://github.com/Tushar-exists/Praman";
+const GITHUB = "https://github.com/Tushar-exists/Praman-new";
 
 const TECHNIQUES = [
   ["Word search", "Finds the same words. Best for names, codes and numbers."],
@@ -27,7 +27,7 @@ const TECHNIQUES = [
 ];
 
 const RUN_IT = `git clone ${GITHUB}
-cd Praman
+cd Praman-new
 docker compose up`;
 
 export function Home() {
@@ -130,6 +130,9 @@ export function Home() {
             </a>
             <a href="/llms.txt" className="hover:text-ink">
               llms.txt
+            </a>
+            <a {...to("/privacy")} className="hover:text-ink">
+              Privacy
             </a>
             <a href={GITHUB} className="hover:text-ink">
               GitHub

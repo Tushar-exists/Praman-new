@@ -10,8 +10,10 @@ class Config:
     data: Path = Path("data")
     site: Path = Path("web/dist")
     public: bool = False  # open to strangers: limits visitors, and deletes unused keys
+    contact: str = ""  # who runs this server: an email address or a link, shown on the site
     keep_days: int = 30  # how long an unused key lives on a public server
     keys_per_day: int = 10  # for one visitor of a public server
+    waiting: int = 8  # questions and files that work or wait at once, for everybody together
     questions_per_minute: int = 60  # for one key, or one visitor of the sample
     tests_per_day: int = 30  # test runs, for one key
     files: int = 50
@@ -28,6 +30,8 @@ class Config:
             data=Path(os.environ.get("PRAMAN_DATA", cls.data)),
             site=Path(os.environ.get("PRAMAN_SITE", cls.site)),
             public=os.environ.get("PRAMAN_PUBLIC", "0") == "1",
+            contact=os.environ.get("PRAMAN_CONTACT", ""),
+            waiting=number("WAITING", cls.waiting),
             keep_days=number("KEEP_DAYS", cls.keep_days),
             keys_per_day=number("KEYS_PER_DAY", cls.keys_per_day),
             questions_per_minute=number("QUESTIONS_PER_MINUTE", cls.questions_per_minute),

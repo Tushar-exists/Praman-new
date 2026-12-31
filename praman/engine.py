@@ -7,7 +7,7 @@ from . import evals, orders, pipeline
 from .config import Config
 from .documents import read, split
 from .jobs import Job, Jobs
-from .limiter import Limiter
+from .limiter import Limiter, Room
 from .models import Models
 from .problem import Problem
 from .settings import Settings, Switches
@@ -25,7 +25,7 @@ TOGETHER = 4  # passages that a language model reads in one call for the graph
 class Engine:
     def __init__(self, config: Config, store: Store, models: Models):
         self.config, self.store, self.models = config, store, models
-        self.jobs, self.limiter = Jobs(), Limiter()
+        self.jobs, self.limiter, self.room = Jobs(), Limiter(), Room(config.waiting)
 
     # Keys and settings
 
@@ -34,9 +34,14 @@ class Engine:
             most = self.config.keys_per_day
             message = f"You can create {most} keys a day. Try again tomorrow, or run it yourself."
             self.limiter.count(f"new {visitor}", most, DAY, message)
-            self.store.keys.delete_unused(self.config.keep_days)
         key_id, secret = self.store.keys.create(name)
         return {"id": key_id, "name": name, "key": secret}
+
+    def tidy(self) -> None:
+        """A public server deletes the projects that nobody used for a while."""
+        if self.config.public:
+            deleted = self.store.keys.delete_unused(self.config.keep_days)
+            log.info("Deleted %s unused projects", deleted)
 
     def save_settings(self, key_id: str, switches: Switches) -> dict:
         if switches.graph and not self.library(key_id).graph:
@@ -85,8 +90,9 @@ class Engine:
         most = self.config.passages
         if len(texts) > most:  # said before the slow part, not after it
             raise Problem(413, f"This file has {len(texts)} passages. A key holds up to {most}.")
-        texts, held_back = orders.separate(texts, self.models.is_order)
-        added = self.store.documents.add(key_id, name, texts, held_back, self.models.embedder)
+        with self.room.enter():
+            texts, held_back = orders.separate(texts, self.models.is_order)
+            added = self.store.documents.add(key_id, name, texts, held_back, self.models.embedder)
         return added | {"seconds": round(time.perf_counter() - started, 1)}
 
     def library(self, key_id: str):
@@ -98,7 +104,9 @@ class Engine:
         self.limiter.count(f"ask {who}", most, 60, f"The limit is {most} questions a minute.")
         library = self._library_with_text(key["id"])
         version, settings = self.store.keys.active(key["id"])
-        reply = self._reply(pipeline.ask(question, library, settings, self.models), version)
+        with self.room.enter():
+            result = pipeline.ask(question, library, settings, self.models)
+        reply = self._reply(result, version)
         reply["held_back"] = self.store.documents.held_back(key["id"])
         if not key["read_only"]:
             reply["id"] = self.store.requests.add(key["id"], question, reply, self.models.names)

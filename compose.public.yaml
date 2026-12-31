@@ -1,0 +1,20 @@
+# A server for everybody, with HTTPS. Point your domain at this computer, open ports 80 and 443, then:
+#   PRAMAN_DOMAIN=praman.example.com PRAMAN_CONTACT=you@example.com \
+#     docker compose -f compose.yaml -f compose.public.yaml up --build -d
+services:
+  praman:
+    ports: !reset [] # only Caddy can reach it, so the visitor's address that Caddy sends can be trusted
+    environment:
+      PRAMAN_PUBLIC: "1"
+      PRAMAN_CONTACT: ${PRAMAN_CONTACT:?an email address or a link that visitors see}
+      FORWARDED_ALLOW_IPS: "*"
+
+  caddy: # gets the certificate, renews it, and passes everything on
+    image: caddy:2-alpine
+    command: caddy reverse-proxy --from ${PRAMAN_DOMAIN:?the address of the site} --to praman:8000
+    ports: ["80:80", "443:443"]
+    volumes: ["caddy:/data"]
+    restart: unless-stopped
+
+volumes:
+  caddy:
