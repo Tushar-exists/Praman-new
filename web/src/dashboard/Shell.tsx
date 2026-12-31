@@ -10,6 +10,7 @@ import {
   Search,
   Share2,
   SquareCheckBig,
+  TextQuote,
 } from "lucide-react";
 import { type ComponentType, createContext, useContext, useEffect, useRef, useState } from "react";
 import type { KeyInfo } from "../api";
@@ -19,6 +20,7 @@ import { go, to } from "../router";
 import { Alarm, Chip, Empty, look, Ready } from "../ui/basics";
 import { Logo } from "../ui/Logo";
 import { Ask } from "./Ask";
+import { CheckPage } from "./CheckPage";
 import { ConnectPage } from "./ConnectPage";
 import { Documents } from "./Documents";
 import { Evals } from "./Evals";
@@ -35,6 +37,7 @@ const GROUPS: [name: string, pages: Page[]][] = [
     "",
     [
       ["", "Overview", LayoutGrid, Overview],
+      ["/check", "Check quotes", TextQuote, CheckPage],
       ["/ask", "Ask", Search, Ask],
     ],
   ],
@@ -122,7 +125,7 @@ function Project({ saved, path, renew }: { saved: SavedKey; path: string; renew:
                           <a
                             {...to(`/app${end}`)}
                             aria-current={label === name ? "page" : undefined}
-                            className="group flex h-8 items-center gap-2.5 px-2.5 text-[13px] font-medium text-ink/65 transition-colors hover:text-ink aria-[current]:text-ink max-lg:h-10 max-lg:border-b-2 max-lg:border-transparent max-lg:aria-[current]:border-ink lg:rounded-lg lg:hover:bg-ink/4 lg:aria-[current]:bg-white lg:aria-[current]:shadow-lift"
+                            className="group flex h-8 items-center whitespace-nowrap gap-2.5 px-2.5 text-[13px] font-medium text-ink/65 transition-colors hover:text-ink aria-[current]:text-ink max-lg:h-10 max-lg:border-b-2 max-lg:border-transparent max-lg:aria-[current]:border-ink lg:rounded-lg lg:hover:bg-ink/4 lg:aria-[current]:bg-white lg:aria-[current]:shadow-lift"
                           >
                             <Icon
                               className="size-4 text-ink/40 group-hover:text-ink/70 group-aria-[current]:text-ink max-lg:hidden"

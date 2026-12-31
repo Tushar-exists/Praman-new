@@ -36,6 +36,7 @@ class Result:
     signs: list[tuple] = field(default_factory=list)  # what `confidence` is made of: see _read()
     sources: list[Source] = field(default_factory=list)
     lists: dict[str, list[int]] = field(default_factory=dict)  # passages after each step, in order
+    scores: dict[int, float] = field(default_factory=dict)  # from the reranker, for each passage
     timings_ms: dict[str, float] = field(default_factory=dict)  # one entry for each step that ran
     skipped: dict[str, str] = field(default_factory=dict)  # switched on, but not run, and why
 
@@ -49,6 +50,16 @@ class Result:
 def ask(question: str, library: Library, settings: Settings, models: Models) -> Result:
     """A refusal has one of three reasons. "search_skipped": no search could run.
     "nothing_found": the searches found no passage. "no_proof": no passage held a good answer."""
+    most = settings.read if settings.rerank else READ_UNRANKED
+    result = find(question, library, settings, models, most)
+    if not result.reason:
+        fits = [result.scores.get(position) for position in result.lists["final"]]
+        _read(question, fits, settings, models, result)
+    return result
+
+
+def find(question: str, library: Library, settings: Settings, models: Models, most: int) -> Result:
+    """The best passages for a question, without reading an answer out of them."""
     result = Result()
     searches = _search(question, library, settings, models, result)
     result.lists |= searches
@@ -64,11 +75,10 @@ def ask(question: str, library: Library, settings: Settings, models: Models) -> 
         result.reason = "nothing_found"
         return result
 
-    scores = {}
     if settings.rerank:
-        scores = _reorder(question, ranking, library, settings, models, result)
-        ranking = list(scores)
-    best = ranking[: settings.read if settings.rerank else READ_UNRANKED]
+        result.scores = _reorder(question, ranking, library, settings, models, result)
+        ranking = list(result.scores)
+    best = ranking[:most]
     result.lists["final"] = best
     lists = searches | {"final": best}
     result.sources = [
@@ -79,7 +89,6 @@ def ask(question: str, library: Library, settings: Settings, models: Models) -> 
         )
         for position in best
     ]
-    _read(question, [scores.get(position) for position in best], settings, models, result)
     return result
 
 

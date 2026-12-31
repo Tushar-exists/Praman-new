@@ -42,6 +42,18 @@ export type Reply = {
   skipped: Record<string, string>;
   held_back: { id: number; document: string; passages: number }[];
 };
+export type Checked = {
+  quote: string;
+  status: "exact" | "shortened" | "changed" | "not_found" | "held_back";
+  places: { document: string; before: string; text: string; after: string; times: number }[];
+  differences: { quote: string; document: string }[];
+  left_out: string[];
+};
+export type CheckedDraft = {
+  pieces: { text: string; checked: Checked | null }[];
+  quotes: number;
+  sentences_without_quote: number;
+};
 export type Request = {
   id: string;
   at: number;

@@ -14,8 +14,9 @@
 
 ![A question, and the exact words of the document that answer it](brand/social.png)
 
-Upload documents and ask. Praman returns **the exact words that answer you, marked where they stand**, or says that they aren't there. It never writes an answer of its own, so it can't make one up. It can still pick the wrong words, which is why it also measures itself: [see the results](#results).
+Upload documents and ask. Praman returns **the exact words that answer you, marked where they stand**, or says that it found no proof. It never writes an answer of its own, so it can't make one up. It can still pick the wrong words, which is why it also measures itself: [see the results](#results).
 
+- **A check for quotes.** Paste what your AI wrote, or let it check itself over MCP. Every quote is looked up word for word, without any model: a changed number, a missing word or an invented sentence is shown next to what the document says.
 - **Switches that really switch.** Word search, meaning search, a knowledge graph, reranking, a second look. Turn one off and it doesn't run. Every reply lists the steps that did, and how long each took.
 - **Versions.** Every save of the settings is a new version. Go back to an old one with a click.
 - **Evals built in.** Give it questions with known answers, and see which came out right, rightly refused, not answered or wrong.
@@ -66,7 +67,7 @@ curl http://localhost:8000/v1/ask \
   -d '{"question": "How many days of leave do we get?"}'
 ```
 
-**MCP,** for AI tools that ask your documents directly. They can ask and list documents, and can't change anything:
+**MCP,** for AI tools that read your documents directly. They can search, ask, list the documents and check their own quotes. They can't change anything:
 
 ```bash
 claude mcp add --transport http praman http://localhost:8000/mcp --header "Authorization: Bearer YOUR_KEY"
@@ -112,6 +113,7 @@ Measured on 31 December 2026 with the settings of a new key, on a laptop (Ryzen 
 
 **What this means.** On the first test, 152 questions have an answer in the documents. Praman gives the right one to 89 of them, 59%, and stays silent on most others. When it answers, 87% of the answers are right on the first test, 73% on the second and 65% on the third. It misses many answers that are there, above all when the question is in another language than the document. Test it on your own documents before you depend on it: that is what the Evals page is for.
 
+- **Checking quotes:** 1,858 sentences in 12 languages, each altered in one way: another number, another word, a word left out, two words swapped. None was called exact. Of 1,920 real quotes, with other line breaks or quotation marks, 1,917 were. The alterations are made by a script, so they are simpler than what an AI gets wrong. And a quote that stands there word for word can still be unfair: Praman shows the rest of the sentence, and you judge.
 - **Across languages:** of 50 questions in other languages about English documents, 25 were right, 24 not answered and 1 wrong. In English about English documents it was 24, 4 and 2 of 30. Both are part of the first test.
 - **A step back on the sample:** an earlier version got 17 right instead of 13 there, and as many wrong. Since then, the rule for when to answer and the way documents are cut have changed. The automatic check compares with today's 13, so it guards against getting worse than now, not against this loss.
 - **Speed:** about 1 second in a small file, 4 seconds on average in a long one, up to 10 for a hard question. It needs about 4 GB of memory.
@@ -173,6 +175,7 @@ uv run python -m pytest -m real  # the real models
 uv run python -m evals.check     # has the search become worse?
 uv run python -m evals.limit     # the public test, and the limit on wrong answers
 uv run python -m evals.hidden_orders
+uv run python -m evals.quotes    # altered quotes, no model needed
 uv run python -m evals.train_confidence ask  # tries the development questions, then `fit` learns
 npm --prefix web run dev         # the site, next to a running server
 ```

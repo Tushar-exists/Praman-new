@@ -1,15 +1,19 @@
 """What Praman can do with a key. The HTTP API and the MCP address both go through here."""
 
 import logging
+import threading
 import time
+from collections import OrderedDict
+from dataclasses import asdict
 
 from . import evals, orders, pipeline
 from .config import Config
-from .documents import read, split
+from .documents import read, sentences, split
 from .jobs import Job, Jobs
 from .limiter import Limiter, Room
 from .models import Models
 from .problem import Problem
+from .quotes import Texts, in_draft
 from .settings import Settings, Switches
 from .store import Store
 from .writer import ModelChoice, Writer, read_links, write_question, write_unanswerable
@@ -18,9 +22,12 @@ log = logging.getLogger("praman")
 HOUR = 3600
 DAY = 24 * HOUR
 READING = 4  # files that are read or wait for it. More would take the threads of everything else
+QUOTES = 100  # in one check
 CHOOSE_WITH = 20  # questions that try out the suggested combinations
 WRITE = 20  # questions with an answer that a language model is asked for
 WRITE_WITHOUT = 6  # and without
+OPEN_TEXTS = 5  # projects whose whole texts stay in memory for checking quotes
+PASSAGES = 8  # that a search returns for another AI to read
 TOGETHER = 4  # passages that a language model reads in one call for the graph
 
 
@@ -29,6 +36,8 @@ class Engine:
         self.config, self.store, self.models = config, store, models
         self.jobs, self.limiter = Jobs(), Limiter()
         self.room = Room(config.waiting, "Many people are asking right now. Try again in a minute.")
+        self._texts: OrderedDict[str, tuple[int, Texts]] = OrderedDict()
+        self._texts_lock = threading.Lock()
         self.desk = Room(READING, "Many files are being read right now. Try again in a minute.")
 
     # Keys and settings
@@ -96,22 +105,81 @@ class Engine:
     def add_document(self, key_id: str, name: str, raw: bytes) -> dict:
         started = time.perf_counter()
         with self.desk.enter():
-            texts = split(read(raw, name))
+            whole = read(raw, name)
+            texts = split(whole)
         most = self.config.passages
         if len(texts) > most:  # said before the slow part, not after it
             raise Problem(413, f"This file has {len(texts)} passages. A key holds up to {most}.")
         with self.room.enter():
             texts, held_back = orders.separate(texts, self.models.is_order)
-            added = self.store.documents.add(key_id, name, texts, held_back, self.models.embedder)
+            added = self.store.documents.add(
+                key_id, name, whole, texts, held_back, self.models.embedder
+            )
         return added | {"seconds": round(time.perf_counter() - started, 1)}
 
     def library(self, key_id: str):
         return self.store.documents.library(key_id, self.models.embedder.name)
 
-    def ask(self, key: dict, question: str, visitor: str) -> dict:
+    def _count_question(self, key: dict, visitor: str) -> None:
         who = visitor if key["read_only"] else key["id"]
         most = self.config.questions_per_minute
         self.limiter.count(f"ask {who}", most, 60, f"The limit is {most} questions a minute.")
+
+    def check(self, key: dict, quotes: list[str], visitor: str) -> list[dict]:
+        """Do these quotes stand in the documents? Nothing of them is saved."""
+        self._count_question(key, visitor)
+        with self.room.enter():
+            texts = self._whole_texts(key["id"])
+            return [asdict(texts.check(quote)) for quote in quotes]
+
+    def check_draft(self, key: dict, draft: str, visitor: str) -> dict:
+        pieces = in_draft(draft)
+        quotes = [text for text, is_quote in pieces if is_quote]
+        if len(quotes) > QUOTES:
+            raise Problem(413, f"This draft has {len(quotes)} quotes. Up to {QUOTES} at once.")
+        checked = iter(self.check(key, quotes, visitor))
+        return {
+            "pieces": [
+                {"text": text, "checked": next(checked) if is_quote else None}
+                for text, is_quote in pieces
+            ],
+            "quotes": len(quotes),
+            # A clean page must not look as if everything in it was checked.
+            "sentences_without_quote": sum(
+                not any(quote in sentence or sentence in quote for quote in quotes)
+                for sentence in sentences(draft)
+            ),
+        }
+
+    def _whole_texts(self, key_id: str) -> Texts:
+        state = self.store.documents.state(key_id)
+        if not state:
+            raise Problem(409, "Add a document first.")
+        with self._texts_lock:
+            kept = self._texts.get(key_id)
+            if not kept or kept[0] != state:
+                kept = self._texts[key_id] = (state, Texts(self.store.documents.whole(key_id)))
+            self._texts.move_to_end(key_id)
+            if len(self._texts) > OPEN_TEXTS:
+                self._texts.popitem(last=False)
+            return kept[1]
+
+    def search(self, key: dict, question: str, visitor: str) -> dict:
+        """The best passages, for another AI to read. No answer, and so no refusal."""
+        self._count_question(key, visitor)
+        library = self._library_with_text(key["id"])
+        version, settings = self.store.keys.active(key["id"])
+        with self.room.enter():
+            found = pipeline.find(question, library, settings, self.models, PASSAGES)
+        log.info("key=%s v%s search %s", key["id"], version, found.timings_ms)
+        return {
+            "passages": [{"document": s.document, "text": s.text} for s in found.sources],
+            "held_back": self.store.documents.held_back(key["id"]),
+            "version": version,
+        }
+
+    def ask(self, key: dict, question: str, visitor: str) -> dict:
+        self._count_question(key, visitor)
         library = self._library_with_text(key["id"])
         version, settings = self.store.keys.active(key["id"])
         with self.room.enter():

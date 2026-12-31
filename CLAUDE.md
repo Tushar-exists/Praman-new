@@ -36,6 +36,7 @@ This file is the plan. Steps 1 to 6 are built, and "Progress" at the end says wh
 | Page | What is on it |
 |---|---|
 | **Overview** | Right, rightly refused, not answered and wrong for the active version. The settings in one line, with a button that opens the pop-up. If the settings or documents changed since the last test: "Not tested since you changed this", with a "Run test" button |
+| **Check quotes** | Paste a text. Every quote in it is looked up word for word, and what differs is shown. Says how many sentences have no quote |
 | **Ask** | Try a question. Shows the answer, its proof, and which searches found that passage |
 | **Documents** | Upload, replace, delete. A list of changes with dates. A warning on files that seem to hold orders for the AI |
 | **Graph** | The knowledge graph. Click a thing to see its links and the passage each link came from |
@@ -85,6 +86,7 @@ praman/
   confidence.py  the chance that an answer is right, from three signs
   orders.py      finds text that gives orders to the AI, and holds back only those sentences
   search/        one small file per technique: words, meaning, fuse, rerank, second_look, graph
+  quotes.py      looks up a quote word for word, and says what differs. No model
   pipeline.py    one question, from the settings to an answer with its proof
   evals.py       test questions and scores
   mcp_server.py  the MCP address
@@ -149,7 +151,7 @@ One step at a time, each on its own branch. Every step ends with something that 
 - The home page, with the three ways to connect. The Connect page shows the same three for one key.
 - **Prompt:** see the draft below. **API:** Python, JavaScript and curl.
 - **MCP:** an address at `/mcp` on the same server, with the same key, using the official `mcp` package over streamable HTTP. Version 2 of that package uses `MCPServer`; older guides say `FastMCP`. Read its current docs first.
-- Two MCP tools: `ask` and `list_documents`. An AI tool can't change settings, upload or delete, so an order hidden in a document can't make it do so.
+- Four MCP tools: `search`, `check_quotes`, `ask` and `list_documents`. An AI tool can't change settings, upload or delete, so an order hidden in a document can't make it do so.
 - `/llms.txt`: the whole API on one short page, for coding agents.
 
 **Done when:** Claude Code answers from a document through MCP, and a fresh coding agent adds Praman to an empty app using only the prompt.

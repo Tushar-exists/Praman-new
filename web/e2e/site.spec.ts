@@ -33,12 +33,29 @@ test("from a new key to an answer, and through the versions", async ({ page }) =
   await expect(page.getByRole("listitem").filter({ hasText: "Version 1" })).toContainText("In use");
 });
 
+/** The first thing on the home page that a visitor can try: it has to catch the wrong number. */
+test("a draft with a wrong quote is caught", async ({ page }) => {
+  await page.goto("/app/check");
+  const draft = page.getByRole("textbox", { name: "Draft" });
+  await page.getByRole("button", { name: "Check the quotes" }).click();
+  const result = page.getByRole("region", { name: "Result" });
+  await expect(result).toContainText("3 of 5 quotes need a look");
+  await expect(result).toContainText("You wrote 1.84, the document says 1.48");
+  await expect(result).toContainText("Left out: 38-year-old");
+  await expect(result).toContainText("Not found in these files");
+  await draft.fill('It lasts "up to 2 hours and 40 minutes".');
+  await expect(result).toBeHidden();
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Enter");
+  await expect(result).toContainText("The quote stands in your documents");
+});
+
 async function ask(page: Page, question: string) {
   await page.getByRole("textbox", { name: "Question" }).fill(question);
   await page.getByRole("button", { name: "Ask", exact: true }).click();
 }
 
-const PAGES = ["/", "/new", "/privacy", "/nowhere", ...["", "/ask", "/documents", "/graph", "/evals", "/versions", "/connect"].map((one) => `/app${one}`)];
+const PAGES = ["/", "/new", "/privacy", "/nowhere", ...["", "/check", "/ask", "/documents", "/graph", "/evals", "/versions", "/connect"].map((one) => `/app${one}`)];
 
 /** Every page, on the sample project: readable by a screen reader, no wider than the screen, and
  * without an error in the browser. The last one also shows when the security headers block us. */
