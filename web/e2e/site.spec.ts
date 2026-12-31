@@ -38,7 +38,7 @@ async function ask(page: Page, question: string) {
   await page.getByRole("button", { name: "Ask", exact: true }).click();
 }
 
-const PAGES = ["/", "/new", "/nowhere", ...["", "/ask", "/documents", "/graph", "/evals", "/versions", "/connect"].map((one) => `/app${one}`)];
+const PAGES = ["/", "/new", "/privacy", "/nowhere", ...["", "/ask", "/documents", "/graph", "/evals", "/versions", "/connect"].map((one) => `/app${one}`)];
 
 /** Every page, on the sample project: readable by a screen reader, no wider than the screen, and
  * without an error in the browser. The last one also shows when the security headers block us. */

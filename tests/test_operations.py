@@ -3,11 +3,14 @@
 import shutil
 import sqlite3
 import sys
+import time
+from types import SimpleNamespace
 
 import pytest
 
 from evals.check import compare
 from praman import backup, pdf_file
+from praman.routes import visitor
 from praman.store import db
 
 QUESTION = {"question": "When was the Tokyo Tower finished?"}
@@ -101,3 +104,33 @@ def test_the_gate_sees_wrong_answers_even_when_the_total_is_the_same():
     now = dict.fromkeys(before, "wrong")
     assert compare("handled", before, now, {"not_answered", "wrong"}) == 1
     assert compare("wrong", before, now, {"wrong"}) < 0.05
+
+
+def test_a_public_server_tidies_up_without_visitors(server, new_key):
+    key = new_key()
+    client = server(public=True)
+    db_ = client.app.state.engine.store.keys._db
+    db_.run("update keys set used=0")
+    with client:
+        until = time.time() + 5
+        while db_.number("select count(*) from keys") and time.time() < until:
+            time.sleep(0.02)
+        assert client.get("/v1/key", headers=key).status_code == 401
+
+
+def test_a_full_server_says_so_at_once(server, new_key, upload):
+    key = new_key()
+    upload(key, "tower.md", TOWER)
+    client = server(waiting=1)
+    with client.app.state.engine.room.enter():
+        reply = client.post("/v1/ask", json=QUESTION, headers=key)
+        assert reply.status_code == 503 and "Try again" in reply.json()["detail"]
+    assert client.post("/v1/ask", json=QUESTION, headers=key).status_code == 200
+
+
+def test_one_home_is_one_visitor():
+    def of(host):
+        return visitor(SimpleNamespace(client=SimpleNamespace(host=host)))
+
+    assert of("2001:db8:1:2::3") == of("2001:db8:1:2:ffff::9") != of("2001:db8:1:3::3")
+    assert of("203.0.113.5") != of("203.0.113.6")

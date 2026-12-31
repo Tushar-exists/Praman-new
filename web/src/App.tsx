@@ -1,6 +1,7 @@
 import { lazy, Suspense } from "react";
 import { Home } from "./home/Home";
 import { NotFound } from "./NotFound";
+import { Privacy } from "./Privacy";
 import { usePath } from "./router";
 
 const Dashboard = lazy(() => import("./dashboard/Shell").then((page) => ({ default: page.Dashboard })));
@@ -14,6 +15,8 @@ export function App() {
         <NewKey />
       ) : path === "/app" || path.startsWith("/app/") ? (
         <Dashboard path={path} />
+      ) : path === "/privacy" ? (
+        <Privacy />
       ) : path === "/" ? (
         <Home />
       ) : (

@@ -122,6 +122,7 @@ export type ThingLink = {
 };
 export type About = {
   public: boolean;
+  contact: string | null;
   keep_days: number | null;
   files: number;
   passages: number;

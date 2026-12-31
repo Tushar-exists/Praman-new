@@ -1,5 +1,7 @@
 """The real models, on a small document. Run with: python -m pytest -m real"""
 
+import socket
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -72,3 +74,13 @@ def test_a_quoted_question_does_not_hide_an_order():
         "Many visitors ask “At what time does the library open in the morning?”, so a sign says.",
     ]
     assert OrderCheck(Embedder())(texts) == [True, False]
+
+
+def test_a_start_with_models_asks_nobody(models, monkeypatch):
+    """`models` has put them here. "Nothing leaves your machine" is also true for a restart."""
+
+    def refuse(*_):
+        raise AssertionError("a start went to the network")
+
+    monkeypatch.setattr(socket.socket, "connect", refuse)
+    assert Embedder().question("hello").shape == (384,)

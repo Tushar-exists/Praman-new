@@ -40,8 +40,15 @@ class Network:
         import openvino
         from transformers import AutoTokenizer
 
-        self._tokenizer = AutoTokenizer.from_pretrained(name, revision=REVISIONS[name])
-        self._network = openvino.compile_model(_converted(name, kind), "CPU")
+        path = _place(name)
+        # Once a model is here, a start asks nobody for anything. The tokenizer comes first, so it
+        # is here too when the converted model is.
+        self._tokenizer = AutoTokenizer.from_pretrained(
+            name, revision=REVISIONS[name], local_files_only=path.exists()
+        )
+        if not path.exists():
+            _prepare(name, kind, path)
+        self._network = openvino.compile_model(path, "CPU")
         self._lock = threading.Lock()  # a tokenizer can't be used by two requests at once
 
     def run(self, texts: list[str], question: str | None = None) -> Iterator[tuple]:
@@ -69,23 +76,26 @@ class Network:
                 yield position, encoded[row], [output[row] for output in outputs]
 
 
-def _converted(name: str, kind: str) -> Path:
-    """The model in the format of OpenVINO, next to the downloaded one."""
+def _place(name: str) -> Path:
+    """Where the model in the format of OpenVINO is kept, next to the downloaded one."""
     import openvino
     from huggingface_hub.constants import HF_HUB_CACHE
 
     folder = Path(HF_HUB_CACHE) / "praman" / openvino.__version__.split("-")[0]
-    path = folder / f"{name.replace('/', '--')}-{REVISIONS[name][:8]}.xml"
-    if not path.exists():
-        log.info("First start: downloading and preparing %s. This can take minutes.", name)
-        folder.mkdir(parents=True, exist_ok=True)
-        with tempfile.TemporaryDirectory(dir=folder) as unfinished:
-            made = Path(unfinished) / path.name
-            openvino.save_model(_convert(name, kind), made)
-            # The .xml comes last, so a start that was stopped halfway never leaves half a model.
-            os.replace(made.with_suffix(".bin"), path.with_suffix(".bin"))
-            os.replace(made, path)
-    return path
+    return folder / f"{name.replace('/', '--')}-{REVISIONS[name][:8]}.xml"
+
+
+def _prepare(name: str, kind: str, path: Path) -> None:
+    import openvino
+
+    log.info("First start: downloading and preparing %s. This can take minutes.", name)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=path.parent) as unfinished:
+        made = Path(unfinished) / path.name
+        openvino.save_model(_convert(name, kind), made)
+        # The .xml comes last, so a start that was stopped halfway never leaves half a model.
+        os.replace(made.with_suffix(".bin"), path.with_suffix(".bin"))
+        os.replace(made, path)
 
 
 def _convert(name: str, kind: str):

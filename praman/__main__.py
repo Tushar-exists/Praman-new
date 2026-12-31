@@ -7,4 +7,6 @@ uvicorn.run(
     factory=True,
     host=os.environ.get("PRAMAN_HOST", "127.0.0.1"),
     port=int(os.environ.get("PRAMAN_PORT", "8000")),
+    # The list of calls holds network addresses and names of files. Not for a server of strangers.
+    access_log=os.environ.get("PRAMAN_PUBLIC") != "1",
 )

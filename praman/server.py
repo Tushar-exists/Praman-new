@@ -1,5 +1,6 @@
 """Puts the API, the MCP address and the site on one server."""
 
+import asyncio
 import logging
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -11,7 +12,7 @@ from starlette.routing import Route
 
 from . import __version__, sample
 from .config import Config
-from .engine import Engine
+from .engine import DAY, Engine
 from .mcp_server import McpApp
 from .models import Models
 from .problem import Problem
@@ -37,8 +38,15 @@ def create_app(engine: Engine) -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(_):
+        async def every_day():
+            while True:
+                await asyncio.to_thread(engine.tidy)
+                await asyncio.sleep(DAY)
+
+        tidying = asyncio.create_task(every_day())
         async with mcp.running():
             yield
+        tidying.cancel()
 
     app = FastAPI(title="Praman", version=__version__, lifespan=lifespan)
     app.state.engine = engine
@@ -53,6 +61,8 @@ def create_app(engine: Engine) -> FastAPI:
     async def protect(request: Request, go_on):
         reply = await go_on(request)
         reply.headers.update(HEADERS)
+        if request.url.scheme == "https":
+            reply.headers["Strict-Transport-Security"] = "max-age=31536000"
         if not request.url.path.startswith(DOCS):
             reply.headers["Content-Security-Policy"] = ONLY_OURS
         return reply
@@ -62,6 +72,7 @@ def create_app(engine: Engine) -> FastAPI:
         """What this server allows, for the site."""
         return {
             "public": config.public,
+            "contact": config.contact or None,
             "keep_days": config.keep_days if config.public else None,
             "files": config.files,
             "passages": config.passages,
