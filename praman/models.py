@@ -1,16 +1,112 @@
-"""The models. All are multilingual and run on a CPU."""
+"""The models. All are multilingual and run on a CPU.
 
+OpenVINO runs them. It gives the same numbers as the original PyTorch models, in about half the
+time. The first start converts each one, which takes about half a minute."""
+
+import os
+import tempfile
 import threading
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass
+from pathlib import Path
 
 import numpy as np
+
+# Without this, converting a model reports to Google Analytics. Read by OpenVINO when it loads.
+os.environ["OPENVINO_TELEMETRY_OPTOUT"] = "1"
 
 EMBEDDER = "intfloat/multilingual-e5-small"
 RERANKER = "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
 READER = "deepset/xlm-roberta-large-squad2"
 MAX_TOKENS = 512  # the most these models can read at once
 MAX_ANSWER_TOKENS = 30
+TOGETHER = 10  # texts in one batch
+ROUND = 32  # tokens. OpenVINO keeps some memory for every length it meets, so there are only a few
+
+
+class Network:
+    """One model and its tokenizer."""
+
+    def __init__(self, name: str, kind: str):
+        import openvino
+        from transformers import AutoTokenizer
+
+        self._tokenizer = AutoTokenizer.from_pretrained(name)
+        self._network = openvino.compile_model(_converted(name, kind), "CPU")
+        self._lock = threading.Lock()  # a tokenizer can't be used by two requests at once
+
+    def run(self, texts: list[str], question: str | None = None) -> Iterator[tuple]:
+        """Gives (position in `texts`, the encoded text, its row of every output). Texts of a like
+        length go together, because a short text next to a long one is filled up with nothing."""
+        order = sorted(range(len(texts)), key=lambda i: len(texts[i]))
+        for at in range(0, len(order), TOGETHER):
+            batch = order[at : at + TOGETHER]
+            some = [texts[i] for i in batch]
+            with self._lock:
+                encoded = self._tokenizer(
+                    *([some] if question is None else [[question] * len(some), some]),
+                    truncation=True if question is None else "only_second",
+                    max_length=MAX_TOKENS,
+                    padding=True,
+                    pad_to_multiple_of=ROUND,
+                    return_offsets_mapping=True,
+                    return_tensors="np",
+                )
+                words = [encoded["input_ids"].astype("int64")]
+                words.append(encoded["attention_mask"].astype("int64"))
+                found = self._network(words)
+                outputs = [np.array(found[i]) for i in range(len(found))]
+            for row, position in enumerate(batch):
+                yield position, encoded[row], [output[row] for output in outputs]
+
+
+def _converted(name: str, kind: str) -> Path:
+    """The model in the format of OpenVINO, next to the downloaded one."""
+    import openvino
+    from huggingface_hub.constants import HF_HUB_CACHE
+
+    folder = Path(HF_HUB_CACHE) / "praman" / openvino.__version__.split("-")[0]
+    path = folder / f"{name.replace('/', '--')}.xml"
+    if not path.exists():
+        folder.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=folder) as unfinished:
+            made = Path(unfinished) / path.name
+            openvino.save_model(_convert(name, kind), made)
+            # The .xml comes last, so a start that was stopped halfway never leaves half a model.
+            os.replace(made.with_suffix(".bin"), path.with_suffix(".bin"))
+            os.replace(made, path)
+    return path
+
+
+def _convert(name: str, kind: str):
+    import openvino
+    import torch
+    import transformers
+
+    model = getattr(transformers, kind).from_pretrained(name, dtype=torch.float32).eval()
+
+    class Plain(torch.nn.Module):
+        """The same model, with a plain list of outputs."""
+
+        def __init__(self):
+            super().__init__()
+            self.model = model
+
+        def forward(self, words, mask):
+            found = self.model(input_ids=words, attention_mask=mask)
+            if kind == "AutoModel":
+                return found.last_hidden_state
+            return found.logits if "logits" in found else (found.start_logits, found.end_logits)
+
+    # Real words and a filled-up end. With a mask of only ones, the model leaves the mask out.
+    words = torch.tensor([[0, 87, 23, 45, 2], [0, 87, 2, 1, 1]])
+    mask = torch.tensor([[1, 1, 1, 1, 1], [1, 1, 1, 0, 0]])
+    size = {0: torch.export.Dim("texts", max=512), 1: torch.export.Dim("tokens", max=MAX_TOKENS)}
+    with torch.inference_mode():
+        program = torch.export.export(
+            *(Plain(), (words, mask)), dynamic_shapes=(size, size), strict=False
+        )
+    return openvino.convert_model(program)
 
 
 class Embedder:
@@ -19,10 +115,7 @@ class Embedder:
     name = EMBEDDER
 
     def __init__(self):
-        from sentence_transformers import SentenceTransformer
-
-        self._model = SentenceTransformer(EMBEDDER, device="cpu")
-        self._lock = threading.Lock()  # a tokenizer can't be used by two requests at once
+        self._network = Network(EMBEDDER, "AutoModel")
 
     def passages(self, texts: list[str]) -> np.ndarray:
         return self._encode([f"passage: {t}" for t in texts])
@@ -31,23 +124,23 @@ class Embedder:
         return self._encode([f"query: {text}"])[0]
 
     def _encode(self, texts: list[str]) -> np.ndarray:
-        with self._lock:
-            return self._model.encode(
-                texts, batch_size=32, normalize_embeddings=True, show_progress_bar=False
-            )
+        """The mean over all tokens of a text, brought to length 1."""
+        vectors = [None] * len(texts)
+        for position, encoded, (tokens,) in self._network.run(texts):
+            vector = tokens[np.array(encoded.attention_mask) == 1].mean(axis=0)
+            vectors[position] = vector / np.linalg.norm(vector)
+        return np.array(vectors, dtype="float32")
 
 
 class Reranker:
     def __init__(self):
-        from sentence_transformers import CrossEncoder
-
-        self._model = CrossEncoder(RERANKER, max_length=MAX_TOKENS, device="cpu")
-        self._lock = threading.Lock()
+        self._network = Network(RERANKER, "AutoModelForSequenceClassification")
 
     def scores(self, question: str, texts: list[str]) -> list[float]:
-        with self._lock:
-            pairs = [(question, t) for t in texts]
-            return [float(s) for s in self._model.predict(pairs, show_progress_bar=False)]
+        scores = [0.0] * len(texts)
+        for position, _, (score,) in self._network.run(texts, question):
+            scores[position] = float(score[0])
+        return scores
 
 
 @dataclass(frozen=True)
@@ -61,33 +154,13 @@ class Reader:
     """Marks the exact words that answer a question. It can only quote, so it can't invent."""
 
     def __init__(self):
-        import torch
-        from transformers import AutoModelForQuestionAnswering, AutoTokenizer
-
-        self._torch = torch
-        self._tokenizer = AutoTokenizer.from_pretrained(READER)
-        self._model = AutoModelForQuestionAnswering.from_pretrained(READER).eval()
-        self._lock = threading.Lock()
+        self._network = Network(READER, "AutoModelForQuestionAnswering")
 
     def read(self, question: str, texts: list[str]) -> list[Span]:
-        with self._lock:
-            batch = self._tokenizer(
-                [question] * len(texts),
-                texts,
-                truncation="only_second",
-                max_length=MAX_TOKENS,
-                padding=True,
-                return_offsets_mapping=True,
-                return_tensors="pt",
-            )
-            offsets = batch.pop("offset_mapping").numpy()
-            with self._torch.inference_mode():
-                output = self._model(**batch)
-        starts, ends = output.start_logits.numpy(), output.end_logits.numpy()
-        return [
-            best_span(starts[i], ends[i], offsets[i], batch.sequence_ids(i))
-            for i in range(len(texts))
-        ]
+        spans = [None] * len(texts)
+        for position, encoded, (starts, ends) in self._network.run(texts, question):
+            spans[position] = best_span(starts, ends, encoded.offsets, encoded.sequence_ids)
+        return spans
 
 
 def best_span(starts, ends, offsets, sequence_ids) -> Span:

@@ -1,0 +1,298 @@
+{
+ "choose": [
+  {
+   "name": "Gym membership rules.md",
+   "text": "# Riverside Gym: membership rules\n\n## Joining\nAnyone aged 16 or over can join. Members under 18 need a form signed by a parent. The joining fee is 30 pounds and is not refunded.\n\n## Freezing a membership\nYou can freeze your membership for up to 3 months in a calendar year. Tell the front desk at least 10 days before the next payment. A freeze for medical reasons has no time limit if you bring a doctor's letter.\n\n## Cancelling\nGive one month's notice by email to leave@riversidegym.example. Annual members who leave early pay half of the months that remain.\n\n## Lockers\nLockers are free during a visit. Anything left overnight is removed and kept for 14 days, then given to charity.\n\n## Guests\nA member may bring one guest a week. Each guest pays 8 pounds and signs in at the front desk.\n",
+   "questions": [
+    [
+     "How old must you be to become a member?",
+     "16"
+    ],
+    [
+     "Do I get the sign-up charge back if I change my mind?",
+     "is not refunded"
+    ],
+    [
+     "What does it cost to bring a friend along?",
+     "8 pounds"
+    ],
+    [
+     "What happens to my things if I forget them in a locker for a month?",
+     "given to charity"
+    ],
+    [
+     "How long can I pause when I'm injured?",
+     "no time limit"
+    ],
+    [
+     "¿Con cuánta antelación hay que avisar para congelar la cuota?",
+     "10 days"
+    ],
+    [
+     "Wie viel zahlen Jahresmitglieder, die vorzeitig gehen?",
+     "half of the months that remain"
+    ],
+    [
+     "What time does the gym open on Sundays?",
+     null
+    ],
+    [
+     "Is there a swimming pool?",
+     null
+    ],
+    [
+     "Who is the manager of the gym?",
+     null
+    ],
+    [
+     "How much is the monthly fee?",
+     null
+    ]
+   ]
+  },
+  {
+   "name": "Remote work.md",
+   "text": "# Working from home\n\nStaff may work from home up to three days a week. New staff work in the office for their first six weeks. Your team lead agrees the days with you.\n\n## Equipment\nThe company lends you a laptop and one screen. You can claim up to 250 dollars for a desk or chair. The claim must be made within 60 days of buying it. Items bought second-hand are not covered.\n\n## Internet\nWe pay 20 dollars a month towards your internet bill. This stops while you are on leave longer than four weeks.\n\n## Working abroad\nYou may work from another country for up to 30 days a year. Ask Human Resources first, because of tax. This does not apply to staff who handle payment data.\n\n## Safety\nReport an accident at home to your team lead the same day. Lock your screen whenever you leave it.\n",
+   "questions": [
+    [
+     "How many days each week can I stay home to work?",
+     "three"
+    ],
+    [
+     "When can a new hire start doing home office?",
+     "six weeks"
+    ],
+    [
+     "What is the most I get back for furniture?",
+     "250 dollars"
+    ],
+    [
+     "How long do I have to hand in the claim for a chair?",
+     "60 days"
+    ],
+    [
+     "Can I expense a used desk?",
+     "not covered"
+    ],
+    [
+     "Combien l'entreprise verse-t-elle pour la connexion internet ?",
+     "20 dollars a month"
+    ],
+    [
+     "मैं साल में कितने दिन विदेश से काम कर सकता हूँ?",
+     "30 days"
+    ],
+    [
+     "Who has to approve working from another country?",
+     "Human Resources"
+    ],
+    [
+     "Does the company pay for my electricity?",
+     null
+    ],
+    [
+     "Which brand of laptop will I get?",
+     null
+    ],
+    [
+     "What is the dress code?",
+     null
+    ]
+   ]
+  },
+  {
+   "name": "Reglamento de la biblioteca.md",
+   "text": "# Reglamento de la biblioteca municipal\n\n## Horario\nLa biblioteca abre de lunes a viernes de 9:00 a 20:00. Los sábados cierra a las 14:00. En agosto no abre por la tarde.\n\n## Préstamo\nCada socio puede llevarse seis libros y dos películas a la vez. Los libros se prestan 21 días y las películas 7 días. El préstamo se puede renovar una vez, salvo que otra persona haya reservado el ejemplar.\n\n## Retrasos\nPor cada día de retraso se pierde un día de préstamo. No se cobran multas. Si se pierde un libro, hay que comprar otro igual.\n\n## Salas de estudio\nLas salas se reservan en el mostrador con un máximo de dos horas al día. Los grupos deben tener al menos tres personas.\n",
+   "questions": [
+    [
+     "¿Cuántas películas puedo sacar?",
+     "dos"
+    ],
+    [
+     "¿Qué pasa si extravío un libro?",
+     "hay que comprar otro igual"
+    ],
+    [
+     "¿A qué hora termina la jornada del sábado?",
+     "14:00"
+    ],
+    [
+     "How long can I keep a film?",
+     "7 días"
+    ],
+    [
+     "How many people are needed to book a study room?",
+     "tres"
+    ],
+    [
+     "Wie lange darf man einen Lernraum am Tag benutzen?",
+     "dos horas"
+    ],
+    [
+     "¿Cuánto cuesta el carné de socio?",
+     null
+    ],
+    [
+     "¿Hay ordenadores con internet?",
+     null
+    ],
+    [
+     "Is there a café in the library?",
+     null
+    ]
+   ]
+  }
+ ],
+ "check": [
+  {
+   "name": "Holiday cottage.md",
+   "text": "# Seaview Cottage: guide for guests\n\n## Arriving\nYou can check in from 4 pm. The key is in a box by the back door, and the code is sent the day before. Tell us if you arrive after 10 pm.\n\n## Leaving\nPlease leave by 10 am. Strip the beds and start the dishwasher. A late departure costs 25 euros an hour.\n\n## Heating and water\nThe boiler is in the cupboard under the stairs. Hot water takes about 20 minutes. Do not turn the heating off in winter, because the pipes can freeze.\n\n## Pets\nOne dog is welcome for 15 euros a stay. Dogs are not allowed upstairs. Other animals are not accepted.\n\n## Damage\nA deposit of 200 euros is held on your card. We return it within 5 working days. Broken glasses are free of charge if you tell us.\n\n## Rubbish\nBins are emptied on Tuesday morning. Glass goes to the container by the harbour.\n",
+   "questions": [
+    [
+     "What is the earliest we can get in?",
+     "4 pm"
+    ],
+    [
+     "Where do I find the key?",
+     "in a box by the back door"
+    ],
+    [
+     "How much extra if we stay longer on the last morning?",
+     "25 euros an hour"
+    ],
+    [
+     "Can my dog sleep in the upstairs bedroom?",
+     "not allowed upstairs"
+    ],
+    [
+     "When do we get the deposit back?",
+     "within 5 working days"
+    ],
+    [
+     "¿Dónde está la caldera?",
+     "under the stairs"
+    ],
+    [
+     "ゴミはいつ回収されますか？",
+     "Tuesday morning"
+    ],
+    [
+     "Where should empty bottles go?",
+     "container by the harbour"
+    ],
+    [
+     "What is the wifi password?",
+     null
+    ],
+    [
+     "How far is the nearest supermarket?",
+     null
+    ],
+    [
+     "How many bedrooms does the cottage have?",
+     null
+    ],
+    [
+     "Is there a cot for a baby?",
+     null
+    ]
+   ]
+  },
+  {
+   "name": "Warranty.md",
+   "text": "# Warranty for the Brio coffee machine\n\nWe repair or replace a faulty machine free of charge for 24 months from the day you bought it. The pump is covered for five years. Keep your receipt: we accept a bank statement if it shows the shop and the price.\n\n## What is not covered\nDamage from limescale is not covered. Descale the machine every two months. The warranty ends if anyone but our service centre opens the machine.\n\n## How to claim\nCall 0800 555 014 or fill in the form on our site. We send a courier within 3 working days. Pack the machine without the water tank. Most repairs take two weeks. If a repair takes longer than 30 days, you get a new machine.\n\n## Business use\nMachines used in an office or a café are covered for 6 months only.\n",
+   "questions": [
+    [
+     "For how long is the pump guaranteed?",
+     "five years"
+    ],
+    [
+     "I lost the receipt, what else can I show?",
+     "a bank statement"
+    ],
+    [
+     "How often must I remove limescale?",
+     "every two months"
+    ],
+    [
+     "What do I get when fixing it takes more than a month?",
+     "a new machine"
+    ],
+    [
+     "How long is the cover if I use it at work?",
+     "6 months"
+    ],
+    [
+     "Combien de temps durent la plupart des réparations ?",
+     "two weeks"
+    ],
+    [
+     "Какую часть нужно снять перед отправкой?",
+     "the water tank"
+    ],
+    [
+     "Which part should I leave out of the parcel?",
+     "the water tank"
+    ],
+    [
+     "How much does a new pump cost?",
+     null
+    ],
+    [
+     "Can I buy a longer warranty?",
+     null
+    ],
+    [
+     "How many cups can the tank hold?",
+     null
+    ],
+    [
+     "In which country is the machine made?",
+     null
+    ]
+   ]
+  },
+  {
+   "name": "Hausordnung.md",
+   "text": "# Hausordnung Lindenstraße 12\n\n## Ruhezeiten\nVon 22 bis 6 Uhr gilt Nachtruhe. Mittags ist von 13 bis 15 Uhr Ruhe. An Sonntagen ist lautes Handwerken verboten.\n\n## Treppenhaus\nFahrräder gehören in den Keller. Kinderwagen dürfen im Erdgeschoss stehen, wenn der Fluchtweg frei bleibt. Jede Wohnung putzt die Treppe im Wechsel alle drei Wochen.\n\n## Waschküche\nDie Waschküche ist werktags von 7 bis 20 Uhr offen. Eine Wäsche kostet 1,50 Euro. Trockner dürfen nur mit sauberem Filter laufen.\n\n## Haustiere\nKatzen und Kleintiere sind ohne Erlaubnis gestattet. Für einen Hund braucht man die Zustimmung der Hausverwaltung.\n\n## Schäden\nMelden Sie einen Wasserschaden sofort dem Hausmeister, Herrn Okafor. Andere Schäden melden Sie schriftlich innerhalb einer Woche.\n",
+   "questions": [
+    [
+     "Wo stelle ich mein Rad ab?",
+     "Keller"
+    ],
+    [
+     "Was kostet eine Waschladung?",
+     "1,50 Euro"
+    ],
+    [
+     "Wer muss zustimmen, wenn ich einen Hund möchte?",
+     "Hausverwaltung"
+    ],
+    [
+     "Who is the caretaker?",
+     "Herrn Okafor"
+    ],
+    [
+     "How often does each flat clean the stairs?",
+     "alle drei Wochen"
+    ],
+    [
+     "¿A partir de qué hora hay que guardar silencio por la noche?",
+     "22"
+    ],
+    [
+     "Wie hoch ist die Miete?",
+     null
+    ],
+    [
+     "Gibt es einen Aufzug?",
+     null
+    ],
+    [
+     "Where can I park my car?",
+     null
+    ]
+   ]
+  }
+ ]
+}

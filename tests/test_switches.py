@@ -56,6 +56,12 @@ def test_second_look_compares_the_rest_only_when_the_first_try_is_weak(ask, mode
     assert models.reranker.batches[1:] == [20, 21]
 
 
+def test_reranking_leaves_less_to_read(ask):
+    assert len(ask({"meaning": True})["sources"]) == 5
+    reply = ask({"meaning": True, "rerank": True})
+    assert len(reply["sources"]) == 3 and 0 < reply["confidence"] < 1
+
+
 def test_without_second_look_a_weak_first_try_stays_as_it_is(ask, models):
     ask({"meaning": True, "rerank": True}, WEAK)
     assert models.reranker.batches == [20]

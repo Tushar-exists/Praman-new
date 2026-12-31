@@ -34,6 +34,17 @@ def holds(text: str, part: str) -> bool:
     return bool(piece) and f" {piece} " in whole
 
 
+def same(answer: str, expected: str) -> bool:
+    """The answer holds the whole expected one, or they share at least half of their words, as in
+    the public benchmark (an F1 of 0.5). Every number must be the same: "20 days" shares half its
+    words with "18 days"."""
+    ours, theirs = tokens(answer), tokens(expected)
+    numbers = [{w for w in words if any(map(str.isdigit, w))} for words in (ours, theirs)]
+    shared = sum(min(ours.count(w), theirs.count(w)) for w in set(theirs))
+    alike = shared > 0 and 4 * shared >= len(ours) + len(theirs)
+    return numbers[0] == numbers[1] and (alike or holds(answer, expected))
+
+
 class WordIndex:
     def __init__(self, texts: list[str]):
         words = [tokens(t) for t in texts]

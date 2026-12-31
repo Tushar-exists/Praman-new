@@ -61,7 +61,7 @@ class FakeReader:
         self._open.wait(5)
         self.calls += 1
         at = [t.find(" 1958") if topics(question)[0] else -1 for t in texts]
-        return [Span(a, a + 6, 5.0) if a >= 0 else Span(0, 3, -5.0) for a in at]
+        return [Span(a, a + 6, 9.0) if a >= 0 else Span(0, 3, -9.0) for a in at]
 
 
 @pytest.fixture

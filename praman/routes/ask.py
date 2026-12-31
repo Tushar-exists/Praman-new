@@ -38,6 +38,7 @@ class Reply(BaseModel):
     proof: Proof | None
     sources: list[Source]
     version: int
+    confidence: float | None = None  # the chance that the likeliest answer is right, 0 to 1
     timings_ms: dict[str, float]
     skipped: dict[str, str]
     held_back: list[HeldBack]  # passages that may hold orders for the AI, and were not searched

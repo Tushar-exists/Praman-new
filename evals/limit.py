@@ -3,7 +3,7 @@ questions that have no answer.
 
     uv run python -m evals.limit 300
 
-It downloads the test (4 MB) and takes about 7 seconds for a question on a laptop. The threshold
+It downloads the test (4 MB) and takes about 3 seconds for a question on a laptop. The threshold
 is chosen on one half of the questions. The numbers printed come from the other half."""
 
 import json

@@ -80,10 +80,11 @@ The whole API is on one page at `/llms.txt`, and at `/docs` you can try it.
 flowchart LR
   Q[Question] --> W[Word search] & M[Meaning search] & G[Knowledge graph]
   W & M & G --> F[Rank fusion] --> R[Reranking]
-  R -- looks weak --> S[Second look at 100] --> E[Reading]
+  R -- looks weak --> S[Second look at 30 more] --> E[Reading]
   R --> E
-  E -- good enough --> A[The exact words, marked]
-  E -- not good enough --> N[Refused]
+  E --> C[Confidence]
+  C -- likely right --> A[The exact words, marked]
+  C -- not likely enough --> N[Refused]
 ```
 
 | Step | What it does | Where |
@@ -93,10 +94,11 @@ flowchart LR
 | Knowledge graph | Follows links between the things a question names | [graph.py](praman/search/graph.py) |
 | Rank fusion | Joins the lists by place, not by score | [fuse.py](praman/search/fuse.py) |
 | Reranking | `mmarco-mMiniLMv2` reads the question with each passage | [rerank.py](praman/search/rerank.py) |
-| Second look | Compares 100 passages when the best looks weak | [second_look.py](praman/search/second_look.py) |
+| Second look | Compares 30 more passages when the best looks weak | [second_look.py](praman/search/second_look.py) |
 | Reading | `xlm-roberta-large-squad2` points at the answer, or at nothing | [models.py](praman/models.py) |
+| Confidence | The chance that the answer is right, from three signs. Too low is a refusal | [confidence.py](praman/confidence.py) |
 
-One server, SQLite and files. No LangChain and no vector database. [pipeline.py](praman/pipeline.py) takes one question from start to end and is a good place to start reading.
+The models run on OpenVINO, which gives the same numbers as PyTorch in about half the time on a normal processor. One server, SQLite and files. No LangChain and no vector database. [pipeline.py](praman/pipeline.py) takes one question from start to end and is a good place to start reading.
 
 ## Results
 
@@ -122,6 +124,7 @@ Put HTTPS in front before you open a server to others. Behind a proxy, set `FORW
 uv run python -m pytest          # stand-in models, no downloads
 uv run python -m pytest -m real  # the real models
 uv run python -m evals.check     # has the search become worse?
+uv run python -m evals.train_confidence ask  # tries the development questions, then `fit` learns
 npm --prefix web run dev         # the site, next to a running server
 ```
 
