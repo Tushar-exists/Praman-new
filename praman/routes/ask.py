@@ -48,8 +48,8 @@ class Reply(BaseModel):
 def routes(engine: Engine) -> APIRouter:
     api = APIRouter(tags=["Ask"])
 
-    @api.post("/ask")
-    def ask(body: Ask, key: Key, visitor: Visitor) -> Reply:
+    @api.post("/ask", response_model=Reply)
+    def ask(body: Ask, key: Key, visitor: Visitor):
         """The exact words that answer the question, with their source, or "refused"."""
         return engine.ask(key, body.question, visitor)
 
@@ -58,8 +58,8 @@ def routes(engine: Engine) -> APIRouter:
         """The latest questions, with the version, the models and the time of each step."""
         return engine.store.requests.latest(key["id"])
 
-    @api.get("/requests/{request}")
-    def show_request(request: str, key: Key) -> Reply:
+    @api.get("/requests/{request}", response_model=Reply)
+    def show_request(request: str, key: Key):
         """The whole reply to an earlier question, as it was given."""
         return engine.replay(key["id"], request)
 

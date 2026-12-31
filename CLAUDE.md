@@ -88,8 +88,12 @@ praman/
   pipeline.py    one question, from the settings to an answer with its proof
   evals.py       test questions and scores
   mcp_server.py  the MCP address
+  pdf_file.py    reads a PDF in a process of its own, with a time limit
+  backup.py      copies the database while the server runs
 web/             the site: home page and dashboard
 tests/           stand-in models, so the tests need no downloads
+web/e2e/         the site in a real browser, on the same stand-ins
+.github/         the checks, the release, and a smoke test for any running server
 ```
 
 The owner will later write each technique by hand, so each file in `search/` holds one idea and can be read alone.
@@ -104,6 +108,8 @@ Needs Python 3.12 or 3.13 and [uv](https://docs.astral.sh/uv/). `uv.lock` pins v
 uv sync                  # install
 uv run python -m pytest  # tests, with stand-in models
 uv run ruff check .      # style
+npx pyright              # types
+npm --prefix web test    # the site in Chrome, after `npm --prefix web run build`
 uv run python -m praman  # http://127.0.0.1:8000, try it at /docs
 ```
 
@@ -201,11 +207,13 @@ The site replaces `PRAMAN_URL`. It never puts the key itself in the prompt.
 - Only the hash of a key is stored. Every database query on project data is filtered by project.
 - The server's own log never holds questions, answers or keys. The owner's request log may hold questions and answers.
 - Small, plain code. No LangChain or LlamaIndex: the owner must be able to explain every line. Ask before adding a dependency.
+- A change of the tables is a new step at the end of `STEPS` in `store/db.py`, and only adds.
+- `CONTRIBUTING.md` says how a change gets in and how a release is made.
 - Every fixed bug gets a test. Stand-ins prove the wiring, not the quality: quality numbers need the real models.
 
 ## What caught us out
 
-- Newer `transformers` and `protobuf` versions broke each other. Pin versions that work together.
+- Newer `transformers` and `protobuf` versions broke each other. Pin versions that work together, but keep updating: the old pin had 10 known security holes. The models are pinned to a commit too.
 - A question in another language shares no words with the documents, so word search returns only noise there. It is skipped, and the answer says so.
 - The usual word pattern, `\w+`, breaks Hindi, Thai and other words at their vowel signs, and Chinese and Japanese have no spaces. `search/words.py` handles every script.
 - A tokenizer can count the space before a word as part of it. Trim it before marking the proof.

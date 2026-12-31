@@ -1,46 +1,71 @@
+# Everything that must be green before a change goes into main. The release runs it again.
 name: Check
 
 on:
   push:
     branches: [main]
   pull_request:
+  workflow_call:
 
 permissions:
   contents: read
 
+concurrency: # a newer push stops the older run
+  group: check-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
-  tests:
+  engine:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v5
-      - uses: astral-sh/setup-uv@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - run: uv sync --frozen
       - run: uv run ruff check .
       - run: uv run ruff format --check .
-      - run: uv run python -m pytest
+      - run: npx --yes pyright@1.1.414
+      - run: uv run python -m pytest --cov=praman --cov-report=term --cov-fail-under=90
 
   site:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: web
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
-      - run: npm ci
-      - run: npm run build
-
-  quality: # the real models on the sample: fails when the answers got worse by more than the noise
-    runs-on: ubuntu-latest
-    timeout-minutes: 45
-    steps:
-      - uses: actions/checkout@v5
-      - uses: astral-sh/setup-uv@v7
-      - uses: actions/cache@v4
-        with:
-          path: ~/.cache/huggingface
-          key: models-${{ hashFiles('praman/models.py') }}
+          cache: npm
+          cache-dependency-path: web/package-lock.json
       - run: uv sync --frozen
-      - run: uv run python -m evals.check
+      - run: npm --prefix web ci
+      - run: npm --prefix web run build
+      - run: npm --prefix web test # in Chrome, which the runner already has
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: browser-report
+          path: web/playwright-report
+          retention-days: 7
+
+  container: # the real image, with the real models, before and after a restart
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: docker build -t praman .
+      - run: docker run -d --name praman -p 8000:8000 praman
+      - run: python3 .github/smoke.py http://localhost:8000
+      - run: docker restart praman && python3 .github/smoke.py http://localhost:8000
+      - run: docker logs praman
+        if: always()
+
+  secrets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.30.1 git /repo --redact --no-banner

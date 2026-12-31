@@ -134,10 +134,21 @@ Measured on 31 December 2026 with the settings of a new key, on a laptop (Ryzen 
 
 Put HTTPS in front before you open a server to others. Behind a proxy, set `FORWARDED_ALLOW_IPS` to its address, so that each visitor gets their own limit.
 
+## Run a server
+
+- **Watch it:** `/health` answers with the version. `python3 .github/smoke.py https://your-server` makes a key, uploads, asks and cleans up.
+- **Back up,** also while it runs: `docker compose exec praman python -m praman.backup /data/backup.db`, or `uv run python -m praman.backup backup.db`. Then copy the file to another computer.
+- **Restore:** stop the server, delete `praman.db`, `praman.db-wal` and `praman.db-shm` in the data folder, put the backup there as `praman.db`, and start.
+- **Update:** back up, `git pull`, `docker compose up --build -d`, then run the smoke test. If the tables change, Praman first keeps a copy of the old file next to it.
+- **Go back:** check out the tag before and build again. Updates only add to the tables, so the older version still runs on the same file.
+
 ## Develop
+
+[CONTRIBUTING.md](CONTRIBUTING.md) shows how a change gets in and how a release is made. [SECURITY.md](SECURITY.md) says how to report a hole.
 
 ```bash
 uv run python -m pytest          # stand-in models, no downloads
+npm --prefix web test            # the site in Chrome, after `npm run build`
 uv run python -m pytest -m real  # the real models
 uv run python -m evals.check     # has the search become worse?
 uv run python -m evals.limit     # the public test, and the limit on wrong answers

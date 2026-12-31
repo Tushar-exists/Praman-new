@@ -4,6 +4,7 @@ import hashlib
 import secrets
 import time
 
+from ..problem import Problem
 from ..settings import Settings
 from .db import Database
 
@@ -95,6 +96,8 @@ class Keys:
             "where key_id=? and number=active_version",
             key_id,
         )
+        if not row:
+            raise Problem(404, "This key was deleted.")
         return row["number"], Settings.model_validate_json(row["settings"])
 
 

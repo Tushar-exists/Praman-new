@@ -53,7 +53,7 @@ class Tests:
                 f"values (?{', ?' * len(fields)})",
                 [(run, *asdict(attempt).values()) for attempt in attempts],
             )
-        return run
+        return run or 0
 
     def runs(self, key_id: str) -> list[dict]:
         """Every run with its score. Questions that chose something are left out of the score."""

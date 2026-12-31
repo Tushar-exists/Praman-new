@@ -16,7 +16,7 @@ export function RunScore(props: { secret: string; run: Run; choose?: (question: 
     <div className="space-y-6">
       <div>
         <p className={few ? "text-xl font-semibold tracking-tight" : "text-[2.5rem] leading-none font-semibold tracking-[-0.045em]"}>
-          {right} <span className="text-ink/35">of {right + wrong}</span>
+          {right} <span className="text-soft">of {right + wrong}</span>
         </p>
         <p className="mt-2 max-w-lg text-sm text-soft">
           answers were right. It stayed silent {count(refused + not_answered, "time")}: {refused} rightly, and{" "}

@@ -1,11 +1,17 @@
-"""The SQLite file and its tables. Everything a key owns goes when the key goes."""
+"""The SQLite file and its tables. Everything a key owns goes when the key goes.
 
+The file knows how many of the STEPS it has had. A newer Praman runs the missing ones at its first
+start, after it has put a copy of the file next to it."""
+
+import logging
 import sqlite3
 import threading
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 from pathlib import Path
 
-SCHEMA = """
+log = logging.getLogger("praman")
+
+FIRST = """
 create table if not exists keys (
   id text primary key, name text not null, secret_hash text unique not null,
   active_version integer not null default 1, read_only integer not null default 0,
@@ -72,6 +78,17 @@ create index if not exists links_to on links (target);
 """
 
 
+# To change the tables, add a step at the end. Never edit a step that was released: some files have
+# had it. Only add tables and columns, so the version before still runs on the changed file.
+STEPS = [FIRST]
+
+
+def copy(source: Path, target: Path) -> None:
+    """A whole copy, also while the server is running."""
+    with closing(sqlite3.connect(source)) as a, closing(sqlite3.connect(target)) as b:
+        a.backup(b)
+
+
 class Database:
     def __init__(self, path: Path):
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -79,7 +96,17 @@ class Database:
         self.lock = threading.RLock()  # held while documents change, so nobody reads half of one
         with self.open() as db:
             db.execute("pragma journal_mode=wal")
-            db.executescript(SCHEMA)
+        self._update()
+
+    def _update(self) -> None:
+        had = self.number("pragma user_version")
+        if 0 < had < len(STEPS):
+            before = self._path.with_suffix(f".{had}.db")
+            copy(self._path, before)
+            log.info("Updating the database. The file as it was: %s", before)
+        with self.open() as db:
+            for number, step in enumerate(STEPS[had:], had + 1):
+                db.executescript(f"begin; {step}; pragma user_version={number}; commit;")
 
     @contextmanager
     def open(self):
@@ -100,6 +127,11 @@ class Database:
     def one(self, sql: str, *values) -> dict | None:
         rows = self.all(sql, *values)
         return rows[0] if rows else None
+
+    def number(self, sql: str, *values) -> int:
+        """The first column of the only row, and 0 for nothing."""
+        with self.open() as db:
+            return db.execute(sql, values).fetchone()[0] or 0
 
     def run(self, sql: str, *values) -> int:
         """Returns how many rows changed."""

@@ -16,7 +16,8 @@ def read_word(raw: bytes) -> str:
         xml = folder.read("word/document.xml")
     if b"<!DOCTYPE" in xml[:2000]:  # Word never writes one, and it can be used to fill the memory
         raise ValueError("not from Word")
-    return "\n\n".join(filter(None, map(_text, _blocks(ElementTree.fromstring(xml)))))
+    page = ElementTree.fromstring(xml)  # noqa: S314 - without a DOCTYPE there is nothing to expand
+    return "\n\n".join(filter(None, map(_text, _blocks(page))))
 
 
 def _blocks(xml):

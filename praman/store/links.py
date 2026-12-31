@@ -43,16 +43,16 @@ class Links:
 
     def size(self, key_id: str) -> dict:
         return {
-            "things": self._db.one(
-                "select count(*) as n from things where key_id=? and (id in (select source from "
+            "things": self._db.number(
+                "select count(*) from things where key_id=? and (id in (select source from "
                 "links) or id in (select target from links))",
                 key_id,
-            )["n"],
-            "links": self._db.one(
-                "select count(*) as n from links join passages on passages.id=passage_id "
+            ),
+            "links": self._db.number(
+                "select count(*) from links join passages on passages.id=passage_id "
                 "join documents on documents.id=document_id where key_id=?",
                 key_id,
-            )["n"],
+            ),
         }
 
     def around(self, key_id: str, search: str, most: int) -> dict:

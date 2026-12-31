@@ -138,7 +138,9 @@ def _read(question, rerank_scores, settings, models, result) -> None:
     answers = [text[start:end] for text, (start, end) in zip(texts, places, strict=True)]
     scores = [span.score for span in spans]
     result.signs = list(zip(answers, scores, leads(answers, scores), rerank_scores, strict=True))
-    chances = [chance(*signs) if answer else 0.0 for answer, *signs in result.signs]
+    chances = [
+        chance(reader, lead, fit) if answer else 0.0 for answer, reader, lead, fit in result.signs
+    ]
     best = max(range(len(chances)), key=chances.__getitem__)
     result.confidence = round(chances[best], 3)
     if answers[best]:

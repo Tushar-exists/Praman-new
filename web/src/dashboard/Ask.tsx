@@ -61,7 +61,7 @@ export function Ask() {
           maxLength={500}
           value={question}
           onChange={(event) => setQuestion(event.target.value)}
-          className="h-10 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-ink/40"
+          className="h-10 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-soft"
         />
         <Button kind="main" type="submit" busy={busy} disabled={!question.trim()} className="!h-10 !rounded-xl !px-4">
           {!busy && <ArrowUp className="size-4" aria-hidden />}

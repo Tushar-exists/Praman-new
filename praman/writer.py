@@ -50,7 +50,7 @@ class Writer:
         if not self._model:
             raise Problem(422, "Choose a model.")
         user = {"role": "user", "content": text}
-        body = {"model": self._model}
+        body: dict = {"model": self._model}
         if self._claude:
             body |= {"max_tokens": 4000, "system": orders, "messages": [user]}
             blocks = self._call("POST", "messages", body)["content"]

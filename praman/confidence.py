@@ -5,6 +5,7 @@ Two more signs show when that happens. Logistic regression weighs the three. The
 evals/train_confidence.py, which learns them on public questions that are used for nothing else."""
 
 import math
+from collections.abc import Sequence
 
 from .search.words import same
 
@@ -15,13 +16,15 @@ RERANKED = (-1.374, 0.075, 0.123, 0.136)
 NOT_RERANKED = (-1.721, 0.139, 0.12, 0.0)
 
 
-def chance(reader: float, lead: float, rerank: float | None, weights: tuple = ()) -> float:
+def chance(
+    reader: float, lead: float, rerank: float | None, weights: Sequence[float] = ()
+) -> float:
     """`reader`: how much likelier these words are than "no answer here".
     `lead`: how far that is above the best different answer, read in another passage.
     `rerank`: how well the reranker thinks that the passage fits the question."""
-    base, *weights = weights or (NOT_RERANKED if rerank is None else RERANKED)
+    base, *each = weights or (NOT_RERANKED if rerank is None else RERANKED)
     signs = (reader, lead, rerank or 0.0)
-    return 1 / (1 + math.exp(-base - sum(w * s for w, s in zip(weights, signs, strict=True))))
+    return 1 / (1 + math.exp(-base - sum(w * s for w, s in zip(each, signs, strict=True))))
 
 
 def leads(answers: list[str], scores: list[float]) -> list[float]:

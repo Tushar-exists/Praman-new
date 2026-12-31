@@ -11,7 +11,7 @@ from ..documents import split
 from ..evals import Attempt
 from ..settings import Settings
 
-SECRET = "pk_sample"  # known to everyone: this key can read and ask, and change nothing
+SECRET = "pk_sample"  # noqa: S105 - known to everyone: this key can read and ask, and change nothing
 FOLDER = Path(__file__).parent
 TEXT, QUESTIONS = FOLDER / "apollo-11.md", FOLDER / "questions.json"
 RECORDED = FOLDER / "recorded.json"

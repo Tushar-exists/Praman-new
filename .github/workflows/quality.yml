@@ -1,0 +1,28 @@
+# The real models on the sample. Fails when the answers got worse by more than the noise.
+name: Quality
+
+on:
+  pull_request:
+    paths: [praman/**, evals/**, tests/test_real.py, uv.lock, .github/workflows/quality.yml]
+  schedule:
+    - cron: "17 3 * * 1" # every Monday
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  answers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/huggingface
+          key: models-${{ hashFiles('praman/models.py', 'uv.lock') }}
+      - run: uv sync --frozen
+      - run: uv run python -m pytest -m real
+      - run: uv run python -m evals.check

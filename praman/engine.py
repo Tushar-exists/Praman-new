@@ -43,7 +43,7 @@ class Engine:
             raise Problem(422, "Build the knowledge graph first. Then this switch can work.")
         settings = Settings(**switches.model_dump())
         if switches.limit:
-            found = self._find_limit(key_id, switches)
+            found = self._find_limit(key_id, switches, switches.limit)
             if found["problem"]:
                 raise Problem(422, found["problem"])
             settings = settings.model_copy(update={"answer_above": found["answer_above"]})
@@ -62,7 +62,7 @@ class Engine:
                 found.append({"limit": limit, "problem": problem.message})
         return found
 
-    def _find_limit(self, key_id: str, switches: Switches, limit: int | None = None) -> dict:
+    def _find_limit(self, key_id: str, switches: Switches, limit: int) -> dict:
         _, active = self.store.keys.active(key_id)
         wanted = switches.model_copy(update={"limit": None})
         if Settings(**wanted.model_dump()).without_limit() != active.without_limit():
@@ -75,7 +75,7 @@ class Engine:
             [q for q in self.store.tests.questions(key_id) if q["id"] in rows],
         )
         choose, check = ([rows[q["id"]] for q in half] for half in halves)
-        return evals.find_limit(limit or switches.limit, choose, check)
+        return evals.find_limit(limit, choose, check)
 
     # Documents and questions
 

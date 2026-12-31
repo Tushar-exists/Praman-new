@@ -21,6 +21,12 @@ log = logging.getLogger("praman")
 EMBEDDER = "intfloat/multilingual-e5-small"
 RERANKER = "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
 READER = "deepset/xlm-roberta-large-squad2"
+# The exact commit of each model, so a change in someone else's repo can't change the answers here.
+REVISIONS = {
+    EMBEDDER: "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    RERANKER: "1427fd652930e4ba29e8149678df786c240d8825",
+    READER: "dafe59921a75cdffc06ed3ad6e45c581b22b85cc",
+}
 MAX_TOKENS = 512  # the most these models can read at once
 MAX_ANSWER_TOKENS = 30
 TOGETHER = 10  # texts in one batch
@@ -34,7 +40,7 @@ class Network:
         import openvino
         from transformers import AutoTokenizer
 
-        self._tokenizer = AutoTokenizer.from_pretrained(name)
+        self._tokenizer = AutoTokenizer.from_pretrained(name, revision=REVISIONS[name])
         self._network = openvino.compile_model(_converted(name, kind), "CPU")
         self._lock = threading.Lock()  # a tokenizer can't be used by two requests at once
 
@@ -69,7 +75,7 @@ def _converted(name: str, kind: str) -> Path:
     from huggingface_hub.constants import HF_HUB_CACHE
 
     folder = Path(HF_HUB_CACHE) / "praman" / openvino.__version__.split("-")[0]
-    path = folder / f"{name.replace('/', '--')}.xml"
+    path = folder / f"{name.replace('/', '--')}-{REVISIONS[name][:8]}.xml"
     if not path.exists():
         log.info("First start: downloading and preparing %s. This can take minutes.", name)
         folder.mkdir(parents=True, exist_ok=True)
@@ -87,7 +93,8 @@ def _convert(name: str, kind: str):
     import torch
     import transformers
 
-    model = getattr(transformers, kind).from_pretrained(name, dtype=torch.float32).eval()
+    network = getattr(transformers, kind)
+    model = network.from_pretrained(name, revision=REVISIONS[name], dtype=torch.float32).eval()
 
     class Plain(torch.nn.Module):
         """The same model, with a plain list of outputs."""
@@ -161,7 +168,7 @@ class Reader:
         self._network = Network(READER, "AutoModelForQuestionAnswering")
 
     def read(self, question: str, texts: list[str]) -> list[Span]:
-        spans = [None] * len(texts)
+        spans = [Span(0, 0, 0.0)] * len(texts)
         for position, encoded, (starts, ends) in self._network.run(texts, question):
             spans[position] = best_span(starts, ends, encoded.offsets, encoded.sequence_ids)
         return spans

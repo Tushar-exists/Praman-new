@@ -29,12 +29,9 @@ class Attempt:
 
 
 def judge(best: str | None, score: float | None, expected: str | None, answer_above: float) -> str:
-    answered = best is not None and score >= answer_above
-    if expected is None:
-        return "wrong" if answered else "refused"
-    if not answered:
-        return "not_answered"
-    return "right" if same(best, expected) else "wrong"
+    if best is None or score is None or score < answer_above:
+        return "refused" if expected is None else "not_answered"
+    return "right" if expected is not None and same(best, expected) else "wrong"
 
 
 def try_question(row: dict, library, settings: Settings, models: Models) -> Attempt:
@@ -94,7 +91,7 @@ def compare(questions, library, models: Models, step: Callable[[], None]) -> lis
     combinations = COMBINATIONS | (WITH_GRAPH if library.graph else {})
     results = []
     for name, switches in combinations.items():
-        settings = Settings(**NOTHING | switches)
+        settings = Settings.model_validate(NOTHING | switches)
         attempts = []
         for question in questions:
             attempts.append(try_question(question, library, settings, models))

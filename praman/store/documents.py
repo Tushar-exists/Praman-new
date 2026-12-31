@@ -121,8 +121,7 @@ class Documents:
 
     def state(self, key_id: str) -> int:
         """A number that grows with every change, so a test run can say what it was made with."""
-        row = self._db.one("select max(id) as state from changes where key_id=?", key_id)
-        return row["state"] or 0
+        return self._db.number("select max(id) from changes where key_id=?", key_id)
 
     def library(self, key_id: str, embedder_name: str) -> Library:
         with self._db.lock:

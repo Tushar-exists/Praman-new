@@ -3,8 +3,11 @@
     uv run python -m evals.check                                  # the settings of a new key
     uv run python -m evals.check '{"rerank": false, "second_look": false}'
 
-One question can change by luck, so this fails only when the change is bigger than the noise: many
-more questions became worse than better (sign test, p < 0.05)."""
+One question can change by luck, so this fails only when a change is bigger than the noise (sign
+test, p < 0.05). It looks twice: at the questions that are no longer handled right, and at the
+answers that became wrong, because a wrong answer is worse than none. With 50 questions it sees only
+big changes, so it also lists every answer that became wrong. It compares with the run that is
+recorded in the repo, not with the last run, or many small losses would add up unseen."""
 
 import json
 import sys
@@ -21,7 +24,7 @@ from praman.store import Store
 
 from .record_sample import try_all
 
-GOOD = {"right", "refused"}
+BAD = {"not_answered", "wrong"}
 
 
 def chance(worse: int, better: int) -> float:
@@ -30,23 +33,30 @@ def chance(worse: int, better: int) -> float:
     return sum(comb(changed, k) for k in range(worse, changed + 1)) / 2**changed
 
 
+def compare(name: str, before: dict[str, str], now: dict[str, str], bad: set[str]) -> float:
+    """Prints which questions went into `bad` or came out of it. Returns the chance of that."""
+    worse = [q for q in before if before[q] not in bad and now[q] in bad]
+    better = [q for q in before if before[q] in bad and now[q] not in bad]
+    luck = chance(len(worse), len(better))
+    print(f"{len(worse)} {name}, {len(better)} the other way. By luck alone: p = {luck:.3f}")
+    for question in worse:
+        print(f"  {name}: {question}")
+    return luck
+
+
 def main() -> None:
     settings = Settings(**json.loads(sys.argv[1])) if len(sys.argv) > 1 else Settings()
     recorded = json.loads(sample.RECORDED.read_text("utf-8"))["runs"][0]["attempts"]
-    before = {attempt["question"]: attempt["outcome"] in GOOD for attempt in recorded}
+    before = {attempt["question"]: attempt["outcome"] for attempt in recorded}
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
         config = Config(data=Path(folder))
         engine = Engine(config, Store(config), Models.load())
         attempts = try_all(engine, sample.create(engine), settings)
-    now = {attempt["question"]: attempt["outcome"] in GOOD for attempt in attempts}
-    worse = [question for question in before if before[question] and not now[question]]
-    better = [question for question in before if now[question] and not before[question]]
-    luck = chance(len(worse), len(better))
-    print(f"\nHandled right: {sum(now.values())} of {len(now)}, recorded: {sum(before.values())}.")
-    print(f"{len(better)} better, {len(worse)} worse. By luck alone: p = {luck:.3f}")
-    for question in worse:
-        print(f"  worse: {question}")
-    sys.exit(luck < 0.05)
+    now = {attempt["question"]: attempt["outcome"] for attempt in attempts}
+    print()
+    handled = compare("no longer handled right", before, now, BAD)
+    wrong = compare("became wrong", before, now, {"wrong"})
+    sys.exit(min(handled, wrong) < 0.05)
 
 
 if __name__ == "__main__":

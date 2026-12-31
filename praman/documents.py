@@ -1,9 +1,9 @@
 """Turns an uploaded file into passages."""
 
-import io
 import re
 from pathlib import Path
 
+from .pdf_file import TooSlow, read_pdf
 from .problem import Problem
 from .search.words import SPACELESS
 from .word_file import read_word
@@ -32,7 +32,12 @@ def read(raw: bytes, name: str = "") -> str:
     if not raw.startswith(begins):
         raise Unreadable("The name and the content of this file don't fit together.")
     if raw.startswith(b"%PDF"):
-        text = _read_pdf(raw)
+        try:
+            text = read_pdf(raw)
+        except TooSlow as error:
+            raise Unreadable("This PDF takes too long to read. Try it in smaller parts.") from error
+        except ValueError as error:
+            raise Unreadable("This PDF is damaged or locked.") from error
         if not text.strip():
             raise Unreadable("This PDF holds only pictures of text. Try one with real text.")
         return text
@@ -53,15 +58,6 @@ def read(raw: bytes, name: str = "") -> str:
     if not text.strip():
         raise Unreadable(EMPTY)
     return text
-
-
-def _read_pdf(raw: bytes) -> str:
-    from pypdf import PdfReader
-
-    try:
-        return "\n\n".join(page.extract_text() for page in PdfReader(io.BytesIO(raw)).pages)
-    except Exception as error:  # a broken PDF can fail in almost any way inside the parser
-        raise Unreadable("This PDF is damaged or locked.") from error
 
 
 def split(text: str) -> list[str]:

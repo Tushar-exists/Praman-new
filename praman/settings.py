@@ -42,4 +42,4 @@ class Settings(Switches):
     def without_limit(self) -> Switches:
         """Two versions that differ only in the limit find the same passages."""
         switches = self.model_dump(include=set(Switches.model_fields))
-        return Switches(**switches | {"limit": None})
+        return Switches.model_validate(switches | {"limit": None})

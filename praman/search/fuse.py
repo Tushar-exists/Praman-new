@@ -9,4 +9,4 @@ def fuse(*rankings: list[int]) -> list[int]:
     for ranking in rankings:
         for rank, passage in enumerate(ranking, 1):
             scores[passage] = scores.get(passage, 0) + 1 / (K + rank)
-    return sorted(scores, key=scores.get, reverse=True)
+    return sorted(scores, key=lambda passage: scores[passage], reverse=True)

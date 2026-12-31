@@ -5,7 +5,7 @@ import { STEPS } from "./text";
 export function Pipeline({ settings: s }: { settings: Switches }) {
   const searches = [s.words, s.meaning, s.graph].filter(Boolean).length;
   return (
-    <div className="relative flex items-stretch overflow-x-auto pb-1">
+    <div tabIndex={0} role="group" aria-label="Steps of the search" className="relative flex items-stretch overflow-x-auto pb-1">
       <ol className="flex flex-col justify-center gap-2" aria-label="Searches">
         <Step name="words" on={s.words} />
         <Step name="meaning" on={s.meaning} />
@@ -32,7 +32,7 @@ function Step({ name, on, more }: { name: string; on: boolean; more?: string }) 
   return (
     <li
       className={`flex h-9 shrink-0 items-center gap-2 rounded-lg border px-3 text-[13px] whitespace-nowrap transition-colors duration-300 ${
-        on ? "border-ink/15 bg-white font-medium shadow-lift" : "border-dashed border-ink/20 text-ink/40"
+        on ? "border-ink/15 bg-white font-medium shadow-lift" : "border-dashed border-ink/25 text-soft"
       }`}
     >
       <span aria-hidden className={`size-1.5 rounded-full ${on ? "bg-ink" : "border border-ink/30"}`} />

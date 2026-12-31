@@ -33,7 +33,7 @@ export function Button({ kind, big, busy, disabled, className, children, ...rest
 }
 
 export const FIELD =
-  "h-9 w-full rounded-lg border border-ink/12 bg-white px-3 text-sm shadow-lift placeholder:text-ink/40 hover:border-ink/25 disabled:bg-wash";
+  "h-9 w-full rounded-lg border border-ink/12 bg-white px-3 text-sm shadow-lift placeholder:text-soft hover:border-ink/25 disabled:bg-wash";
 
 export function Select({ className, ...rest }: SelectHTMLAttributes<HTMLSelectElement>) {
   return (

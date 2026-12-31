@@ -9,7 +9,7 @@ from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.routing import Route
 
-from . import sample
+from . import __version__, sample
 from .config import Config
 from .engine import Engine
 from .mcp_server import McpApp
@@ -19,6 +19,16 @@ from .routes import ask, documents, graph, keys, tests
 from .store import Store
 from .writer import PROVIDERS
 
+DOCS = ("/docs", "/redoc")  # FastAPI loads these pages' scripts from another server
+HEADERS = {
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "no-referrer",
+}
+ONLY_OURS = (  # the browser refuses any script, picture or connection from somewhere else
+    "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; "
+    "object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
+)
 LLMS_TXT = Path(__file__).with_name("llms.txt")
 
 
@@ -30,7 +40,7 @@ def create_app(engine: Engine) -> FastAPI:
         async with mcp.running():
             yield
 
-    app = FastAPI(title="Praman", lifespan=lifespan)
+    app = FastAPI(title="Praman", version=__version__, lifespan=lifespan)
     app.state.engine = engine
     for part in (keys, documents, ask, tests, graph):
         app.include_router(part.routes(engine), prefix="/v1")
@@ -38,6 +48,14 @@ def create_app(engine: Engine) -> FastAPI:
     @app.exception_handler(Problem)
     def explain(_, problem: Problem):
         return JSONResponse({"detail": problem.message}, problem.status)
+
+    @app.middleware("http")
+    async def protect(request: Request, go_on):
+        reply = await go_on(request)
+        reply.headers.update(HEADERS)
+        if not request.url.path.startswith(DOCS):
+            reply.headers["Content-Security-Policy"] = ONLY_OURS
+        return reply
 
     @app.get("/v1/about", tags=["Server"])
     def about():
@@ -57,7 +75,7 @@ def create_app(engine: Engine) -> FastAPI:
 
     @app.get("/health", tags=["Server"])
     def health():
-        return {"status": "ok"}
+        return {"status": "ok", "version": __version__}
 
     @app.get("/llms.txt", include_in_schema=False)
     def llms_txt(request: Request):

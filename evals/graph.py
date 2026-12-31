@@ -45,7 +45,9 @@ def score() -> None:
         config = Config(data=Path(folder))
         engine = Engine(config, Store(config), Models.load())
         sample.install(engine)
-        library = engine.library(engine.store.keys.find(sample.SECRET)["id"])
+        key = engine.store.keys.find(sample.SECRET)
+        assert key, "sample.install() makes it"
+        library = engine.library(key["id"])
         for name, settings in {
             "graph off": Settings(),
             "graph, 1 step": Settings(graph=True),
