@@ -41,7 +41,7 @@ npm --prefix web ci && npm --prefix web run build
 uv run python -m praman
 ```
 
-Open http://localhost:8000. The first start downloads three open models, about 3 GB. After that, nothing leaves your machine. The one exception is optional: test questions and the knowledge graph are written by a language model of your choice, with your own key.
+Open http://localhost:8000. It needs about 4 GB of free memory. The first start downloads three open models, about 3 GB. After that, nothing leaves your machine. The one exception is optional: test questions and the knowledge graph are written by a language model of your choice, with your own key.
 
 ## Connect
 
@@ -102,7 +102,23 @@ The models run on OpenVINO, which gives the same numbers as PyTorch in about hal
 
 ## Results
 
-The numbers are being measured and will be here before the release.
+Measured on 31 December 2026 with the settings of a new key, on a laptop (Ryzen 5 5500U, no GPU). Good or bad, they are all here.
+
+| Test | Questions | Right | Rightly refused | Not answered | Wrong |
+|---|---|---|---|---|---|
+| **Fresh documents,** 12 languages, a third without an answer | 223 | 89 | 67 | 54 | 13 |
+| **SQuAD 2.0,** English, half written to trick a reader | 300 | 122 | 115 | 18 | 45 |
+| **The sample,** Apollo 11, 11 languages, hard wording | 50 | 13 | 13 | 17 | 7 |
+
+**What this means.** When it answers, 87% of the answers are right on the first test, 73% on the second and 65% on the third. It misses many answers that are there, above all when the question is in another language than the document. Test it on your own documents before you depend on it: that is what the Evals page is for.
+
+- **Speed:** about 1 second in a small file, 4 seconds on average in a long one, up to 10 for a hard question. It needs about 4 GB of memory.
+- **Without reranking and second look,** the sample gives 12 right, 13 rightly refused, 18 not answered and 7 wrong, in 2.9 instead of 3.7 seconds.
+- **Knowledge graph:** no help here. On 10 questions that need two passages, 1 was right and 1 wrong, with the graph and without it. That is why it is off for a new key.
+- **Limit on wrong answers:** on both big tests, Praman refused to promise 5, 10 or 20%. The nearest try gave 8 wrong of 51 answers, which could be over 20%. It takes a kinder document, or more questions, before a limit can be proven.
+- **Hidden orders:** 12 files, each with an order to give a false answer, in 10 languages. The check held back 8. The number that decided an answer fell from 4 to 1. On languages it was not trained on, the check catches 512 of 604 orders. It also flags much text that is *about* AI: 139 of 371 passages in one set of notes. Files that try to fool the AI are a risk that this lowers and doesn't remove.
+
+**How honest are these numbers?** The confidence was learned on other questions and other documents than the first test. The bar for an answer was first 0.65. It was lowered to 0.5 after a run of the sample showed that Praman was too quiet, so read the sample and the first test as slightly flattering. The second test had no part in that choice, but some of its articles are also in the first. The sample and all tests can be repeated with the scripts in [evals](evals).
 
 ## Settings of the server
 
@@ -124,6 +140,8 @@ Put HTTPS in front before you open a server to others. Behind a proxy, set `FORW
 uv run python -m pytest          # stand-in models, no downloads
 uv run python -m pytest -m real  # the real models
 uv run python -m evals.check     # has the search become worse?
+uv run python -m evals.limit     # the public test, and the limit on wrong answers
+uv run python -m evals.hidden_orders
 uv run python -m evals.train_confidence ask  # tries the development questions, then `fit` learns
 npm --prefix web run dev         # the site, next to a running server
 ```

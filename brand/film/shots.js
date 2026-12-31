@@ -96,15 +96,16 @@ async function type(find, text, speed = 26) {
 }
 const question = () => page().querySelector("input[aria-label=Question]");
 const answer = () => page().querySelector("article");
-async function ask(text) {
-  await type(question, text);
+async function ask(text, speed) {
+  await type(question, text, speed);
   await wait(180);
   await press(named("button", "Ask"), 500);
   note(true);
   await until(answer);
   note(false);
 }
-const near = (element, zoom) => ({ ...place(element), zoom });
+/** The page without the menu on its left. */
+const PAGE = { x: 1076, y: 345, zoom: 1.45 };
 
 async function end() {
   $("end").innerHTML = await (await fetch("/film/logo.svg")).text();
@@ -165,7 +166,7 @@ const films = {
     // A question that the document can't answer
     async () => {
       point(1230, 620);
-      await start("/app/ask", "sample", { x: 960, y: 330, zoom: 1.62 });
+      await start("/app/ask", "sample", PAGE);
       await cover(false);
       caption("Ask what it can't know.");
       await wait(500);
@@ -183,7 +184,8 @@ const films = {
       await press(named("button", "Change"));
       const reranking = await until(named("button[role=switch]", "Reranking"));
       await wait(300);
-      await camera(near(reranking, 1.7), 700);
+      const { x, y } = place(reranking);
+      await camera({ x: x - 270, y, zoom: 1.6 }, 700);
       await press(named("button[role=switch]", "Reranking"), 500);
       await wait(500);
       named("button", "Save as")().scrollIntoView({ block: "center" });
@@ -191,18 +193,20 @@ const films = {
       await wait(350);
       await cover(true, 160);
       point(1230, 400);
-      await start("/app/ask", key, { x: 960, y: 270, zoom: 1.62 });
+      await start("/app/ask", key, PAGE);
       await cover(false, 160);
-      await ask(CAMERA);
+      await ask(CAMERA, 12);
       await wait(900);
-      await camera(near(named("article section", "How it got there")(), 1.75), 900);
-      await wait(1700);
+      caption("Reranking is off, so that step is gone.");
+      const steps = place(named("article section", "How it got there")());
+      await camera({ x: steps.x - 210, y: steps.y, zoom: 1.7 }, 900);
+      await wait(2300);
       await cover(true);
     },
     // Measured
     async () => {
       $("cursor").style.opacity = 0;
-      await start("/app/evals", "sample", { x: 1020, y: 330, zoom: 1.3 });
+      await start("/app/evals", "sample", PAGE);
       await cover(false);
       caption("Every number is really measured.");
       await wait(1500);
@@ -214,7 +218,7 @@ const films = {
     // Connect, and the end card
     async (key) => {
       point(1300, 640);
-      await start("/app/connect", key, { x: 960, y: 345, zoom: 1.45 });
+      await start("/app/connect", key, PAGE);
       await cover(false);
       caption("Connect it in one paste.");
       await wait(900);

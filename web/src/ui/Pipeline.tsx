@@ -5,7 +5,7 @@ import { STEPS } from "./text";
 export function Pipeline({ settings: s }: { settings: Switches }) {
   const searches = [s.words, s.meaning, s.graph].filter(Boolean).length;
   return (
-    <div className="flex items-stretch overflow-x-auto pb-1">
+    <div className="relative flex items-stretch overflow-x-auto pb-1">
       <ol className="flex flex-col justify-center gap-2" aria-label="Searches">
         <Step name="words" on={s.words} />
         <Step name="meaning" on={s.meaning} />

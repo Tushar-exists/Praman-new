@@ -60,20 +60,21 @@ def ffmpeg(*orders) -> None:
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *map(str, orders)], check=True)
 
 
-SMALL = ["-c:v", "libx264", "-preset", "slow", "-pix_fmt", "yuv420p", "-movflags", "+faststart"]
+SMALL = ["-c:v", "libx264", "-preset", "slow", "-movflags", "+faststart"]
+COLOUR = "scale=out_range=tv,format=yuv420p"  # the range that every player understands
 
 
 def main() -> None:
     SITE.mkdir(parents=True, exist_ok=True)
     scenes = ["-f", "concat", "-safe", "0", "-i", OUT / "teaser-scenes.txt"]
     sound = ["-i", track("teaser"), "-c:a", "aac", "-b:a", "128k"]
-    ffmpeg(*scenes, *sound, *SMALL, "-crf", "20", SITE / "teaser.mp4")
+    ffmpeg(*scenes, *sound, "-vf", COLOUR, *SMALL, "-crf", "20", SITE / "teaser.mp4")
     ffmpeg(
         "-ss", "7.6", "-i", SITE / "teaser.mp4", "-frames:v", "1", "-q:v", "3", SITE / "teaser.jpg"
     )
     # The scene with the switch also stands alone on the home page, without sound.
     switch = OUT / "teaser-2.mp4"
-    half = ["-vf", "scale=1440:-2,fps=30", "-an"]
+    half = ["-vf", f"scale=1440:-2,fps=30,{COLOUR}", "-an"]
     ffmpeg("-i", switch, *half, *SMALL, "-crf", "24", SITE / "switch.mp4")
     ffmpeg(
         "-sseof",

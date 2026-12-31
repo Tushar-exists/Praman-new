@@ -64,16 +64,14 @@ Yellow marks only words that prove an answer, and the block in the logo. Text on
 
 No loops, bounce, parallax on text, or counting-up numbers. A refusal gets no yellow and no animation. With `prefers-reduced-motion`, everything appears in its final state.
 
-## Teaser, 27 seconds
+## Teaser, 45 seconds
 
 **Concept: "Show me."** A close-cropped recording of the real product on the labelled sample documents, with hard cuts. The only colour is the proof. Then we ask something the document can't answer, and the product says no: that refusal is the memorable moment. No voiceover, stock footage or invented scores. If a wait is trimmed, cut visibly. Sound: key taps, one soft marker stroke, silence on the refusal.
 
 | Time | Shot | Words on screen |
 |---|---|---|
-| 0–3 s | White page. A cursor types a question | none |
-| 3–7 s | The answer appears; the camera moves to the passage; yellow wipes over the exact words | "Every answer, with its proof." |
-| 7–12 s | A question the document can't answer. The refusal. Hold for two seconds | "Or an honest no." |
-| 12–17 s | Settings pop-up: reranking off, Save, ask again. The step list no longer has reranking | "Every switch really changes the search." |
-| 17–21 s | Evals page after a real test run, wrong ones first | "Every number is really measured." |
-| 21–24 s | Connect: Prompt, API, MCP, one cut each | "Free and open source." |
-| 24–27 s | White. The P, then the block wipes in, then the name | "Praman" and the site address |
+| 0–8 s | The picture of the home page: 107 cards, a question, and the yellow wipe over the exact words | the question, then "Every answer, with its proof." |
+| 8–16 s | A question the document can't answer. The refusal. Hold | "Ask what it can't know." then "Or an honest no." |
+| 16–30 s | Reranking off, Save, ask again. The step list no longer has reranking | "Every switch really changes the search." then "Reranking is off, so that step is gone." |
+| 30–36 s | The Evals page of the sample, wrong ones first | "Every number is really measured." |
+| 36–45 s | Connect: Prompt, API, MCP. Then the P, the block wipes in, the name | "Connect it in one paste." then "Free and open source." |

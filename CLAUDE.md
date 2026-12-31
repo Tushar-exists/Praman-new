@@ -51,7 +51,7 @@ This file is the plan. The repo starts empty: everything is built from here, one
 | Meaning search | Finds similar meaning (vectors) | |
 | Knowledge graph | Follows links between things (needs a built graph) | 1 or 2 steps |
 | Reranking | A second model reorders what was found | how many to compare: 10 to 50 |
-| Second look | Compares 100 if the first try looks weak (needs reranking) | |
+| Second look | Compares 30 more if the first try looks weak (needs reranking) | |
 | Limit on wrong answers | Stays silent more often | off, 5%, 10%, 20% |
 
 - At least one search must be on. Two or more are joined with rank fusion, so "hybrid" needs no switch of its own.
@@ -81,7 +81,9 @@ Python with FastAPI, SQLite and files for storage, React with Tailwind for the s
 praman/
   server.py      the HTTP API under /v1
   store.py       keys, settings versions, documents, tests, runs, request log
-  documents.py   PDF, text and Markdown into passages
+  documents.py   PDF, Word, text and Markdown into passages that never cross a heading
+  confidence.py  the chance that an answer is right, from three signs
+  orders.py      finds text that gives orders to the AI, and holds back only those sentences
   search/        one small file per technique: words, meaning, fuse, rerank, second_look, graph
   pipeline.py    one question, from the settings to an answer with its proof
   evals.py       test questions and scores

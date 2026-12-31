@@ -232,15 +232,18 @@ const SIZES = { small: "sm:w-[28rem]", side: "side slide-in sm:w-[31rem]", film:
 export function Dialog(props: { title: string; close: () => void; size?: keyof typeof SIZES; children: ReactNode }) {
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
-    dialog.current?.showModal();
+    dialog.current!.showModal();
+    // Otherwise the focus lands on the close button. Tab still goes there next.
+    dialog.current!.focus();
   }, []);
   return (
     <dialog
       ref={dialog}
+      tabIndex={-1}
       onClose={props.close}
       onClick={(event) => event.target === dialog.current && dialog.current.close()}
       aria-label={props.title}
-      className={`w-full rounded-2xl border border-ink/10 bg-white text-ink shadow-float ${SIZES[props.size ?? "small"]}`}
+      className={`w-full rounded-2xl border border-ink/10 bg-white text-ink shadow-float outline-none ${SIZES[props.size ?? "small"]}`}
     >
       <div className="p-6">
         <div className="mb-5 flex items-center justify-between">
