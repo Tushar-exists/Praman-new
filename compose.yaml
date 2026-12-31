@@ -1,0 +1,12 @@
+services:
+  praman:
+    build: .
+    ports: ["127.0.0.1:8000:8000"] # only this computer. Put HTTPS in front before opening it to others
+    volumes: ["data:/data"]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as r; r.urlopen('http://127.0.0.1:8000/health')"]
+      start_period: 20m # the first start downloads about 3 GB of models
+
+volumes:
+  data:

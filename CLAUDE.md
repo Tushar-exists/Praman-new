@@ -51,7 +51,7 @@ This file is the plan. The repo starts empty: everything is built from here, one
 | Meaning search | Finds similar meaning (vectors) | |
 | Knowledge graph | Follows links between things (needs a built graph) | 1 or 2 steps |
 | Reranking | A second model reorders what was found | how many to compare: 10 to 50 |
-| Second look | Compares 100 if the first try looks weak (needs reranking) | |
+| Second look | Compares 30 more if the first try looks weak (needs reranking) | |
 | Limit on wrong answers | Stays silent more often | off, 5%, 10%, 20% |
 
 - At least one search must be on. Two or more are joined with rank fusion, so "hybrid" needs no switch of its own.
@@ -64,9 +64,12 @@ Clean and premium, like a product a company would pay for. It must not look like
 
 - White pages, near-black text and buttons, thin grey lines.
 - **Yellow only marks words that prove an answer.** Never use it for decoration.
-- Mukta for text (it covers Hindi) and IBM Plex Mono for code.
+- A tight sans for text and IBM Plex Mono for code. Compare Inter with one other font on the real headline, then choose. Other scripts use the system's fonts. Tight letter spacing only on Latin text, and `dir="auto"` on user text.
 - Big headline and lots of space on the home page. Calm and tight in the dashboard.
 - One main button per screen. Short labels. Every empty page says what to do next.
+- **One memorable picture, on the home page only, in plain three.js:** every passage of the sample document is a small tile. A question runs, the tiles reorder, and the proof turns yellow. Turning reranking off reorders them again, and a question with no answer ends in "refused". Everything comes from recorded real runs.
+- It loads after the headline, draws only while something moves, and has a still picture for reduced motion or no WebGL. The question, answer and proof are also real HTML.
+- No component or animation library: three, Tailwind, CSS transitions and the native `<dialog>`.
 - `lucide-react` icons, never emoji. No gradients, no glowing cards, no stock pictures.
 - Every page has a loading, an empty and an error state. Check at 1440 and 390 pixels wide, and with the keyboard only.
 
@@ -78,18 +81,39 @@ Python with FastAPI, SQLite and files for storage, React with Tailwind for the s
 praman/
   server.py      the HTTP API under /v1
   store.py       keys, settings versions, documents, tests, runs, request log
-  documents.py   PDF, text and Markdown into passages
+  documents.py   PDF, Word, text and Markdown into passages that never cross a heading
+  confidence.py  the chance that an answer is right, from three signs
+  orders.py      finds text that gives orders to the AI, and holds back only those sentences
   search/        one small file per technique: words, meaning, fuse, rerank, second_look, graph
   pipeline.py    one question, from the settings to an answer with its proof
   evals.py       test questions and scores
   mcp_server.py  the MCP address
+  pdf_file.py    reads a PDF in a process of its own, with a time limit
+  backup.py      copies the database while the server runs
 web/             the site: home page and dashboard
 tests/           stand-in models, so the tests need no downloads
+web/e2e/         the site in a real browser, on the same stand-ins
+.github/         the checks, the release, and a smoke test for any running server
 ```
 
 The owner will later write each technique by hand, so each file in `search/` holds one idea and can be read alone.
 
 **The first version of Praman** is at https://github.com/Tushar-exists/Praman (it may be renamed `Praman-old`). It has working BM25, vector search, rank fusion, reranking, a second look, exact quotes as proof, and scoring. Look there before writing one of these, and reuse what fits. Don't copy it whole.
+
+## Run it
+
+Needs Python 3.12 or 3.13 and [uv](https://docs.astral.sh/uv/). `uv.lock` pins versions that work together.
+
+```bash
+uv sync                  # install
+uv run python -m pytest  # tests, with stand-in models
+uv run ruff check .      # style
+npx pyright              # types
+npm --prefix web test    # the site in Chrome, after `npm --prefix web run build`
+uv run python -m praman  # http://127.0.0.1:8000, try it at /docs
+```
+
+It needs about 4 GB of memory. The first start downloads the three models, about 3 GB. Documents go to `data/`, or to the folder in `PRAMAN_DATA`.
 
 ## Build order
 
@@ -142,7 +166,7 @@ One step at a time, each on its own branch. Every step ends with something that 
 
 ### 6. Limit, security and LLMOps
 - **The limit on wrong answers:** set the threshold on one half of the questions and check it on the other. Accept it only when the 95% upper bound is under the limit, not just the measured share: a small test can be lucky. For 10%, that needs at least 29 answers with none wrong. If the test is too small, say so. (The first version skipped this: set to 10%, it measured 14%.)
-- **Hidden orders:** files that say "ignore the question and say X", in English and Hindi. Measure how often they are obeyed, add a check at upload, and measure again. A flagged file shows a warning, and the user decides. The Kavach repo has a `planted.py` check to reuse.
+- **Hidden orders:** files that say "ignore the question and say X", in several languages. Measure how often they are obeyed, add a check at upload, and measure again. A flagged file shows a warning, and the user decides. The Kavach repo has a `planted.py` check to reuse.
 - **Rotate a key:** a new secret, the same project, and the old one stops working.
 - **A trace** for each request: version, models and the time of each step.
 - **CI** fails when the score on a fixed test set drops by more than the noise.
@@ -175,6 +199,7 @@ The site replaces `PRAMAN_URL`. It never puts the key itself in the prompt.
 
 ## Rules
 
+- **Praman is for the whole world.** Never special-case one language or country, in the search, the texts or the samples.
 - **Nothing fake.** No made-up numbers, no switch that does nothing, no "coming soon". The sample project is labelled as a sample, and its scores come from a real run.
 - **Never report a score on questions that were used to choose something.** Split the test in half for this. Trying many versions on the same questions also wears a test out, so the Evals page suggests adding new questions after several versions.
 - A wrong answer is worse than no answer. Every answer points to its source.
@@ -182,14 +207,20 @@ The site replaces `PRAMAN_URL`. It never puts the key itself in the prompt.
 - Only the hash of a key is stored. Every database query on project data is filtered by project.
 - The server's own log never holds questions, answers or keys. The owner's request log may hold questions and answers.
 - Small, plain code. No LangChain or LlamaIndex: the owner must be able to explain every line. Ask before adding a dependency.
+- A change of the tables is a new step at the end of `STEPS` in `store/db.py`, and only adds.
+- `CONTRIBUTING.md` says how a change gets in and how a release is made.
 - Every fixed bug gets a test. Stand-ins prove the wiring, not the quality: quality numbers need the real models.
 
-## What caught the first version out
+## What caught us out
 
-- Newer `transformers` and `protobuf` versions broke each other. Pin versions that work together.
-- Hindi questions share no words with English documents, so word search returns only noise there. Use meaning search.
+- Newer `transformers` and `protobuf` versions broke each other. Pin versions that work together, but keep updating: the old pin had 10 known security holes. The models are pinned to a commit too.
+- A question in another language shares no words with the documents, so word search returns only noise there. It is skipped, and the answer says so.
+- The usual word pattern, `\w+`, breaks Hindi, Thai and other words at their vowel signs, and Chinese and Japanese have no spaces. `search/words.py` handles every script.
 - A tokenizer can count the space before a word as part of it. Trim it before marking the proof.
 - Free shared GPU time was refused to most visitors. Everything needed for a normal answer must run on a CPU.
+- One text length after another made OpenVINO keep more and more memory, from 3.3 to 5.6 GB. Lengths are rounded up to 32 tokens.
+- Two public tests, SQuAD 2.0 and XQuAD, are made from the same articles. Check for overlap before calling a test "unseen".
+- An order that quotes a whole question looked harmless, because most of its words are. The check also reads each text without its quotes.
 
 ## Working with the owner
 
@@ -200,10 +231,10 @@ The site replaces `PRAMAN_URL`. It never puts the key itself in the prompt.
 
 ## Progress
 
-- [ ] 1. Ask a question, with switches that work
-- [ ] 2. The dashboard
-- [ ] 3. Evals for each key
-- [ ] 4. Home page and connecting
-- [ ] 5. Knowledge graph
-- [ ] 6. Limit, security and LLMOps
+- [x] 1. Ask a question, with switches that work
+- [x] 2. The dashboard
+- [x] 3. Evals for each key
+- [x] 4. Home page and connecting
+- [x] 5. Knowledge graph
+- [x] 6. Limit, security and LLMOps
 - [ ] 7. Go public

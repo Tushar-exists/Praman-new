@@ -1,0 +1,29 @@
+<!doctype html>
+<meta charset="utf-8" />
+<style>
+  @font-face { font-family: Geist; src: url("/film/geist.woff2"); font-weight: 100 900; }
+  * { margin: 0; box-sizing: border-box; }
+  body { width: 1920px; height: 1080px; overflow: hidden; background: #fff; color: #0c0c0d; font-family: Geist, sans-serif; }
+  #caption { position: absolute; inset: 0 0 auto; height: 210px; display: grid; place-items: center; background: #fff; z-index: 2; font-size: 76px; font-weight: 600; letter-spacing: -0.045em; text-align: center; text-wrap: balance; padding: 0 240px; line-height: 1.12; }
+  #view { position: absolute; inset: 210px 0 0; overflow: hidden; }
+  #world { position: absolute; inset: 0; transform-origin: 0 0; }
+  #window { position: absolute; left: 240px; top: 6px; width: 1440px; height: 900px; border: 1px solid #cfcfd5; border-radius: 14px; overflow: hidden; background: #fff; }
+  iframe { width: 100%; height: 100%; border: 0; display: block; }
+  #cursor { position: absolute; left: 0; top: 0; width: 26px; z-index: 3; }
+  #note { position: absolute; right: 48px; bottom: 36px; z-index: 3; padding: 9px 16px; border-radius: 9px; border: 1px solid #cfcfd5; background: #fff; font-size: 21px; color: #5f5f66; opacity: 0; }
+  #end { position: absolute; inset: 0; z-index: 4; background: #fff; display: grid; place-content: center; justify-items: center; gap: 46px; opacity: 0; visibility: hidden; }
+  #end svg { height: 150px; }
+  #end p { font-size: 40px; color: #5f5f66; letter-spacing: -0.02em; }
+  #cover { position: absolute; inset: 0; background: #fff; z-index: 5; opacity: 0; }
+</style>
+<div id="caption"></div>
+<div id="view">
+  <div id="world">
+    <div id="window"><iframe id="site"></iframe></div>
+    <svg id="cursor" viewBox="0 0 26 32"><path d="M2 2v22.5l5.9-5.4 3.7 9 4.2-1.8-3.7-8.7h8z" fill="#0c0c0d" stroke="#fff" stroke-width="2" stroke-linejoin="round" /></svg>
+  </div>
+</div>
+<div id="note">Waiting time cut</div>
+<div id="end"></div>
+<div id="cover"></div>
+<script type="module" src="/film/shots.js"></script>

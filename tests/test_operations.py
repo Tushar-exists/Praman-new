@@ -1,0 +1,103 @@
+"""Running a server: backups, updates of the database, files that hang the parser, headers."""
+
+import shutil
+import sqlite3
+import sys
+
+import pytest
+
+from evals.check import compare
+from praman import backup, pdf_file
+from praman.store import db
+
+QUESTION = {"question": "When was the Tokyo Tower finished?"}
+TOWER = "Tokyo Tower was finished in 1958."
+
+
+def pdf(text: str) -> bytes:
+    """The smallest PDF with one line of text."""
+    line = f"BT /F 12 Tf 20 100 Td ({text}) Tj ET"
+    parts = (
+        "<</Type/Catalog/Pages 2 0 R>>",
+        "<</Type/Pages/Kids[3 0 R]/Count 1>>",
+        "<</Type/Page/Parent 2 0 R/MediaBox[0 0 300 200]/Contents 4 0 R"
+        "/Resources<</Font<</F<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>>>>>>>",
+        f"<</Length {len(line)}>>stream\n{line}\nendstream",
+    )
+    body = "".join(f"{n} 0 obj{part}endobj\n" for n, part in enumerate(parts, 1))
+    return f"%PDF-1.4\n{body}trailer<</Root 1 0 R>>\nstartxref\n0\n%%EOF".encode()
+
+
+def test_a_backup_brings_everything_back(server, tmp_path, monkeypatch):
+    monkeypatch.setenv("PRAMAN_DATA", str(tmp_path))
+    saved = tmp_path / "elsewhere" / "saved.db"
+    saved.parent.mkdir()
+    monkeypatch.setattr(sys, "argv", ["backup", str(saved)])
+    with server() as client:
+        secret = client.post("/v1/keys", json={"name": "Kept"}).json()["key"]
+        key = {"Authorization": f"Bearer {secret}"}
+        client.post("/v1/documents", params={"name": "a.md"}, content=TOWER, headers=key)
+        backup.main()  # while the server runs
+        client.delete("/v1/documents/1", headers=key)
+    with pytest.raises(SystemExit):  # never writes over an older backup
+        backup.main()
+    for file in tmp_path.glob("praman.db*"):
+        file.unlink()
+    shutil.copy(saved, tmp_path / "praman.db")
+    with server() as client:
+        assert client.post("/v1/ask", json=QUESTION, headers=key).json()["answer"] == "1958"
+
+
+def test_an_update_of_the_database_keeps_the_old_file(tmp_path, monkeypatch):
+    path = tmp_path / "praman.db"
+    old = db.Database(path)
+    old.run("insert into keys (id, name, secret_hash, created, used) values ('a','A','h',1,1)")
+    monkeypatch.setattr(db, "STEPS", [*db.STEPS, "alter table keys add column colour text"])
+    new = db.Database(path)
+    assert new.all("select name, colour from keys") == [{"name": "A", "colour": None}]
+    assert new.number("pragma user_version") == 2
+    before = sqlite3.connect(tmp_path / "praman.1.db")
+    assert before.execute("pragma user_version").fetchone() == (1,)
+    before.close()
+    monkeypatch.undo()  # back to the version before, on the changed file
+    assert db.Database(path).all("select name from keys") == [{"name": "A"}]
+
+
+def test_an_update_that_fails_changes_nothing(tmp_path, monkeypatch):
+    path = tmp_path / "praman.db"
+    db.Database(path)
+    broken = "alter table keys add column colour text; select nothing from nowhere"
+    monkeypatch.setattr(db, "STEPS", [*db.STEPS, broken])
+    with pytest.raises(sqlite3.OperationalError):
+        db.Database(path)
+    monkeypatch.undo()
+    same = db.Database(path)
+    assert same.number("pragma user_version") == 1
+    assert "colour" not in [row["name"] for row in same.all("pragma table_info(keys)")]
+
+
+def test_a_pdf_is_read(client, new_key, upload):
+    key = new_key()
+    assert upload(key, "tower.pdf", pdf(TOWER)).status_code == 201
+    assert client.post("/v1/ask", json=QUESTION, headers=key).json()["answer"] == "1958"
+
+
+def test_a_pdf_that_hangs_the_parser_is_given_up(new_key, upload, monkeypatch):
+    monkeypatch.setattr(pdf_file, "SECONDS", 0.001)
+    reply = upload(new_key(), "slow.pdf", pdf(TOWER))
+    assert reply.status_code == 422 and "too long" in reply.json()["detail"]
+
+
+def test_the_browser_is_told_what_to_refuse(client):
+    page = client.get("/v1/about").headers
+    assert "default-src 'self'" in page["content-security-policy"]
+    assert page["x-content-type-options"] == "nosniff"
+    assert "content-security-policy" not in client.get("/docs").headers  # it needs a CDN
+
+
+def test_the_gate_sees_wrong_answers_even_when_the_total_is_the_same():
+    """Six silent questions became wrong. As "not handled right" nothing changed."""
+    before = {str(n): "not_answered" for n in range(6)}
+    now = dict.fromkeys(before, "wrong")
+    assert compare("handled", before, now, {"not_answered", "wrong"}) == 1
+    assert compare("wrong", before, now, {"wrong"}) < 0.05

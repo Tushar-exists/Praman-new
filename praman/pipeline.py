@@ -1,0 +1,165 @@
+"""One question, from the settings to an answer with its proof."""
+
+import time
+from collections.abc import Iterator
+from contextlib import contextmanager
+from dataclasses import dataclass, field
+
+from .confidence import chance, leads
+from .library import Library
+from .models import Models
+from .search.fuse import fuse
+from .search.meaning import nearest
+from .search.rerank import rerank
+from .search.second_look import is_weak, look_again
+from .settings import Settings
+
+WIDE = 100  # passages that each search returns
+READ_UNRANKED = 5  # without reranking, the right passage often stands lower
+
+
+@dataclass
+class Source:
+    document: str
+    text: str
+    ranks: dict[str, int]  # its place in each list that held it, from 1
+
+
+@dataclass
+class Result:
+    answer: str | None = None
+    reason: str | None = None  # why there is no answer: see ask()
+    proof: dict | None = None  # which source, and its text before and after the answer
+    best: str | None = None  # the likeliest answer, even when it is not good enough to give
+    best_source: int = 0  # the position in `sources` that it was read from
+    confidence: float | None = None  # the chance that `best` is right, from 0 to 1
+    signs: list[tuple] = field(default_factory=list)  # what `confidence` is made of: see _read()
+    sources: list[Source] = field(default_factory=list)
+    lists: dict[str, list[int]] = field(default_factory=dict)  # passages after each step, in order
+    timings_ms: dict[str, float] = field(default_factory=dict)  # one entry for each step that ran
+    skipped: dict[str, str] = field(default_factory=dict)  # switched on, but not run, and why
+
+    @contextmanager
+    def step(self, name: str) -> Iterator[None]:
+        start = time.perf_counter()
+        yield
+        self.timings_ms[name] = round((time.perf_counter() - start) * 1000, 1)
+
+
+def ask(question: str, library: Library, settings: Settings, models: Models) -> Result:
+    """A refusal has one of three reasons. "search_skipped": no search could run.
+    "nothing_found": the searches found no passage. "no_proof": no passage held a good answer."""
+    result = Result()
+    searches = _search(question, library, settings, models, result)
+    result.lists |= searches
+    if not searches:
+        result.reason = "search_skipped"
+        return result
+
+    ranking = next(iter(searches.values()))
+    if len(searches) > 1:
+        with result.step("fuse"):
+            ranking = result.lists["fuse"] = fuse(*searches.values())
+    if not ranking:
+        result.reason = "nothing_found"
+        return result
+
+    scores = {}
+    if settings.rerank:
+        scores = _reorder(question, ranking, library, settings, models, result)
+        ranking = list(scores)
+    best = ranking[: settings.read if settings.rerank else READ_UNRANKED]
+    result.lists["final"] = best
+    lists = searches | {"final": best}
+    result.sources = [
+        Source(
+            library.documents[position],
+            library.texts[position],
+            {name: ranks.index(position) + 1 for name, ranks in lists.items() if position in ranks},
+        )
+        for position in best
+    ]
+    _read(question, [scores.get(position) for position in best], settings, models, result)
+    return result
+
+
+def _search(question, library, settings, models, result) -> dict[str, list[int]]:
+    found = {}
+    if settings.words:
+        if library.words.can_match(question):
+            with result.step("words"):
+                found["words"] = library.words.search(question, WIDE)
+        else:
+            result.skipped["words"] = "The documents hold none of the question's words."
+    if settings.meaning:
+        if library.vectors is not None:
+            with result.step("meaning"):
+                vector = models.embedder.question(question)
+                found["meaning"] = nearest(library.vectors, vector, WIDE)
+        else:
+            result.skipped["meaning"] = "A file was read by an older model. Upload it again."
+    if settings.graph:
+        things = library.graph.named(question)
+        if things:
+            with result.step("graph"):
+                found["graph"] = library.graph.search(things, settings.graph_steps, WIDE)
+        else:
+            result.skipped["graph"] = "The question names nothing that is in the graph."
+    return found
+
+
+def _reorder(question, ranking, library, settings, models, result) -> dict[int, float]:
+    """The score of every compared passage, best first."""
+    with result.step("rerank"):
+        first = ranking[: settings.compare]
+        scored = rerank(question, first, library.texts, models.reranker)
+    result.lists["rerank"] = [position for position, _ in scored]
+    if settings.second_look:
+        if not is_weak(scored, settings.weak_below):
+            result.skipped["second_look"] = "The first try was good enough."
+        elif len(ranking) <= settings.compare:
+            result.skipped["second_look"] = "There were no more passages to compare."
+        else:
+            with result.step("second_look"):
+                further = settings.look_further
+                scored = look_again(
+                    question, ranking, scored, further, library.texts, models.reranker
+                )
+            result.lists["second_look"] = [position for position, _ in scored]
+    return dict(scored)
+
+
+def _read(question, rerank_scores, settings, models, result) -> None:
+    """Reads each passage for itself, then takes the answer that is most likely right."""
+    texts = [source.text for source in result.sources]
+    with result.step("read"):
+        spans = models.reader.read(question, texts)
+    places = [_tidy(text, span.start, span.end) for text, span in zip(texts, spans, strict=True)]
+    answers = [text[start:end] for text, (start, end) in zip(texts, places, strict=True)]
+    scores = [span.score for span in spans]
+    result.signs = list(zip(answers, scores, leads(answers, scores), rerank_scores, strict=True))
+    chances = [
+        chance(reader, lead, fit) if answer else 0.0 for answer, reader, lead, fit in result.signs
+    ]
+    best = max(range(len(chances)), key=chances.__getitem__)
+    result.confidence = round(chances[best], 3)
+    if answers[best]:
+        result.best, result.best_source = answers[best], best
+    if not answers[best] or result.confidence < settings.answer_above:
+        result.reason = "no_proof"
+        return
+    result.answer = answers[best]
+    # Not positions: Python and JavaScript count an emoji differently, which would move the mark.
+    start, end = places[best]
+    result.proof = {
+        "source": best + 1,
+        "before": texts[best][:start],
+        "after": texts[best][end:],
+    }
+
+
+def _tidy(text: str, start: int, end: int) -> tuple[int, int]:
+    """The tokenizer counts the space before a word as part of it, and a full stop after it."""
+    marked = text[start:end]
+    start += len(marked) - len(marked.lstrip())
+    return start, start + len(marked.strip().rstrip(".,;:。、"))

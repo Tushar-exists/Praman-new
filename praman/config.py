@@ -1,0 +1,39 @@
+"""What an operator can change, from environment variables."""
+
+import os
+from dataclasses import dataclass
+from pathlib import Path
+
+
+@dataclass(frozen=True)
+class Config:
+    data: Path = Path("data")
+    site: Path = Path("web/dist")
+    public: bool = False  # open to strangers: limits visitors, and deletes unused keys
+    keep_days: int = 30  # how long an unused key lives on a public server
+    keys_per_day: int = 10  # for one visitor of a public server
+    questions_per_minute: int = 60  # for one key, or one visitor of the sample
+    tests_per_day: int = 30  # test runs, for one key
+    files: int = 50
+    passages: int = 2000
+    test_questions: int = 200
+    model_url: str = ""  # an OpenAI-style address, such as a local Ollama
+
+    @classmethod
+    def from_env(cls) -> "Config":
+        def number(name: str, default: int) -> int:
+            return int(os.environ.get(f"PRAMAN_{name}", default))
+
+        return cls(
+            data=Path(os.environ.get("PRAMAN_DATA", cls.data)),
+            site=Path(os.environ.get("PRAMAN_SITE", cls.site)),
+            public=os.environ.get("PRAMAN_PUBLIC", "0") == "1",
+            keep_days=number("KEEP_DAYS", cls.keep_days),
+            keys_per_day=number("KEYS_PER_DAY", cls.keys_per_day),
+            questions_per_minute=number("QUESTIONS_PER_MINUTE", cls.questions_per_minute),
+            tests_per_day=number("TESTS_PER_DAY", cls.tests_per_day),
+            files=number("FILES", cls.files),
+            passages=number("PASSAGES", cls.passages),
+            test_questions=number("TEST_QUESTIONS", cls.test_questions),
+            model_url=os.environ.get("PRAMAN_MODEL_URL", ""),
+        )
