@@ -3,6 +3,7 @@
 OpenVINO runs them. It gives the same numbers as the original PyTorch models, in about half the
 time. The first start converts each one, which takes about half a minute."""
 
+import logging
 import os
 import tempfile
 import threading
@@ -14,6 +15,8 @@ import numpy as np
 
 # Without this, converting a model reports to Google Analytics. Read by OpenVINO when it loads.
 os.environ["OPENVINO_TELEMETRY_OPTOUT"] = "1"
+
+log = logging.getLogger("praman")
 
 EMBEDDER = "intfloat/multilingual-e5-small"
 RERANKER = "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
@@ -68,6 +71,7 @@ def _converted(name: str, kind: str) -> Path:
     folder = Path(HF_HUB_CACHE) / "praman" / openvino.__version__.split("-")[0]
     path = folder / f"{name.replace('/', '--')}.xml"
     if not path.exists():
+        log.info("First start: downloading and preparing %s. This can take minutes.", name)
         folder.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=folder) as unfinished:
             made = Path(unfinished) / path.name

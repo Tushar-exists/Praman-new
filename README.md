@@ -41,7 +41,7 @@ npm --prefix web ci && npm --prefix web run build
 uv run python -m praman
 ```
 
-Open http://localhost:8000. It needs about 4 GB of free memory. The first start downloads three open models, about 3 GB. After that, nothing leaves your machine. The one exception is optional: test questions and the knowledge graph are written by a language model of your choice, with your own key.
+Open http://localhost:8000. It needs about 4 GB of free memory. The first start downloads three open models, about 3 GB, which can take 10 minutes or more. After that, nothing leaves your machine. The one exception is optional: test questions and the knowledge graph are written by a language model of your choice, with your own key.
 
 ## Connect
 

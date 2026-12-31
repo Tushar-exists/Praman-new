@@ -107,7 +107,7 @@ uv run ruff check .      # style
 uv run python -m praman  # http://127.0.0.1:8000, try it at /docs
 ```
 
-The first start downloads the three models, about 3 GB. Documents go to `data/`, or to the folder in `PRAMAN_DATA`.
+It needs about 4 GB of memory. The first start downloads the three models, about 3 GB. Documents go to `data/`, or to the folder in `PRAMAN_DATA`.
 
 ## Build order
 
@@ -203,13 +203,16 @@ The site replaces `PRAMAN_URL`. It never puts the key itself in the prompt.
 - Small, plain code. No LangChain or LlamaIndex: the owner must be able to explain every line. Ask before adding a dependency.
 - Every fixed bug gets a test. Stand-ins prove the wiring, not the quality: quality numbers need the real models.
 
-## What caught the first version out
+## What caught us out
 
 - Newer `transformers` and `protobuf` versions broke each other. Pin versions that work together.
 - A question in another language shares no words with the documents, so word search returns only noise there. It is skipped, and the answer says so.
 - The usual word pattern, `\w+`, breaks Hindi, Thai and other words at their vowel signs, and Chinese and Japanese have no spaces. `search/words.py` handles every script.
 - A tokenizer can count the space before a word as part of it. Trim it before marking the proof.
 - Free shared GPU time was refused to most visitors. Everything needed for a normal answer must run on a CPU.
+- One text length after another made OpenVINO keep more and more memory, from 3.3 to 5.6 GB. Lengths are rounded up to 32 tokens.
+- Two public tests, SQuAD 2.0 and XQuAD, are made from the same articles. Check for overlap before calling a test "unseen".
+- An order that quotes a whole question looked harmless, because most of its words are. The check also reads each text without its quotes.
 
 ## Working with the owner
 
@@ -221,9 +224,9 @@ The site replaces `PRAMAN_URL`. It never puts the key itself in the prompt.
 ## Progress
 
 - [x] 1. Ask a question, with switches that work
-- [ ] 2. The dashboard
-- [ ] 3. Evals for each key
-- [ ] 4. Home page and connecting
-- [ ] 5. Knowledge graph
-- [ ] 6. Limit, security and LLMOps
+- [x] 2. The dashboard
+- [x] 3. Evals for each key
+- [x] 4. Home page and connecting
+- [x] 5. Knowledge graph
+- [x] 6. Limit, security and LLMOps
 - [ ] 7. Go public
