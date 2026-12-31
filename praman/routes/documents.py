@@ -5,7 +5,7 @@ from fastapi.concurrency import run_in_threadpool
 
 from ..engine import Engine
 from ..problem import Problem
-from . import Key, Owner
+from . import Key, Owner, Visitor
 
 MAX_BYTES = 10_000_000
 MISSING = Problem(404, "There is no such document.")
@@ -19,13 +19,14 @@ def routes(engine: Engine) -> APIRouter:
         return documents.all(key["id"])
 
     @api.post("/documents", status_code=201)
-    async def upload_document(request: Request, name: str, key: Owner):
+    async def upload_document(request: Request, name: str, key: Owner, visitor: Visitor):
         """The body is the file itself: PDF, Word (.docx), text or Markdown.
 
         The same name replaces a file."""
         name = re.sub(r"\s+", " ", name).strip()[:120]
         if not name:
             raise Problem(422, "Give the file a name.")
+        engine.count_upload(visitor)
         raw = bytearray()
         async for part in request.stream():
             raw += part

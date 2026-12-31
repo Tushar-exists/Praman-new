@@ -17,7 +17,7 @@ const GITHUB = "https://github.com/Tushar-exists/Praman-new";
 
 const TECHNIQUES = [
   ["Word search", "Finds the same words. Best for names, codes and numbers."],
-  ["Meaning search", "Finds the same meaning, in other words or in another language."],
+  ["Meaning search", "Finds the same meaning in other words. It works across languages too, but misses more there."],
   ["Knowledge graph", "Follows links between people, places and things, across documents."],
   ["Rank fusion", "Joins the lists of all searches. It runs by itself when two or more are on."],
   ["Reranking", "A second model reads the question with each passage, and reorders them."],

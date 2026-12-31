@@ -15,7 +15,9 @@ from .store import Store
 from .writer import ModelChoice, Writer, read_links, write_question, write_unanswerable
 
 log = logging.getLogger("praman")
-DAY = 24 * 3600
+HOUR = 3600
+DAY = 24 * HOUR
+READING = 4  # files that are read or wait for it. More would take the threads of everything else
 CHOOSE_WITH = 20  # questions that try out the suggested combinations
 WRITE = 20  # questions with an answer that a language model is asked for
 WRITE_WITHOUT = 6  # and without
@@ -25,7 +27,9 @@ TOGETHER = 4  # passages that a language model reads in one call for the graph
 class Engine:
     def __init__(self, config: Config, store: Store, models: Models):
         self.config, self.store, self.models = config, store, models
-        self.jobs, self.limiter, self.room = Jobs(), Limiter(), Room(config.waiting)
+        self.jobs, self.limiter = Jobs(), Limiter()
+        self.room = Room(config.waiting, "Many people are asking right now. Try again in a minute.")
+        self.desk = Room(READING, "Many files are being read right now. Try again in a minute.")
 
     # Keys and settings
 
@@ -84,9 +88,15 @@ class Engine:
 
     # Documents and questions
 
+    def count_upload(self, visitor: str) -> None:
+        if self.config.public:
+            most = self.config.uploads_per_hour
+            self.limiter.count(f"file {visitor}", most, HOUR, f"The limit is {most} files an hour.")
+
     def add_document(self, key_id: str, name: str, raw: bytes) -> dict:
         started = time.perf_counter()
-        texts = split(read(raw, name))
+        with self.desk.enter():
+            texts = split(read(raw, name))
         most = self.config.passages
         if len(texts) > most:  # said before the slow part, not after it
             raise Problem(413, f"This file has {len(texts)} passages. A key holds up to {most}.")

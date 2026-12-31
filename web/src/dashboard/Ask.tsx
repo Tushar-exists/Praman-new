@@ -57,7 +57,7 @@ export function Ask() {
           dir="auto"
           autoFocus
           aria-label="Question"
-          placeholder={passages ? `Ask ${count(passages, "passage")}, in any language` : "Ask in any language"}
+          placeholder={passages ? `Ask ${count(passages, "passage")} a question` : "Ask a question"}
           maxLength={500}
           value={question}
           onChange={(event) => setQuestion(event.target.value)}

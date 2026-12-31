@@ -4,7 +4,7 @@ A free, open-source website and API that gives anyone good RAG without writing R
 
 **The promise: every switch really changes the search, and every number is really measured.** Nothing on the site is faked. If something isn't built, it isn't shown.
 
-This file is the plan. The repo starts empty: everything is built from here, one step at a time.
+This file is the plan. Steps 1 to 6 are built, and "Progress" at the end says what is left.
 
 ## Who it is for
 

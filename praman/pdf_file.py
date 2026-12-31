@@ -6,9 +6,9 @@ import subprocess
 import sys
 import threading
 
-SECONDS = 60
-MEMORY = 1_500_000_000  # bytes. Only Linux can hold a process to it
-_turns = threading.Semaphore(2)  # files that are read at once
+SECONDS = 30
+MEMORY = 1_000_000_000  # bytes. Only Linux can hold a process to it
+_turn = threading.Lock()  # one file at a time, so that the memory above is needed only once
 
 
 class TooSlow(Exception):
@@ -18,7 +18,7 @@ class TooSlow(Exception):
 def read_pdf(raw: bytes) -> str:
     """Raises a ValueError when the file is damaged or locked."""
     command = [sys.executable, "-I", __file__]
-    with _turns:
+    with _turn:
         try:
             done = subprocess.run(  # noqa: S603 - no text of a visitor is in the command
                 command, input=raw, capture_output=True, timeout=SECONDS

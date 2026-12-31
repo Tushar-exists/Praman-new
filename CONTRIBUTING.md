@@ -16,7 +16,7 @@
    |---|---|---|
    | Check | Style, types, tests, 90% coverage. The site in a real browser on two screen sizes, with accessibility. The real container starts and answers. No secrets in the history | Every pull request, and `main` |
    | Quality | The real models still answer the sample as well as before | When the engine changes, and weekly |
-   | Security | No known holes in the packages. CodeQL, once the repo is public | Every pull request, and weekly |
+   | Security | No known holes in the packages. CodeQL reads the code for mistakes that open a hole | Every pull request, and weekly |
 
 6. **Release.** Raise `__version__` in `praman/__init__.py`, merge, then tag it: `git tag v0.2.0 && git push origin v0.2.0`. All checks run again. Then the image that was tested is pushed to GitHub's registry, and a release page is written.
 
