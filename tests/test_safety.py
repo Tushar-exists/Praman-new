@@ -79,13 +79,18 @@ def mcp(client):
     return call
 
 
-def test_mcp_can_only_ask_and_list(mcp, new_key, upload):
+def test_mcp_can_only_look(mcp, new_key, upload):
     key = new_key()
     upload(key, "tower.md", "Tokyo Tower was finished in 1958.")
     tools = mcp(key, "tools/list").json()["result"]["tools"]
-    assert {tool["name"] for tool in tools} == {"ask", "list_documents"}
+    assert {tool["name"] for tool in tools} == {"ask", "search", "check_quotes", "list_documents"}
     reply = mcp(key, "tools/call", name="ask", arguments=QUESTION).json()["result"]
     assert '"answer":"1958"' in reply["content"][0]["text"]
+    quotes = {"quotes": ["Tokyo Tower was finished in 1985"]}
+    reply = mcp(key, "tools/call", name="check_quotes", arguments=quotes).json()["result"]
+    assert '"status":"changed"' in reply["content"][0]["text"].replace(" ", "")
+    reply = mcp(key, "tools/call", name="search", arguments=QUESTION).json()["result"]
+    assert "Tokyo Tower was finished in 1958." in reply["content"][0]["text"]
     assert mcp({}, "tools/list").status_code == 401
 
 

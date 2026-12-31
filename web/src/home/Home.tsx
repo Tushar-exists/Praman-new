@@ -5,6 +5,7 @@ import { useData } from "../data";
 import { choose, SAMPLE } from "../keys";
 import { go, to } from "../router";
 import { Code, look, Ready } from "../ui/basics";
+import { CheckDraft, SAMPLE_DRAFT } from "../ui/CheckDraft";
 import { Connect } from "../ui/Connect";
 import { Logo } from "../ui/Logo";
 import { RunScore } from "../ui/Score";
@@ -42,8 +43,8 @@ export function Home() {
             Every answer, with its proof.
           </h1>
           <p className="mx-auto mt-6 max-w-xl text-lg text-balance text-soft">
-            Upload your documents and ask. Praman returns the exact words that answer you, or says that they aren't
-            there. Then connect it to your app in one paste.
+            Ask your documents and get the exact words that answer you. Or paste what your AI wrote, and see whether
+            every quote in it really stands there.
           </p>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
             <a {...to("/new")} className={look("main", true)}>
@@ -66,6 +67,13 @@ export function Home() {
           <Ready from={sample}>{(found) => <Demo sample={found} />}</Ready>
         </div>
 
+
+        <Part
+          title="Check what your AI quotes"
+          about="AI tools change a number or invent a sentence, and it still looks like a quote. Praman looks up each one word for word. This check is live, against NASA's press kit for Apollo 11."
+        >
+          <CheckDraft secret={SAMPLE.secret} start={SAMPLE_DRAFT} auto />
+        </Part>
 
         <Part
           title="Know how often it is right"

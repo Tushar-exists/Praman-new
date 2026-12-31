@@ -7,7 +7,7 @@ const WAYS = ["Prompt", "API", "MCP"] as const;
 const ABOUT = {
   Prompt: "Paste this into your coding agent. It reads the API, adds one function and tests it.",
   API: "One call from your own server. Put your key in the environment as PRAMAN_KEY.",
-  MCP: "Claude Code, Cursor and other AI tools can ask your documents directly. They can't change anything.",
+  MCP: "Claude Code, Cursor and other AI tools can search your documents and check their own quotes before they show them. They can't change anything.",
 };
 
 export function Connect({ secret }: { secret?: string }) {

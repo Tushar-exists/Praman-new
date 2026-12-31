@@ -61,9 +61,9 @@ def test_an_update_of_the_database_keeps_the_old_file(tmp_path, monkeypatch):
     monkeypatch.setattr(db, "STEPS", [*db.STEPS, "alter table keys add column colour text"])
     new = db.Database(path)
     assert new.all("select name, colour from keys") == [{"name": "A", "colour": None}]
-    assert new.number("pragma user_version") == 2
-    before = sqlite3.connect(tmp_path / "praman.1.db")
-    assert before.execute("pragma user_version").fetchone() == (1,)
+    assert new.number("pragma user_version") == len(db.STEPS)
+    before = sqlite3.connect(tmp_path / f"praman.{len(db.STEPS) - 1}.db")
+    assert before.execute("pragma user_version").fetchone() == (len(db.STEPS) - 1,)
     before.close()
     monkeypatch.undo()  # back to the version before, on the changed file
     assert db.Database(path).all("select name from keys") == [{"name": "A"}]
@@ -78,7 +78,7 @@ def test_an_update_that_fails_changes_nothing(tmp_path, monkeypatch):
         db.Database(path)
     monkeypatch.undo()
     same = db.Database(path)
-    assert same.number("pragma user_version") == 1
+    assert same.number("pragma user_version") == len(db.STEPS)  # as it was before
     assert "colour" not in [row["name"] for row in same.all("pragma table_info(keys)")]
 
 

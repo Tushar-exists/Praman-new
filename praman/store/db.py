@@ -80,7 +80,11 @@ create index if not exists links_to on links (target);
 
 # To change the tables, add a step at the end. Never edit a step that was released: some files have
 # had it. Only add tables and columns, so the version before still runs on the changed file.
-STEPS = [FIRST]
+STEPS = [
+    FIRST,
+    # The whole text, to look up quotes. Empty for a file that was added before this step.
+    "alter table documents add column whole text",
+]
 
 
 def copy(source: Path, target: Path) -> None:

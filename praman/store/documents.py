@@ -8,6 +8,7 @@ import numpy as np
 
 from ..library import Library
 from ..problem import Problem
+from ..quotes import Text
 from ..search.graph import Graph
 from ..search.words import WordIndex
 from .db import Database
@@ -21,7 +22,7 @@ class Documents:
         self._open: OrderedDict[str, Library] = OrderedDict()
 
     def add(
-        self, key_id: str, name: str, texts: list[str], held_back: list[bool], embedder
+        self, key_id: str, name: str, whole: str, texts: list[str], held_back: list[bool], embedder
     ) -> dict:
         """Replaces the document of the same name, if there is one."""
         # The slow part comes first, so that nobody waits for the lock while a model works.
@@ -43,8 +44,8 @@ class Documents:
                     f"{len(texts)}, and {passages} are in use.",
                 )
             document = db.execute(
-                "insert into documents (key_id, name, embedder, created) values (?,?,?,?)",
-                (key_id, name, embedder.name, time.time()),
+                "insert into documents (key_id, name, embedder, created, whole) values (?,?,?,?,?)",
+                (key_id, name, embedder.name, time.time(), whole),
             ).lastrowid
             db.executemany(
                 "insert into passages (document_id, text, vector, is_order) values (?,?,?,?)",
@@ -112,6 +113,22 @@ class Documents:
             "where key_id=? and is_order=1 and trusted=0 group by documents.id",
             key_id,
         )
+
+    def whole(self, key_id: str) -> list[Text]:
+        """Every document as one text, with the parts that no reader may see."""
+        found = []
+        for document in self._db.all("select * from documents where key_id=? order by id", key_id):
+            passages = self._db.all(
+                "select text, is_order from passages where document_id=? order by id",
+                document["id"],
+            )
+            held_back = [p["text"] for p in passages if p["is_order"] and not document["trusted"]]
+            text = document["whole"] and Text(document["name"], document["whole"], held_back)
+            if not text or not text.knows_hidden:  # then only what may be seen
+                rest = [p["text"] for p in passages if p["text"] not in held_back]
+                text = Text(document["name"], "\n\n".join(rest), [])
+            found.append(text)
+        return found
 
     def changes(self, key_id: str) -> list[dict]:
         return self._db.all(
