@@ -72,7 +72,7 @@ def test_an_ellipsis_shows_what_it_leaves_out():
     )
     assert (found.status, found.left_out) == ("shortened", ["not, in any case"])
     found = check("Then Acme Ltd shall pay the fee.", "[the tenant] shall pay the fee")
-    assert found.status == "shortened"
+    assert found.status == "changed" and found.differences[0].quote == "[the tenant]"
     assert check("One two three four. Five six.", "Five six ... one two").status != "shortened"
 
 
@@ -182,3 +182,37 @@ def test_an_odd_quote_cannot_keep_the_server_busy(quote):
     start = time.perf_counter()
     texts.check(quote)
     assert time.perf_counter() - start < 3
+
+
+@pytest.mark.parametrize(
+    ("document", "quote", "ours", "theirs"),
+    [
+        ("The tenant may leave.", "The tenant [not] may leave", "[not]", ""),
+        ("It had a loss of (500) dollars.", "a loss of 500 dollars", "500", "(500)"),
+        ("The profit was - 5 million.", "profit was 5 million", "5", "-5"),
+        ("The profit was – 5 million.", "profit was 5 million", "5", "-5"),
+        ("The profit was -$5 million.", "profit was $5 million", "$5", "-$5"),
+        ("The profit was -5 million.", "profit was 5 million", "5", "-5"),
+        ("The profit was 5 million.", "profit was - 5 million", "-5", "5"),
+    ],
+)
+def test_a_changed_meaning_in_small_signs_is_shown(document, quote, ours, theirs):
+    """Claude found the first four by hand, after a script with 1,858 changes had missed them."""
+    found = check(document, quote)
+    assert found.status == "changed"
+    assert [(d.quote, d.document) for d in found.differences] == [(ours, theirs)]
+
+
+@pytest.mark.parametrize(
+    ("document", "quote"),
+    [
+        ("A loss of (500) dollars.", "a loss of (500), dollars"),
+        ("The profit was -5 million.", "the profit was - 5 million"),
+        ("The profit was \u2212 5 million.", "the profit was -5 million"),
+        ("We need:\n- 5 apples\n- 3 pears", "5 apples"),
+        ("See the study (Smith, 2019) for more.", "the study (Smith, 2019) for more"),
+        ("It says [not] here.", "It says [not] here"),
+    ],
+)
+def test_the_same_sign_written_differently_is_forgiven(document, quote):
+    assert check(document, quote).status == "exact"

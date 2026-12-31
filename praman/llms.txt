@@ -65,8 +65,8 @@ POST /v1/check with `{"quotes": ["within 30 days", "..."]}` (up to 100) returns 
 - "exact": the words stand there in this order. "shortened": they do, without the words in
   `left_out`. "changed": the closest place says something else, see `differences`. "not_found":
   nothing like it. "held_back": the text may be an order for an AI, so the owner has to read it.
-- Line breaks, punctuation and the kind of quotation mark are forgiven. A number, a word, a hyphen
-  or a capital is not. Show `before` and `after`: an exact quote can still leave out a condition.
+- Line breaks, punctuation and the kind of quotation mark are forgiven. A number, its minus, a
+  word, a word added in [brackets], a hyphen or a capital is not. Show `before` and `after`: an exact quote can still leave out a condition.
 - With `{"draft": "a whole text"}` instead, everything between quotation marks is checked. The reply
   holds the text as `pieces`, each with `checked` or null.
 - No model runs, and nothing is saved.

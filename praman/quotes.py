@@ -35,6 +35,11 @@ _INVISIBLE = re.compile("[\u00ad\u200b-\u200d\u2060\ufeff]")
 _BROKEN = re.compile(r"[^\W\d_][-\u00ad]\Z")  # a word cut at the end of a line
 _GAP = re.compile(r"[\[(]\s*(?:…|\.\s?\.\s?\.)\s*[\])]|…|\.\s?\.\s?\.|\[[^\]]*\]")
 _LINE_MARK = re.compile(r"\n[ \t]*>[ \t]?")  # Markdown puts it before each line of a quote
+_MINUS = re.compile(
+    r"(?:(?<=[^\S\n])|\A)[-–]\s+(?=[^\w\s]?\d)"
+)  # "was - 5", but not a list's "- 5"
+_LOSS = re.compile(r"[(（][^\w\s]?\d[\d.,']*[%‰]?[)）]")
+_SIGNED = re.compile(r"[-+#§][^\w\s()\[\]\"'“”]{0,2}\d|\.\d")
 _ONE_LETTER = re.compile(r"\[(\w)\](?=\w)")  # "[T]he": a writer's own capital
 _SENTENCE = re.compile(r"(?<=[.!?।॥؟۔።])\s+|(?<=[。！？])|\n\s*\n")
 _QUOTED = re.compile(
@@ -55,6 +60,7 @@ class Word:
 
 def words(text: str) -> list[Word]:
     text = text.translate(_SAME_SIGN)
+    minus = {match.end() for match in _MINUS.finditer(text)}
     # A dash between numbers is a range. Between words it only separates them.
     text = re.sub(r"(?<=\d)–(?=\d)", "-", text).replace("–", " ")
     found: list[Word] = []
@@ -66,22 +72,25 @@ def words(text: str) -> list[Word]:
             found.pop()
             start = before.start()
         plain = text[start : chunk.end()]
-        if plain.isascii() and plain.isalnum():  # most words, and much faster
+        if (
+            plain.isascii() and plain.isalnum() and start not in minus
+        ):  # most words, and much faster
             found.append(Word(plain.casefold(), plain, start, chunk.end()))
             before = None
             continue
         for part in _PART.finditer(text, start, chunk.end()):
-            found += _trimmed(text, part.start(), part.end(), broken)
+            found += _trimmed(text, part.start(), part.end(), broken, part.start() in minus)
         cut = _BROKEN.search(text, chunk.start(), chunk.end())
         before = chunk if cut and found and found[-1].end >= chunk.end() - 1 else None
     return found
 
 
-def _trimmed(text: str, start: int, end: int, broken: bool) -> list[Word]:
-    """Without the punctuation around it. A sign that belongs to a number stays: -5, .5, §5."""
-    percent = []
+def _trimmed(text: str, start: int, end: int, broken: bool, minus: bool) -> list[Word]:
+    """Without the punctuation around it. What belongs to a number stays: -5, .5, §5, and (5), which
+    is how accountants write a loss."""
+    percent, whole = [], text[start:end]
     while start < end and _is_edge(text[start]):
-        if end - start > 1 and text[start] in "-.+#§" and text[start + 1].isdigit():
+        if _SIGNED.match(text, start, end):
             break
         start += 1
     while start < end and _is_edge(text[end - 1]):
@@ -93,7 +102,12 @@ def _trimmed(text: str, start: int, end: int, broken: bool) -> list[Word]:
         return percent
     spelled = _INVISIBLE.sub("", re.sub(r"\s+", "", text[start:end]))
     spelled = unicodedata.normalize("NFKC", "".join(map(_raised, spelled)))
-    key = re.sub(r"(?<=[^\W\d])-(?=[^\W\d])", "", spelled).casefold()
+    # The key is the same with and without a minus, so that a lost one is found and shown.
+    key = re.sub(r"(?<=[^\W\d])-(?=[^\W\d])|\A-(?=\W?\d)", "", spelled).casefold()
+    if _LOSS.search(whole):
+        spelled = f"({spelled})"
+    elif minus:
+        spelled = f"-{spelled}"
     return [Word(key, spelled, start, end, broken), *percent]
 
 
@@ -269,7 +283,12 @@ class Texts:
             keys = [[w.key for w in part] for part in parts]
             found = [(d, ranges, 1) for d in self._documents if (ranges := d.find_parts(keys))]
             if found:
-                return self._judge(quote, [w for p in parts for w in p], found, "shortened")
+                checked = self._judge(quote, [w for p in parts for w in p], found, "shortened")
+                added = [_joined(some) for gap in _GAP.findall(plain) if (some := words(gap))]
+                if added and checked.status != "held_back":  # "[not]" is not in the document
+                    checked.status = "changed"
+                    checked.differences += [Difference(f"[{one}]", "") for one in added]
+                return checked
         return self._closest(quote, asked)
 
     def _judge(self, quote: str, asked: list[Word], found: list, status: Status) -> Checked:

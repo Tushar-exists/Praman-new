@@ -32,11 +32,14 @@ def altered(sentence: str, other: str, luck: random.Random) -> dict[str, str]:
         found["another number"] = put(i, str(int(marks[i].spelled) + luck.randint(1, 9)))
         found["a digit more"] = put(i, f"1{marks[i].spelled}")
         found["a digit less"] = put(i, marks[i].spelled[1:] or "0")
+        found["a minus added"] = put(i, f" - {marks[i].spelled}")
+        found["written as a loss"] = put(i, f" ({marks[i].spelled}) ")
     middle = range(1, len(marks) - 1)
     found["a word left out"] = put(luck.choice(middle), " ")
     i, word = luck.choice(middle), luck.choice(words(other)).spelled
     if word.casefold() != marks[i].key:
         found["another word"] = put(i, word)
+        found["a word added in brackets"] = put(i, f"{marks[i].spelled} [{word}] ")
     i = luck.choice(range(1, len(marks) - 2))
     a, b = marks[i], marks[i + 1]
     if a.key != b.key:
