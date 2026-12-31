@@ -21,7 +21,7 @@ Upload documents and ask. Praman returns **the exact words that answer you, mark
 - **Evals built in.** Give it questions with known answers, and see which came out right, rightly refused, not answered or wrong.
 - **A limit on wrong answers.** Choose 5, 10 or 20%. Praman accepts it only when your own test proves it with 95% certainty.
 - **Hidden orders are held back.** A passage that tries to give orders to the AI stays out of the search until you have read it.
-- **Any language.** Ask in one language about a document in another.
+- **Many languages.** Every script can be searched, and you can ask in another language than the document. That finds fewer answers: 25 of 50, against 24 of 30 in English about English documents ([results](#results)).
 
 ## Start
 
@@ -112,6 +112,8 @@ Measured on 31 December 2026 with the settings of a new key, on a laptop (Ryzen 
 
 **What this means.** On the first test, 152 questions have an answer in the documents. Praman gives the right one to 89 of them, 59%, and stays silent on most others. When it answers, 87% of the answers are right on the first test, 73% on the second and 65% on the third. It misses many answers that are there, above all when the question is in another language than the document. Test it on your own documents before you depend on it: that is what the Evals page is for.
 
+- **Across languages:** of 50 questions in other languages about English documents, 25 were right, 24 not answered and 1 wrong. In English about English documents it was 24, 4 and 2 of 30. Both are part of the first test.
+- **A step back on the sample:** an earlier version got 17 right instead of 13 there, and as many wrong. Since then, the rule for when to answer and the way documents are cut have changed. The automatic check compares with today's 13, so it guards against getting worse than now, not against this loss.
 - **Speed:** about 1 second in a small file, 4 seconds on average in a long one, up to 10 for a hard question. It needs about 4 GB of memory.
 - **Without reranking and second look,** the sample gives 12 right, 13 rightly refused, 18 not answered and 7 wrong, in 2.9 instead of 3.7 seconds.
 - **Knowledge graph:** no help here. On 10 questions that need two passages, 1 was right and 1 wrong, with the graph and without it. That is why it is off for a new key.
@@ -132,7 +134,7 @@ Measured on 31 December 2026 with the settings of a new key, on a laptop (Ryzen 
 | `PRAMAN_CONTACT` | none | An email address or a link, shown on the privacy page |
 | `PRAMAN_WAITING` | `8` | Questions and files that are worked on or wait at once. Past that, the server says it is busy |
 | `PRAMAN_KEEP_DAYS` | `30` | How long an unused project lives on a public server |
-| `PRAMAN_KEYS_PER_DAY`, `PRAMAN_QUESTIONS_PER_MINUTE`, `PRAMAN_TESTS_PER_DAY` | `10`, `60`, `30` | Limits |
+| `PRAMAN_KEYS_PER_DAY`, `PRAMAN_UPLOADS_PER_HOUR`, `PRAMAN_QUESTIONS_PER_MINUTE`, `PRAMAN_TESTS_PER_DAY` | `10`, `60`, `60`, `30` | Limits |
 | `PRAMAN_FILES`, `PRAMAN_PASSAGES`, `PRAMAN_TEST_QUESTIONS` | `50`, `2000`, `200` | Limits for one key |
 | `PRAMAN_MODEL_URL` | none | An OpenAI-style address, such as a local Ollama, for the graph and test questions |
 
@@ -152,6 +154,7 @@ Caddy gets the HTTPS certificate and renews it. The limits for strangers are on,
 - Run the smoke test below from another computer, and let a free uptime monitor watch `/health`.
 - Restore a backup once on that server. Delete backups after 30 days, because deleted projects live on in them.
 - Set a spending limit at your host.
+- Know its size: test runs of all projects wait in one line. A key holds 50 test questions there instead of 200, so that one run takes minutes and not a quarter of an hour.
 
 - **Watch it:** `/health` answers with the version. `python3 .github/smoke.py https://your-server` makes a key, uploads, asks and cleans up.
 - **Back up,** also while it runs: `docker compose exec praman python -m praman.backup /data/backup.db`, or `uv run python -m praman.backup backup.db`. Then copy the file to another computer.

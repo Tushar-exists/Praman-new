@@ -67,7 +67,7 @@ function Form({ active, close }: { active: Switches; close: () => void }) {
         />
         <Row
           name="Meaning search"
-          about="Finds passages that say something similar, in other words or in another language."
+          about="Finds passages that say something similar in other words. Across languages it misses more."
           on={now.meaning}
           set={(meaning) => set({ meaning })}
           blocked={last(now.meaning)}

@@ -30,13 +30,13 @@ class Room:
     """How much work a server takes on at once. Past that it says so at once, because a question
     that waits for minutes looks like a server that is broken."""
 
-    def __init__(self, places: int):
-        self._places = threading.Semaphore(places)
+    def __init__(self, places: int, full: str):
+        self._places, self._full = threading.Semaphore(places), full
 
     @contextmanager
     def enter(self):
         if not self._places.acquire(blocking=False):
-            raise Problem(503, "Many people are asking right now. Try again in a minute.")
+            raise Problem(503, self._full)
         try:
             yield
         finally:

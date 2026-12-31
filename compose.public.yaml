@@ -6,6 +6,7 @@ services:
     ports: !reset [] # only Caddy can reach it, so the visitor's address that Caddy sends can be trusted
     environment:
       PRAMAN_PUBLIC: "1"
+      PRAMAN_TEST_QUESTIONS: ${PRAMAN_TEST_QUESTIONS:-50} # test runs of everybody wait in one line
       PRAMAN_CONTACT: ${PRAMAN_CONTACT:?an email address or a link that visitors see}
       FORWARDED_ALLOW_IPS: "*"
 

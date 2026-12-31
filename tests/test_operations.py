@@ -3,13 +3,16 @@
 import shutil
 import sqlite3
 import sys
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from itertools import islice
 from types import SimpleNamespace
 
 import pytest
 
 from evals.check import compare
-from praman import backup, pdf_file
+from praman import backup, documents, pdf_file
 from praman.routes import visitor
 from praman.store import db
 
@@ -126,6 +129,33 @@ def test_a_full_server_says_so_at_once(server, new_key, upload):
         reply = client.post("/v1/ask", json=QUESTION, headers=key)
         assert reply.status_code == 503 and "Try again" in reply.json()["detail"]
     assert client.post("/v1/ask", json=QUESTION, headers=key).status_code == 200
+
+
+def test_slow_files_leave_room_for_everything_else(server, new_key, monkeypatch):
+    key, client, slow = new_key(), server(), threading.Event()
+    monkeypatch.setattr(documents, "read_pdf", lambda raw: slow.wait(20) and TOWER)
+
+    def send(number):
+        url = f"/v1/documents?name={number}.pdf"
+        return client.post(url, content=b"%PDF", headers=key).status_code
+
+    with client, ThreadPoolExecutor(45) as pool:
+        sent = [pool.submit(send, number) for number in range(45)]  # the server has 40 threads
+        try:
+            turned_away = [f.result() for f in islice(as_completed(sent, timeout=10), 41)]
+            assert set(turned_away) == {503}
+            assert client.get("/v1/key", headers=key).status_code == 200
+        finally:
+            slow.set()
+        assert sorted(f.result() for f in sent)[:4] == [201] * 4
+
+
+def test_a_public_server_limits_uploads(server):
+    client = server(public=True, uploads_per_hour=1)
+    secret = client.post("/v1/keys", json={"name": "a"}).json()["key"]
+    key = {"Authorization": f"Bearer {secret}"}
+    sent = [client.post(f"/v1/documents?name={n}.md", content=TOWER, headers=key) for n in "ab"]
+    assert [reply.status_code for reply in sent] == [201, 429]
 
 
 def test_one_home_is_one_visitor():
