@@ -21,7 +21,7 @@ const TECHNIQUES = [
   ["Knowledge graph", "Follows links between people, places and things, across documents."],
   ["Rank fusion", "Joins the lists of all searches. It runs by itself when two or more are on."],
   ["Reranking", "A second model reads the question with each passage, and reorders them."],
-  ["Second look", "When the best passage looks weak, compares 100 before giving up."],
+  ["Second look", "When the best passage looks weak, compares 30 more before giving up."],
   ["Limit on wrong answers", "Answers less often, until your own test proves the limit you set."],
   ["Hidden orders", "Holds back passages that try to give orders to the AI, until you decide."],
 ];

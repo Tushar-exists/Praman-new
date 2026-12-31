@@ -104,10 +104,7 @@ async function ask(text) {
   await until(answer);
   note(false);
 }
-const middle = (selector, zoom, dy = 0) => {
-  const { x, y } = place(page().querySelector(selector));
-  return { x, y: y + dy, zoom };
-};
+const near = (element, zoom) => ({ ...place(element), zoom });
 
 async function end() {
   $("end").innerHTML = await (await fetch("/film/logo.svg")).text();
@@ -184,8 +181,9 @@ const films = {
       await cover(false);
       caption("Every switch really changes the search.");
       await press(named("button", "Change"));
-      await until(named("button[role=switch]", "Reranking"));
-      await camera({ x: 960, y: 500, zoom: 1.7 }, 700);
+      const reranking = await until(named("button[role=switch]", "Reranking"));
+      await wait(300);
+      await camera(near(reranking, 1.7), 700);
       await press(named("button[role=switch]", "Reranking"), 500);
       await wait(500);
       named("button", "Save as")().scrollIntoView({ block: "center" });
@@ -197,7 +195,7 @@ const films = {
       await cover(false, 160);
       await ask(CAMERA);
       await wait(900);
-      await camera(middle("article section[aria-label=Steps]", 1.75, 0), 900);
+      await camera(near(named("article section", "How it got there")(), 1.75), 900);
       await wait(1700);
       await cover(true);
     },

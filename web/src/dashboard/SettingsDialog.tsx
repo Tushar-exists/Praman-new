@@ -107,7 +107,7 @@ function Form({ active, close }: { active: Switches; close: () => void }) {
         </Row>
         <Row
           name="Second look"
-          about="If even the best passage looks weak, compares 100 before giving up. Slower for hard questions."
+          about="If even the best passage looks weak, compares 30 more before giving up. Slower for hard questions."
           on={now.second_look}
           set={(second_look) => set({ second_look })}
           blocked={now.rerank ? undefined : "Needs reranking."}

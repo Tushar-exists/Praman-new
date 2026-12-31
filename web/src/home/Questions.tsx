@@ -26,7 +26,7 @@ export function Questions() {
     ],
     [
       "What are the limits?",
-      `Each key holds up to ${data.files} files and ${data.passages.toLocaleString("en")} passages, about ${Math.round((data.passages * 95) / 400 / 10) * 10} pages. PDF, text and Markdown work. A scanned PDF without text doesn't.`,
+      `Each key holds up to ${data.files} files and ${data.passages.toLocaleString("en")} passages, about ${Math.round((data.passages * 95) / 400 / 10) * 10} pages. PDF, Word, text and Markdown work. A scanned PDF without text doesn't.`,
     ],
     [
       "How fast is it?",
