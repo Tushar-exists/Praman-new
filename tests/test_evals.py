@@ -156,6 +156,9 @@ def test_a_missed_answer_is_lost_at_the_first_step_that_dropped_it():
     def row(read=("other words",), **lists):
         return {"right_passages": [7], "answers": ["the Hornet"], "read": read, "lists": lists}
 
+    hidden = {"right_passages": [], "answers": ["the Hornet"], "lists": {}}
+    assert lost_at(hidden | {"held_back": True}) == "held back"
+    assert lost_at(hidden | {"held_back": False}) == "passage unknown"
     short, long = {"final": [1, 2, 3]}, [1, 2, 3, 7]
     assert lost_at(row(fuse=[1, 2, 3], rerank=[1, 2, 3], **short)) == "never found"
     assert lost_at(row(fuse=long, rerank=[1, 2, 3], **short)) == "ranked too low"

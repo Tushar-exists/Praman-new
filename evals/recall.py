@@ -29,6 +29,7 @@ from .train_confidence import is_right
 SAVED = Path("data/recall")
 TOPS = (3, 5, 20)
 LOST = {  # in the order of the steps
+    "held back": "its sentence looked like an order to the AI, so it was never searched",
     "never found": "none of the searches had it among its first 100",
     "ranked too low": "found, but too low in the joined list to be compared",
     "sorted too low": "compared, but the reranker left it out of the 3 that are read",
@@ -75,11 +76,13 @@ def run(name: str) -> None:
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
         config = Config(data=Path(folder), files=1000, passages=10_000)
         engine = Engine(config, Store(config), models)
-        opened = []
+        opened, held_back = [], []
         for documents in libraries:
             key_id = engine.store.keys.create(name)[0]
+            held_back.append([])
             for title, text in documents.items():
-                engine.add_document(key_id, title, text.encode())
+                added = engine.add_document(key_id, title, text.encode())
+                held_back[-1] += engine.store.documents.orders(key_id, added["id"])
             opened.append(engine.library(key_id))
         asked_about = [asked for asked in questions if asked.answers]
         for number, asked in enumerate(asked_about, 1):
@@ -89,6 +92,7 @@ def run(name: str) -> None:
                 {
                     **{"kind": asked.kind, "question": asked.question, "answers": asked.answers},
                     "right_passages": sorted(right_passages(asked, library.texts, places)),
+                    "held_back": bool(right_passages(asked, held_back[asked.library], places)),
                     **{"lists": result.lists, "answer": result.answer},
                     "read": [answer for answer, *_ in result.signs],
                     "steps": result.timings_ms,
@@ -109,6 +113,8 @@ def place(row: dict, ranking: list[int]) -> int | None:
 
 def lost_at(row: dict) -> str:
     """The first step after which the answer was gone."""
+    if not row["right_passages"]:
+        return "held back" if row["held_back"] else "passage unknown"
     lists = row["lists"]
     if any(is_right(answer, row["answers"]) for answer in row["read"]):
         return "not trusted"
@@ -126,7 +132,7 @@ def report() -> None:
         print(f"\n{name}: {len(rows)} questions with an answer, among {saved['passages']} passages")
         other = [r for r in known if "other language" in r["kind"]]
         for title, some in (("all", known), ("in another language", other)):
-            print(f"  {title}: the right passage is known for {len(some)}")
+            print(f"  {title}: {len(some)} where the right passage is known and was searched")
             for search, ranking in SEARCHES.items():
                 at = [place(row, ranking(row["lists"])) for row in some]
                 found = [sum(p is not None and p <= top for p in at) for top in TOPS]
@@ -138,7 +144,7 @@ def report() -> None:
                 print(f"    {search:28} {shares}, mean reciprocal rank {average:.2f}")
         missed = [row for row in rows if not is_right(row["answer"], row["answers"])]
         print(f"  {len(rows) - len(missed)} right, {len(missed)} missed")
-        count = Counter(lost_at(r) if r["right_passages"] else "passage unknown" for r in missed)
+        count = Counter(map(lost_at, missed))
         for step in [*LOST, "passage unknown"]:
             print(f"    {count[step]:3} {step}: {LOST.get(step, '')}")
         steps = Counter()
