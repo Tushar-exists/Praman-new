@@ -11,6 +11,10 @@ export function Questions() {
       "Yes. The marked words show where an answer comes from, so you can check it. They don't guarantee that it is the right one. That's why every project can have its own test, and a limit on wrong answers.",
     ],
     [
+      "Is it better than a language model with my files?",
+      "No. On 943 questions, plain RAG with Claude Haiku 5.5, told to stay silent when in doubt, gave 392 right and 93 wrong answers. Praman gave 320 right and 87 wrong. Praman is for when you can't or don't want to use a language model: it runs on a normal computer, sends nothing away and costs nothing for each question.",
+    ],
+    [
       "Where are my documents?",
       data.public
         ? `On this server's disk, and they survive a restart. It is a shared public server, so don't upload private documents. Projects that nobody uses for ${data.keep_days} days are deleted.`

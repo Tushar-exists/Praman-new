@@ -33,7 +33,7 @@ def install(engine) -> None:
     state = store.documents.state(key_id)
     for run in reversed(recorded["runs"]):  # the settings of a new key come last, as the newest
         version = 1
-        if Settings(**run["settings"]) != Settings():
+        if run["settings"] != Settings().model_dump():
             version = store.keys.save_settings(key_id, Settings(**run["settings"]))
         attempts = [Attempt(ids[a["question"]], **a) for a in run["attempts"]]
         store.tests.save_run(key_id, version, state, attempts, run["at"])

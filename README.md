@@ -14,7 +14,7 @@
 
 <p align="center"><img src="brand/demo.gif" width="100%" alt="Praman answers a question with the marked words of a document, refuses one that the document can't answer, drops a step when it is switched off, and shows its test results" /></p>
 
-<p align="center"><sub>The real product, filmed with version 0.2. Only the waiting time is cut, and a newer version can answer differently: 0.3 stays silent on the question about the ship.</sub></p>
+<p align="center"><sub>The real product, filmed. Only the waiting time is cut.</sub></p>
 
 Praman never writes an answer of its own, so it can't make one up. It can still pick the wrong words, so it measures itself, and the bad numbers are here too:
 
@@ -25,6 +25,16 @@ Praman never writes an answer of its own, so it can't make one up. It can still 
 | **SQuAD 2.0,** English, half written to trick a reader | 300 | 115 | 113 | 26 | 46 |
 | **The sample,** Apollo 11, 11 languages, hard wording | 50 | 11 | 14 | 16 | 9 |
 
+**Against plain RAG.** The same 943 questions of the first three tests, the same search model, the best 5 passages, and Claude Haiku 5.5 to answer:
+
+| | Right | Wrong | Share of answers that are wrong | Needs a language model |
+|---|---|---|---|---|
+| **Praman** | 320 | **87** | 21% | **No** |
+| **Plain RAG** | **421** | 144 | 25% | Yes |
+| **Plain RAG, told to stay silent when in doubt** | 392 | 93 | **19%** | Yes |
+
+**If you can use a language model, it answers better.** Praman's case is that it needs none: it runs on a normal processor, sends nothing away and costs nothing for each question. [How this was measured](docs/RESULTS.md#against-plain-rag).
+
 **Where it loses answers:** on the fresh documents the search puts the right passage among its first 5 for 94% of the questions where we know it, but only 59% of all are answered right. Most of the rest is lost in reading, or Praman had the right words and didn't trust them. And about one answer in five is wrong over the three large tests, so read the proof before you rely on it. [All results, and how honest they are](docs/RESULTS.md).
 
 ## Run it
@@ -32,7 +42,7 @@ Praman never writes an answer of its own, so it can't make one up. It can still 
 **On a folder of yours,** with [uv](https://docs.astral.sh/uv/getting-started/installation/):
 
 ```bash
-uvx --torch-backend cpu --from https://github.com/Tushar-exists/Praman-new/releases/download/v0.3.0/praman-0.3.0-py3-none-any.whl python -m praman ~/contracts
+uvx --torch-backend cpu --from https://github.com/Tushar-exists/Praman-new/releases/download/v0.3.1/praman-0.3.1-py3-none-any.whl python -m praman ~/contracts
 ```
 
 It reads the PDF, Word, text and Markdown files in that folder, prints a link for the browser and one line for Claude Code, and keeps up when a file changes. The folder itself is never changed. Data and keys are in `~/.praman`. If Windows says that Application Control blocked a file, use Docker instead.
@@ -119,7 +129,6 @@ The models run on OpenVINO, which gives the same numbers as PyTorch in about hal
 - **Hidden orders are held back.** A passage that tries to give orders to the AI stays out of the search until you have read it. Not all of them are found.
 - **A check for quotes.** Paste a text, and every quote in it is looked up word for word, without any model.
 - **An experiment: a knowledge graph** that follows links between the things a question names ([graph.py](praman/search/graph.py)). On 10 questions that need two passages it made no difference: 1 right and 1 wrong, with it and without. So it is off for a new key.
-- **An experiment: outline search** finds the right section by the headings above it as well as its text, without any training ([outline.py](praman/search/outline.py)). It is inspired by [STAIR](https://arxiv.org/abs/2609.03874), and is not STAIR. On 1,800 questions about 6 textbooks the right section came first for 72.1% with it and 71.6% without, which can be luck. So it is off too.
 
 ## The 9 wrong answers of the sample
 
@@ -158,6 +167,7 @@ uv run python -m evals.limit     # the public test, and the limit on wrong answe
 uv run python -m evals.unseen today    # MLQA, about half an hour. `new` tries another model
 uv run python -m evals.recall fresh    # the search by itself. Also runs on GitHub: Actions, Measure
 uv run python -m evals.hidden_orders
+uv run python -m evals.baseline report strict data/exam/0.3.0  # plain RAG, after unpacking evals/answers.zip
 uv run python -m evals.quotes    # altered quotes, no model needed
 uv run python -m evals.misquotes sonnet  # does an AI misquote a file? Uses your Claude plan
 uv run python -m evals.train_confidence ask  # tries the development questions, then `fit` learns
@@ -166,4 +176,4 @@ npm --prefix web run dev         # the site, next to a running server
 
 ## Licence
 
-[MIT](LICENSE). The models have their own licences: `multilingual-e5-small` MIT, `mmarco-mMiniLMv2` Apache 2.0, `xlm-roberta-large-squad2` CC BY 4.0. The sample document is NASA's press kit for Apollo 11, in the public domain. NASA has no part in this project.
+[MIT](LICENSE). The models have their own licences: `multilingual-e5-small` MIT, `mmarco-mMiniLMv2` Apache 2.0, `xlm-roberta-large-squad2` CC BY 4.0. The sample document is NASA's press kit for Apollo 11, in the public domain. NASA has no part in this project. The questions in `evals/answers.zip` come from SQuAD, XQuAD and MLQA, and are shared under CC BY-SA 4.0.

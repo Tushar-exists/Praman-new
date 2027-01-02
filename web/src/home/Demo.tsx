@@ -115,7 +115,8 @@ function Outcome({ run, count }: { run: Recording; count: number }) {
           : "No passage held a good enough answer, so Praman said so and didn't guess."}
       </p>
       <p className="mt-3 text-[13px] text-soft">
-        A real run, recorded on a laptop. {looked} and took {run.seconds} s.{" "}
+        A real run, recorded on a laptop. {looked} and took {run.seconds} s. We chose these three questions to show
+        what can happen. Many others get no answer.{" "}
         <SampleLink path="/app/ask">Ask it yourself</SampleLink>
       </p>
     </div>

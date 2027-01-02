@@ -3,7 +3,6 @@ from dataclasses import dataclass
 import numpy as np
 
 from .search.graph import Graph
-from .search.outline import Outline
 from .search.words import WordIndex
 
 
@@ -16,4 +15,3 @@ class Library:
     vectors: np.ndarray | None  # None when a file was embedded by a different model
     words: WordIndex
     graph: Graph
-    outline: Outline

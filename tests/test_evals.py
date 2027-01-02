@@ -2,6 +2,7 @@ import time
 
 import pytest
 
+from evals.baseline import copied, outcome
 from evals.development import Question, right_passages
 from evals.recall import lost_at
 from praman import evals
@@ -172,3 +173,12 @@ def test_the_right_passage_is_the_one_where_the_words_are_the_answer():
     texts = ["The crew trained in Texas.", paragraph, "Hornet is also an insect."]
     asked = Question(0, "english", "Which ship took them home?", ("Hornet",))
     assert right_passages(asked, texts, {asked.question: [paragraph]}) == {1}
+
+
+def test_plain_rag_is_scored_like_praman():
+    assert outcome("NOT FOUND.", []) == "refused"
+    assert outcome("NOT FOUND", ["1958"]) == "not answered"
+    assert outcome("in 1958", ["1958"]) == "right"
+    assert outcome("1958", []) == outcome("1960", ["1958"]) == "wrong"
+    assert copied('"Tokyo  tower".', ["It is Tokyo Tower in Minato."])
+    assert not copied("Osaka", ["It is Tokyo Tower in Minato."])

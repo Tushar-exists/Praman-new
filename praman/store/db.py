@@ -89,8 +89,8 @@ STEPS = [
     FIRST,
     # The whole text, to look up quotes. Empty for a file that was added before this step.
     "alter table documents add column whole text",
-    # The path of headings above each passage, and its vector. A file that was added before this
-    # step has none.
+    # For outline search, which 0.3.0 had and 0.3.1 took out. Nothing uses these any more, but the
+    # step was released, so it stays.
     """alter table passages add column section integer;
     create table sections (
       id integer primary key autoincrement,

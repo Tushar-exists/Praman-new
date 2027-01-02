@@ -52,10 +52,13 @@ async function stage(browser) {
   page.on("pageerror", (error) => console.log("page:", error.message));
   await page.evaluateOnNewDocument(readFileSync(join(here, "clock.js"), "utf8"));
   await page.setRequestInterception(true);
-  page.on("request", (request) => {
+  page.on("request", async (request) => {
     const file = files[new URL(request.url()).pathname];
-    if (file) request.respond({ contentType: file[1], body: readFileSync(file[0]) });
-    else request.continue();
+    if (file) return request.respond({ contentType: file[1], body: readFileSync(file[0]) });
+    if (!request.isNavigationRequest()) return request.continue();
+    // The site forbids other pages to show it in a frame, as it should. Only the film may.
+    const reply = await fetch(request.url());
+    await request.respond({ contentType: "text/html", body: await reply.text() });
   });
   await page.goto(`${address}/film/stage.html`, { waitUntil: "load" });
   await page.waitForFunction("window.__scenes", { polling: 50 });

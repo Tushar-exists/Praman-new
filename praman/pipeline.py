@@ -16,11 +16,6 @@ from .search.second_look import is_weak, look_again
 from .settings import Settings
 
 WIDE = 100  # passages that each search returns
-OLD_MODEL = "A file was read by an older model. Upload it again."
-NO_OUTLINE = (
-    "No document has headings to search by. If yours do and were added before outline search was, "
-    "upload them again."
-)
 READ_UNRANKED = 5  # without reranking, the right passage often stands lower
 
 
@@ -99,7 +94,7 @@ def find(question: str, library: Library, settings: Settings, models: Models, mo
 
 
 def _search(question, library, settings, models, result) -> dict[str, list[int]]:
-    found, vector = {}, None
+    found = {}
     if settings.words:
         if library.words.can_match(question):
             with result.step("words"):
@@ -112,7 +107,7 @@ def _search(question, library, settings, models, result) -> dict[str, list[int]]
                 vector = models.embedder.question(question)
                 found["meaning"] = nearest(library.vectors, vector, WIDE)
         else:
-            result.skipped["meaning"] = OLD_MODEL
+            result.skipped["meaning"] = "A file was read by an older model. Upload it again."
     if settings.graph:
         things = library.graph.named(question)
         if things:
@@ -120,16 +115,6 @@ def _search(question, library, settings, models, result) -> dict[str, list[int]]
                 found["graph"] = library.graph.search(things, settings.graph_steps, WIDE)
         else:
             result.skipped["graph"] = "The question names nothing that is in the graph."
-    if settings.outline:
-        if library.vectors is None:
-            result.skipped["outline"] = OLD_MODEL
-        elif not library.outline:
-            result.skipped["outline"] = NO_OUTLINE
-        else:
-            with result.step("outline"):
-                if vector is None:
-                    vector = models.embedder.question(question)
-                found["outline"] = library.outline.search(library.vectors, vector, WIDE)
     return found
 
 
