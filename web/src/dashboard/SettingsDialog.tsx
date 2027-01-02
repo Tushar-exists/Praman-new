@@ -93,7 +93,7 @@ function Form({ active, close }: { active: Switches; close: () => void }) {
         </Row>
         <Row
           name="Outline search"
-          about="Finds the right section by its headings as well as its text. For long documents with chapters."
+          about="Finds the right section by its headings as well as its text. An experiment: in our test it made no clear difference."
           on={now.outline}
           set={(outline) => set({ outline })}
           blocked={

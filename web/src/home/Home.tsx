@@ -23,6 +23,7 @@ const TECHNIQUES = [
   ["Reranking", "A second model reads the question with each passage, and reorders them."],
   ["Second look", "When the best passage looks weak, compares 30 more before giving up."],
   ["Knowledge graph", "An experiment: follows links between things. In our own test it made no difference, so it starts off."],
+  ["Outline search", "An experiment: finds the right section by its headings and its text. On 1,800 questions about 6 textbooks it made no clear difference, so it starts off."],
   ["Limit on wrong answers", "Answers less often, until your own test proves the limit you set."],
   ["Hidden orders", "Holds back passages that try to give orders to the AI, until you decide."],
 ];
