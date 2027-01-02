@@ -25,7 +25,7 @@ Praman never writes an answer of its own, so it can't make one up. It can still 
 | **SQuAD 2.0,** English, half written to trick a reader | 300 | 115 | 113 | 26 | 46 |
 | **The sample,** Apollo 11, 11 languages, hard wording | 50 | 11 | 14 | 16 | 9 |
 
-**Where it loses answers:** on the fresh documents the search puts the right passage among its first 5 for 96% of the questions where we know it, but only 59% of all are answered right. Most of the rest is lost in reading, or Praman had the right words and didn't trust them. And about one answer in five is wrong over the three large tests, so read the proof before you rely on it. [All results, and how honest they are](docs/RESULTS.md).
+**Where it loses answers:** on the fresh documents the search puts the right passage among its first 5 for 94% of the questions where we know it, but only 59% of all are answered right. Most of the rest is lost in reading, or Praman had the right words and didn't trust them. And about one answer in five is wrong over the three large tests, so read the proof before you rely on it. [All results, and how honest they are](docs/RESULTS.md).
 
 ## Run it
 
