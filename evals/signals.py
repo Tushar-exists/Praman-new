@@ -13,6 +13,7 @@ import json
 import pickle
 import random
 import sys
+import time
 import zipfile
 from pathlib import Path
 
@@ -31,7 +32,8 @@ from .development import Question, halves, right_passages, right_places
 
 SAVED = Path("data/signals")
 WIDE = 100  # what each search returns, as in praman/pipeline.py
-READ = 12  # the best passages by rerank score that the reader reads
+COMPARED = 50  # the best of each search that the reranker scores
+READ = 8  # the best passages by rerank score that the reader reads
 ANSWERED, WITHOUT = 210, 84
 
 
@@ -98,7 +100,7 @@ def collect(name: str) -> dict:
     """libraries: a list of {names, texts, vectors}.
     questions: a list of {library, kind, question, answers, right (positions of the passages that
     hold the answer), vector, words and meaning (ranked positions, as the product finds them),
-    rerank {position: score} for everything that either found,
+    rerank {position: score} for the best 50 of each search,
     read {position: {offsets, starts, ends, no_answer, start, end, score}} for the best few}.
     offsets, starts and ends are only those of the passage's own tokens."""
     libraries, questions, places = {"choose": choose, "mlqa": mlqa}[name]()
@@ -122,7 +124,7 @@ def collect(name: str) -> dict:
         texts, vector = library["texts"], embedder.question(asked.question)
         words = index.search(asked.question, WIDE) if index.can_match(asked.question) else []
         meaning = nearest(library["vectors"], vector, WIDE)
-        found = sorted({*words, *meaning})
+        found = sorted({*words[:COMPARED], *meaning[:COMPARED]})
         scores = reranker.scores(asked.question, [texts[i] for i in found])
         fits = dict(zip(found, scores, strict=True))
         best = sorted(fits, key=lambda i: -fits[i])[:READ]
@@ -136,7 +138,7 @@ def collect(name: str) -> dict:
             }
         )
         if number % 20 == 0:
-            print(name, number, "of", len(questions), flush=True)
+            print(name, number, "of", len(questions), time.strftime("%H:%M:%S"), flush=True)
     return {"libraries": opened, "questions": rows}
 
 
