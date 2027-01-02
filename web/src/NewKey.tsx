@@ -11,7 +11,13 @@ export function NewKey() {
   const about = useData<About>("", "/about");
   const [name, setName] = useState("");
   const [secret, setSecret] = useState("");
-  const [old, setOld] = useState<string>();
+  // `praman FOLDER` prints a link that holds the key. Only on this computer: elsewhere, a link could
+  // lead somebody to upload their files into a stranger's project.
+  const [old, setOld] = useState(() =>
+    ["localhost", "127.0.0.1"].includes(location.hostname) && location.hash.startsWith("#pk_")
+      ? location.hash.slice(1)
+      : undefined,
+  );
   const { busy, error, run } = useAction();
 
   const create = (event: FormEvent) => {
@@ -27,7 +33,7 @@ export function NewKey() {
     run(async () => {
       const found = await call<KeyInfo>(old!.trim(), "/key");
       remember({ id: found.id, name: found.name, secret: old!.trim() });
-      go("/app");
+      go("/app/ask");
     });
   };
 

@@ -17,6 +17,9 @@ __pycache__/
 node_modules/
 brand/film/out/
 web/dist/
+praman/site/
+build/
+dist/
 .claude/
 web/test-results/
 web/playwright-report/

@@ -3,7 +3,7 @@ import time
 from collections import defaultdict, deque
 from contextlib import contextmanager
 
-from .problem import Problem
+from .problem import BUSY, Problem
 
 
 class Limiter:
@@ -36,7 +36,7 @@ class Room:
     @contextmanager
     def enter(self):
         if not self._places.acquire(blocking=False):
-            raise Problem(503, self._full)
+            raise Problem(BUSY, self._full)
         try:
             yield
         finally:

@@ -4,11 +4,13 @@ import os
 from dataclasses import dataclass
 from pathlib import Path
 
+SITE = Path(__file__).with_name("site")  # in the package that people install
+
 
 @dataclass(frozen=True)
 class Config:
     data: Path = Path("data")
-    site: Path = Path("web/dist")
+    site: Path = SITE if SITE.exists() else Path("web/dist")
     public: bool = False  # open to strangers: limits visitors, and deletes unused keys
     contact: str = ""  # who runs this server: an email address or a link, shown on the site
     keep_days: int = 30  # how long an unused key lives on a public server

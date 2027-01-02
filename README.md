@@ -16,17 +16,25 @@
 
 Upload documents and ask. Praman returns **the exact words that answer you, marked where they stand**, or says that it found no proof. It never writes an answer of its own, so it can't make one up. It can still pick the wrong words, which is why it also measures itself: [see the results](#results).
 
-- **A check for quotes.** Paste what your AI wrote, or let it check itself over MCP. Every quote is looked up word for word, without any model: a changed number, a missing word or an invented sentence is shown next to what the document says.
 - **Switches that really switch.** Word search, meaning search, a knowledge graph, reranking, a second look. Turn one off and it doesn't run. Every reply lists the steps that did, and how long each took.
 - **Versions.** Every save of the settings is a new version. Go back to an old one with a click.
 - **Evals built in.** Give it questions with known answers, and see which came out right, rightly refused, not answered or wrong.
 - **A limit on wrong answers.** Choose 5, 10 or 20%. Praman accepts it only when your own test proves it with 95% certainty.
 - **Hidden orders are held back.** A passage that tries to give orders to the AI stays out of the search until you have read it.
+- **A check for quotes.** Paste a text, and every quote in it is looked up word for word, without any model. Useful for old drafts and new versions of a contract. An AI that reads the file itself rarely needs it: Claude made no wrong quote in 328 ([results](#results)).
 - **Many languages.** Every script can be searched, and you can ask in another language than the document. That finds fewer answers: 25 of 50, against 24 of 30 in English about English documents ([results](#results)).
 
 ## Start
 
-With Docker:
+**On a folder of yours,** with [uv](https://docs.astral.sh/uv/getting-started/installation/):
+
+```bash
+uvx --torch-backend cpu --from https://github.com/Tushar-exists/Praman-new/releases/download/v0.2.0/praman-0.2.0-py3-none-any.whl python -m praman ~/contracts
+```
+
+It reads the PDF, Word, text and Markdown files in that folder, prints a link for the browser and one line for Claude Code, and keeps up when a file changes. The folder itself is never changed. Data and keys are in `~/.praman`.
+
+**With Docker,** as a server for your apps:
 
 ```bash
 git clone https://github.com/Tushar-exists/Praman-new
@@ -34,7 +42,7 @@ cd Praman-new
 docker compose up
 ```
 
-Or with [uv](https://docs.astral.sh/uv/) and Node:
+**From the code,** with uv and Node:
 
 ```bash
 uv sync
@@ -113,7 +121,8 @@ Measured on 31 December 2026 with the settings of a new key, on a laptop (Ryzen 
 
 **What this means.** On the first test, 152 questions have an answer in the documents. Praman gives the right one to 89 of them, 59%, and stays silent on most others. When it answers, 87% of the answers are right on the first test, 73% on the second and 65% on the third. It misses many answers that are there, above all when the question is in another language than the document. Test it on your own documents before you depend on it: that is what the Evals page is for.
 
-- **Checking quotes:** 2,611 altered quotes in 12 languages, each with one change: another number, a minus sign, another word, a word in brackets, a word left out, two words swapped. None was called exact. Of 1,920 real quotes, with other line breaks or quotation marks, 1,917 were. The alterations are made by a script, so they are simpler than what an AI gets wrong. And a quote that stands there word for word can still be unfair: Praman shows the rest of the sentence, and you judge.
+- **Checking quotes:** 2,611 altered quotes in 12 languages, each with one change: another number, a minus sign, another word, a word in brackets, a word left out, two words swapped. None was called exact. Of 1,920 real quotes, with other line breaks or quotation marks, 1,917 were. And a quote that stands there word for word can still be unfair: Praman shows the rest of the sentence, and you judge.
+- **Is that check needed?** Less than we thought. Claude Code wrote 40 short texts with quotes from a file of 9,600 words, next to an older version with other numbers. Of 328 quotes, none was wrong. That was one Markdown document, read in fresh sessions, so it says nothing about PDFs, long chats or other AI tools.
 - **Across languages:** of 50 questions in other languages about English documents, 25 were right, 24 not answered and 1 wrong. In English about English documents it was 24, 4 and 2 of 30. Both are part of the first test.
 - **A step back on the sample:** an earlier version got 17 right instead of 13 there, and as many wrong. Since then, the rule for when to answer and the way documents are cut have changed. The automatic check compares with today's 13, so it guards against getting worse than now, not against this loss.
 - **Speed:** about 1 second in a small file, 4 seconds on average in a long one, up to 10 for a hard question. It needs about 4 GB of memory.
@@ -176,6 +185,7 @@ uv run python -m evals.check     # has the search become worse?
 uv run python -m evals.limit     # the public test, and the limit on wrong answers
 uv run python -m evals.hidden_orders
 uv run python -m evals.quotes    # altered quotes, no model needed
+uv run python -m evals.misquotes sonnet  # does an AI misquote a file? Uses your Claude plan
 uv run python -m evals.train_confidence ask  # tries the development questions, then `fit` learns
 npm --prefix web run dev         # the site, next to a running server
 ```

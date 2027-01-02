@@ -41,6 +41,9 @@ jobs:
       - run: uv sync --frozen
       - run: npm --prefix web ci
       - run: npm --prefix web run build
+      - run: python3 .github/wheel.py
+      # Installs like a stranger. It ends before any model is loaded.
+      - run: uvx --torch-backend cpu --from dist/*.whl python -m praman /nothing 2>&1 | grep "There is no folder"
       - run: npm --prefix web test # in Chrome, which the runner already has
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
