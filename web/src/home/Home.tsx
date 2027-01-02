@@ -14,7 +14,7 @@ import { Clip, WatchFilm } from "./Film";
 import { Questions } from "./Questions";
 import { SampleLink } from "./SampleLink";
 
-const GITHUB = "https://github.com/Tushar-exists/Praman-new";
+const GITHUB = "https://github.com/Tushar-exists/Praman";
 
 const TECHNIQUES = [
   ["Word search", "Finds the same words. Best for names, codes and numbers."],
@@ -27,9 +27,9 @@ const TECHNIQUES = [
   ["Hidden orders", "Holds back passages that try to give orders to the AI, until you decide."],
 ];
 
-const ON_A_FOLDER = `uvx --torch-backend cpu --from ${GITHUB}/releases/download/v0.3.1/praman-0.3.1-py3-none-any.whl python -m praman ~/contracts`;
+const ON_A_FOLDER = `uvx --torch-backend cpu --from ${GITHUB}/releases/download/v0.3.2/praman-0.3.2-py3-none-any.whl python -m praman ~/contracts`;
 const RUN_IT = `git clone ${GITHUB}
-cd Praman-new
+cd Praman
 docker compose up`;
 
 export function Home() {

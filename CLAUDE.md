@@ -103,7 +103,7 @@ compose.public.yaml  adds HTTPS and the limits for strangers
 
 The owner will later write each technique by hand, so each file in `search/` holds one idea and can be read alone.
 
-**The first version of Praman** is at https://github.com/Tushar-exists/Praman (it may be renamed `Praman-old`). It has working BM25, vector search, rank fusion, reranking, a second look, exact quotes as proof, and scoring. Look there before writing one of these, and reuse what fits. Don't copy it whole.
+**The first version of Praman** is at https://github.com/Tushar-exists/Praman-old. It has working BM25, vector search, rank fusion, reranking, a second look, exact quotes as proof, and scoring. Look there before writing one of these, and reuse what fits. Don't copy it whole.
 
 ## Run it
 
