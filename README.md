@@ -25,14 +25,15 @@ Praman never writes an answer of its own, so it can't make one up. It can still 
 | **SQuAD 2.0,** English, half written to trick a reader | 300 | 115 | 113 | 26 | 46 |
 | **The sample,** Apollo 11, 11 languages, hard wording | 50 | 11 | 14 | 16 | 9 |
 
-**Against plain RAG.** The same 943 questions of the first three tests, with the same passages and search model, and Claude Haiku 5.5 to answer:
+**Against plain RAG.** The same 943 questions of the first three tests, the same search model, the best 5 passages, and Claude Haiku 5.5 to answer:
 
-| | Right | Wrong | Wrong when the document has no answer | Needs |
+| | Right | Wrong | Share of answers that are wrong | Needs a language model |
 |---|---|---|---|---|
-| **Praman** | 320 | **87** | **37** | Your own computer |
-| **Plain RAG** | **421** | 144 | 78 | A paid model that reads your passages |
+| **Praman** | 320 | **87** | 21% | **No** |
+| **Plain RAG** | **421** | 144 | 25% | Yes |
+| **Plain RAG, told to stay silent when in doubt** | 392 | 93 | **19%** | Yes |
 
-So if you want the most answers, use a language model. Praman is for when a wrong answer costs more than a missing one, when the text may not leave your computer, or when every answer must be a quote.
+**If you can use a language model, it answers better.** Praman's case is that it needs none: it runs on a normal processor, sends nothing away and costs nothing for each question. [How this was measured](docs/RESULTS.md#against-plain-rag).
 
 **Where it loses answers:** on the fresh documents the search puts the right passage among its first 5 for 94% of the questions where we know it, but only 59% of all are answered right. Most of the rest is lost in reading, or Praman had the right words and didn't trust them. And about one answer in five is wrong over the three large tests, so read the proof before you rely on it. [All results, and how honest they are](docs/RESULTS.md).
 
@@ -166,6 +167,7 @@ uv run python -m evals.limit     # the public test, and the limit on wrong answe
 uv run python -m evals.unseen today    # MLQA, about half an hour. `new` tries another model
 uv run python -m evals.recall fresh    # the search by itself. Also runs on GitHub: Actions, Measure
 uv run python -m evals.hidden_orders
+uv run python -m evals.baseline report strict data/exam/0.3.0  # plain RAG, after unpacking evals/answers.zip
 uv run python -m evals.quotes    # altered quotes, no model needed
 uv run python -m evals.misquotes sonnet  # does an AI misquote a file? Uses your Claude plan
 uv run python -m evals.train_confidence ask  # tries the development questions, then `fit` learns
@@ -174,4 +176,4 @@ npm --prefix web run dev         # the site, next to a running server
 
 ## Licence
 
-[MIT](LICENSE). The models have their own licences: `multilingual-e5-small` MIT, `mmarco-mMiniLMv2` Apache 2.0, `xlm-roberta-large-squad2` CC BY 4.0. The sample document is NASA's press kit for Apollo 11, in the public domain. NASA has no part in this project.
+[MIT](LICENSE). The models have their own licences: `multilingual-e5-small` MIT, `mmarco-mMiniLMv2` Apache 2.0, `xlm-roberta-large-squad2` CC BY 4.0. The sample document is NASA's press kit for Apollo 11, in the public domain. NASA has no part in this project. The questions in `evals/answers.zip` come from SQuAD, XQuAD and MLQA, and are shared under CC BY-SA 4.0.

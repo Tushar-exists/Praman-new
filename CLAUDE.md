@@ -232,7 +232,7 @@ The site replaces `PRAMAN_URL`. It never puts the key itself in the prompt.
 - A better search model also found more wrong answers. The rule for taking it was written down before the test, which made saying no easy.
 - An order that quotes a whole question looked harmless, because most of its words are. The check also reads each text without its quotes.
 - Nine parts were improved one by one, each with its own good test. Together they gave fewer wrong answers, and also fewer right ones. Only a test of the whole, against the last release, showed that.
-- The comparison with plain RAG came last and should have come first. It gave 421 right answers against 320: the small reader is the weak part, and no work on the search could have shown that.
+- The comparison with plain RAG came last and should have come first. It gave 421 right answers against 320: the small reader is the weak part, and no work on the search could have shown that. Told to stay silent when in doubt, it gave 392 right and 93 wrong, against 320 and 87. So don't call Praman more careful. Its case is that it needs no language model.
 - Fewer wrong answers can just mean more silence. Compare two versions at the same number of right answers: `evals/exam.py` does. 0.3.0 was mostly more silent, and worse in one English library.
 - Nothing new goes into the search without a fresh test set. The three exam sets have been looked at too often.
 - New ways to join and judge change the answers of saved versions. So a version stores its `format`: 1 keeps the old way, 2 is the new one.

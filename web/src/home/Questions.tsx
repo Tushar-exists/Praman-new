@@ -12,7 +12,7 @@ export function Questions() {
     ],
     [
       "Is it better than a language model with my files?",
-      "It is more careful, and it finds less. On 943 questions, plain RAG with Claude Haiku 5.5 gave 421 right and 144 wrong answers. Praman gave 320 right and 87 wrong. It runs on your own computer, costs nothing for each question, and every answer is a quote.",
+      "No. On 943 questions, plain RAG with Claude Haiku 5.5, told to stay silent when in doubt, gave 392 right and 93 wrong answers. Praman gave 320 right and 87 wrong. Praman is for when you can't or don't want to use a language model: it runs on a normal computer, sends nothing away and costs nothing for each question.",
     ],
     [
       "Where are my documents?",

@@ -1,6 +1,6 @@
 # Results
 
-Measured between 31 December 2026 and 2 January 2027 with the settings of a new key, on a laptop (Ryzen 5 5500U, no GPU). Good or bad, they are all here.
+Measured between 31 December 2026 and 3 January 2027 with the settings of a new key, on a laptop (Ryzen 5 5500U, no GPU). Good or bad, they are all here.
 
 | Test | Questions | Right | Rightly refused | Not answered | Wrong |
 |---|---|---|---|---|---|
@@ -26,27 +26,41 @@ Measured between 31 December 2026 and 2 January 2027 with the settings of a new 
 
 ## Against plain RAG
 
-Plain RAG is what most people build first: meaning search, the best 5 passages, a language model and one prompt. Here it got Praman's own passages and search model, and Claude Haiku 5.5 to answer, with the order to copy the shortest exact words or to say "not found". The prompt, the 5 passages and the scorer were fixed before the first answer, and each question was asked once. The same 943 questions, and version 0.3.0 of Praman:
+Plain RAG is what most people build first: meaning search, the best 5 passages, a language model and one prompt. Here it got passages cut by Praman, Praman's search model, and Claude Haiku 5.5 to answer. Two prompts, each tried once on the same 943 questions, on 3 January 2027, next to version 0.3.0 of Praman:
+
+- **Plain:** copy the shortest exact words that answer the question, or reply "not found".
+- **Strict:** the same, and "a wrong answer is worse than none: unless you are sure, reply not found".
 
 | | Right | Rightly refused | Not answered | Wrong | Share of answers that are wrong |
 |---|---|---|---|---|---|
-| Fresh documents, Praman | 89 | 67 | 54 | 13 | 13% |
-| Fresh documents, plain RAG | **123** | 59 | 17 | 24 | 16% |
-| MLQA, Praman | 116 | 118 | 158 | 28 | 19% |
-| MLQA, plain RAG | **164** | 115 | 100 | 41 | 20% |
+| Fresh documents, Praman | 89 | 67 | 54 | **13** | 13% |
+| Fresh documents, plain | **123** | 59 | 17 | 24 | 16% |
+| Fresh documents, strict | 112 | 65 | 27 | 19 | 15% |
+| MLQA, Praman | 116 | 118 | 158 | **28** | 19% |
+| MLQA, plain | **164** | 115 | 100 | 41 | 20% |
+| MLQA, strict | 154 | 116 | 119 | 31 | 17% |
 | SQuAD 2.0, Praman | 115 | 113 | 26 | 46 | 29% |
-| SQuAD 2.0, plain RAG | **134** | 83 | 4 | 79 | 37% |
-| All three, Praman | 320 | **298** | 238 | **87** | **21%** |
-| All three, plain RAG | **421** | 257 | 121 | 144 | 26% |
+| SQuAD 2.0, plain | **134** | 83 | 4 | 79 | 37% |
+| SQuAD 2.0, strict | 126 | 116 | 15 | **43** | 25% |
+| **All three, Praman** | 320 | 298 | 238 | **87** | 21% |
+| **All three, plain** | **421** | 257 | 121 | 144 | 25% |
+| **All three, strict** | 392 | 297 | 161 | 93 | 19% |
 
-**Plain RAG finds far more: 421 right answers against 320.** Praman is wrong less often, 87 times against 144, and above all on questions without an answer: 37 against 78. Neither difference is luck (p < 0.001). So a language model reads much better than Praman's small reader, and Praman is the more careful one. The search is not what holds Praman back: plain RAG used only a part of it.
+**Plain RAG answers better.** With the strict prompt it gives 72 more right answers than Praman, which is not luck (p < 0.001), and about as many wrong ones: 93 against 87 can be luck (p = 0.64). The rule written before that run was "at least 320 right and no more than 87 wrong", so it was missed by 6 wrong answers. That doesn't change the picture: one sentence in a prompt buys the care that Praman has.
 
-- **Made-up words are rare in both.** 9 of the 565 answers of plain RAG don't stand in its passages word for word, and most of those are lists or translations. In Praman it can't happen.
-- **Is the scorer fair?** It compares words, so it is strict. We mixed 25 wrong answers of each to questions that have one, hid which was which, and read them. A person would accept 8 of Praman's and 7 of plain RAG's. Claude did the reading.
-- **What this doesn't show:** a longer written answer, a bigger model, or Praman's whole search with a language model behind it. Haiku may also have seen these public texts in its training.
-- **What it costs:** plain RAG sends the passages of every question to a company and pays for each. Praman does neither.
+**Nor is it a question of the bar.** Lower Praman's bar until it is wrong 144 times, as often as the plain prompt, and it gives 379 right answers against 421. That bar was found on the same questions, so it only describes.
 
-Repeat it with `evals/baseline.py`.
+**So why Praman?** Because it needs no language model. It answers on a normal processor, sends nothing away and has no price for each question. If you can use a language model, you can use one on top of Praman: its `search` gives your model the passages. How well that does is not measured. Nor is a language model that runs on your own computer.
+
+- **Where the difference comes from:** the small reader, and the trust in what it read. Plain RAG used only a part of Praman's search and still found more.
+- **Quotes:** 556 of 565 answers to the plain prompt stand in the passages word for word, apart from spaces and capitals, and 475 of 485 to the strict one. The rest are mostly lists, whole sentences and translations. So a language model that is asked for quotes gives quotes nearly always. Praman can't do otherwise.
+- **How replies were scored:** none was empty. One said in Arabic that there was no court ruling, as its answer to a question that asked just that. The scorer wanted other words and counted it as wrong.
+- **Is the scorer fair?** It compares words, so it is strict. We mixed 25 wrong answers of Praman and 25 of the plain prompt, all to questions that have an answer, hid which was which, and read them. A person would accept 8 and 7 of them. Claude did the reading.
+- **Time and price:** the language model took 1.1 seconds for a typical question, read 1,900 tokens and cost $0.48 for 1,000 questions, as Claude Code counts it. Searching comes on top. Praman takes 2 to 4 seconds and no money.
+- **What the repo can't prove:** the plain prompt was written before its first answer, but it was committed together with the results. The strict one was pushed before its run (`f09edc0`).
+- **Small differences:** Praman's passages had been through its check for hidden orders, which hid 3 answers. Those of plain RAG had not. And Haiku may have seen these public texts in its training.
+
+All replies are in `evals/answers.zip`. Unpack it in the main folder, and `evals/baseline.py` and `evals/exam.py` print these tables again.
 
 ## Is 0.3 better than 0.2?
 

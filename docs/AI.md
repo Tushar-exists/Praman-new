@@ -20,4 +20,5 @@ Claude Code wrote nearly all of the code, the tests and the texts here. The comm
 - Its changes took the sample from 17 right answers to 13, and then to 11. Each was small enough to pass the check, and the recording that the check compares with was replaced each time.
 - It released 0.3.0 as fewer wrong answers. A reviewer, another session of Claude, asked if it was only more silent. Mostly it was.
 - It worked on the search for days before it compared Praman with plain RAG. That showed in 15 minutes that the small reader is the weak part: [421 right answers against 320](RESULTS.md#against-plain-rag).
+- It then called Praman "the more careful one". The reviewer didn't accept that, and one more sentence in the prompt of plain RAG showed why: nearly as few wrong answers, and still 72 more right ones.
 - It built a new search by headings in one evening. It made no measurable difference, and was taken out again.

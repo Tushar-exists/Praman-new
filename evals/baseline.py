@@ -4,11 +4,11 @@
     python -m evals.baseline find         # the first 5 passages for each question
     python -m evals.baseline ask plain    # Claude answers from them, on the limits of a Claude plan
     python -m evals.baseline ask strict   # the same with one sentence more: when in doubt, say no
-    python -m evals.baseline report plain data/exam/new    # next to the saved answers of Praman
+    python -m evals.baseline report plain data/exam/0.3.0    # the answers are in answers.zip
 
 Plain RAG is what most people build first: meaning search, the best 5 passages, one language model
-and one prompt. It gets Praman's own passages and search model, so the only difference is what comes
-after the search. It is asked for exact words, because the scorer compares words, and because Praman
+and one prompt. It gets passages cut by Praman and Praman's search model, but no word search, no
+reranking and no check for hidden orders. It is asked for exact words, because the scorer compares words, and because Praman
 answers that way too.
 
 Fixed before the first answer: this prompt, 5 passages, one try for each question, the scorer of the
