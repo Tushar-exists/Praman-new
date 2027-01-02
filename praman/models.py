@@ -149,7 +149,10 @@ class Embedder:
         vectors = [None] * len(texts)
         for position, encoded, (tokens,) in self._network.run(texts):
             vector = tokens[np.array(encoded.attention_mask) == 1].mean(axis=0)
-            vectors[position] = vector / np.linalg.norm(vector)
+            length = np.linalg.norm(vector)
+            if not (np.isfinite(length) and length > 0):  # saved, it would never be found again
+                raise ValueError("The search model gave a vector that can't be used.")
+            vectors[position] = vector / length
         return np.array(vectors, dtype="float32")
 
 
