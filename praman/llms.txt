@@ -86,8 +86,10 @@ curl -X POST "PRAMAN_URL/v1/documents?name=handbook.pdf" \
 
 POST /v1/settings saves a new version and makes it active. Leave out a field for its default.
 
-- `words` (true), `meaning` (true), `graph` (false, needs a built graph): the searches. At least one.
+- `words` (true), `meaning` (true), `graph` (false, needs a built graph), `outline`: the searches. At least one.
 - `graph_steps` (2): 1 or 2 links to follow.
+- `outline` (false, needs documents with headings): a search that finds a section by its headings
+  and its text.
 - `rerank` (true), `compare` (20): a second model reorders 10 to 50 passages.
 - `second_look` (true): compares 30 more when the first try looks weak. Needs `rerank`.
 - `limit` (null): 5, 10 or 20, the most answers in a hundred that may be wrong. Needs a test run.

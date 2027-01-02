@@ -119,6 +119,7 @@ The models run on OpenVINO, which gives the same numbers as PyTorch in about hal
 - **Hidden orders are held back.** A passage that tries to give orders to the AI stays out of the search until you have read it. Not all of them are found.
 - **A check for quotes.** Paste a text, and every quote in it is looked up word for word, without any model.
 - **An experiment: a knowledge graph** that follows links between the things a question names ([graph.py](praman/search/graph.py)). On 10 questions that need two passages it made no difference: 1 right and 1 wrong, with it and without. So it is off for a new key.
+- **An experiment: outline search** finds the right section by the headings above it as well as its text, without any training ([outline.py](praman/search/outline.py)). It is inspired by [STAIR](https://arxiv.org/abs/2609.03874), and is not STAIR. On 1,800 questions about 6 textbooks the right section came first for 72.1% with it and 71.6% without, which can be luck. So it is off too.
 
 ## The 7 wrong answers of the sample
 

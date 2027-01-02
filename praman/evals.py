@@ -84,13 +84,23 @@ COMBINATIONS = {  # from the simplest to the most thorough
 WITH_GRAPH = {
     "Both and graph, reranked": {**{"words": True, "meaning": True, "graph": True, "rerank": True}},
 }
+WITH_OUTLINE = {
+    "Both and outline, reranked": {
+        **{"words": True, "meaning": True, "outline": True, "rerank": True}
+    },
+}
+
+
+def combinations(library) -> dict[str, dict]:
+    """Only those that can work with these documents."""
+    found = COMBINATIONS | (WITH_GRAPH if library.graph else {})
+    return found | (WITH_OUTLINE if library.outline else {})
 
 
 def compare(questions, library, models: Models, step: Callable[[], None]) -> list[dict]:
     """Every combination on every question, best first. A tie goes to the faster one."""
-    combinations = COMBINATIONS | (WITH_GRAPH if library.graph else {})
     results = []
-    for name, switches in combinations.items():
+    for name, switches in combinations(library).items():
         settings = Settings.model_validate(NOTHING | switches)
         attempts = []
         for question in questions:

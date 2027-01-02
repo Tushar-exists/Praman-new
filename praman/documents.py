@@ -27,28 +27,29 @@ class Unreadable(Problem):
         super().__init__(422, message)
 
 
-def read(raw: bytes, name: str = "") -> str:
+def read(raw: bytes, name: str = "") -> tuple[str, list]:
+    """The text, and the headings that a Word file or a PDF names itself: see headings.py."""
     begins = {".pdf": b"%PDF", ".docx": b"PK"}.get(Path(name).suffix.lower(), b"")
     if not raw.startswith(begins):
         raise Unreadable("The name and the content of this file don't fit together.")
     if raw.startswith(b"%PDF"):
         try:
-            text = read_pdf(raw)
+            text, headings = read_pdf(raw)
         except TooSlow as error:
             raise Unreadable("This PDF takes too long to read. Try it in smaller parts.") from error
         except ValueError as error:
             raise Unreadable("This PDF is damaged or locked.") from error
         if not text.strip():
             raise Unreadable("This PDF holds only pictures of text. Try one with real text.")
-        return text
+        return text, headings
     if raw.startswith(b"PK"):
         try:
-            text = read_word(raw)
+            text, headings = read_word(raw)
         except Exception as error:  # some other zip, or a damaged file
             raise Unreadable(WRONG_KIND) from error
         if not text:
             raise Unreadable(EMPTY)
-        return text
+        return text, headings
     try:
         text = raw.decode("utf-8-sig")
     except UnicodeDecodeError as error:
@@ -57,7 +58,7 @@ def read(raw: bytes, name: str = "") -> str:
         raise Unreadable(WRONG_KIND)
     if not text.strip():
         raise Unreadable(EMPTY)
-    return text
+    return text, []
 
 
 def split(text: str) -> list[str]:

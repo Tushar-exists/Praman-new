@@ -33,6 +33,34 @@ test("from a new key to an answer, and through the versions", async ({ page }) =
   await expect(page.getByRole("listitem").filter({ hasText: "Version 1" })).toContainText("In use");
 });
 
+/** The switch needs headings, and then the search really runs. */
+test("outline search works only with headings", async ({ page }) => {
+  await page.goto("/new");
+  await page.getByRole("textbox").fill("Headings");
+  await page.keyboard.press("Enter");
+  await page.getByRole("button", { name: "Add documents" }).click();
+  const files = page.locator("input[type=file]");
+  const outline = page.getByRole("switch", { name: "Outline search" });
+  await files.setInputFiles({ name: "plain.txt", mimeType: "text/plain", buffer: Buffer.from("Nothing above this line.") });
+  await expect(page.getByText("plain.txt: 1 passage")).toBeVisible();
+  await page.goto("/app/versions");
+  await page.getByRole("button", { name: "Change settings" }).click();
+  await expect(outline).toBeDisabled();
+  await expect(page.getByText("No document has headings")).toBeVisible();
+
+  await page.goto("/app/documents");
+  await files.setInputFiles(TOWER);
+  await expect(page.getByText("tower.md: 1 passage")).toBeVisible();
+  await page.goto("/app/versions");
+  await page.getByRole("button", { name: "Change settings" }).click();
+  await outline.click();
+  await page.getByRole("button", { name: "Save as a new version" }).click();
+  await expect(page.getByText("Outline search on")).toBeVisible();
+  await page.goto("/app/ask");
+  await ask(page, "When was the Tokyo Tower finished?");
+  await expect(page.locator("article")).toContainText("Outline search");
+});
+
 test("the link that is printed for a folder opens its project", async ({ page }) => {
   await page.goto("/new#pk_sample");
   await expect(page.getByRole("textbox", { name: "Key" })).toHaveValue("pk_sample");

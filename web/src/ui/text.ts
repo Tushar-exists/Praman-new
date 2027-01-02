@@ -24,6 +24,7 @@ export const STEPS: Record<string, string> = {
   words: "Word search",
   meaning: "Meaning search",
   graph: "Knowledge graph",
+  outline: "Outline search",
   fuse: "Rank fusion",
   rerank: "Reranking",
   second_look: "Second look",
@@ -43,6 +44,7 @@ export function inWords(s: Switches): string {
     s.words && "word search",
     s.meaning && "meaning search",
     s.graph && `knowledge graph (${s.graph_steps === 1 ? "1 step" : "2 steps"})`,
+    s.outline && "outline search",
   ].filter(Boolean);
   const after = [
     s.rerank && `reranking of ${s.compare}`,
@@ -59,6 +61,7 @@ export function changes(now: Switches, before: Switches): string[] {
     ["words", "Word search"],
     ["meaning", "Meaning search"],
     ["graph", "Knowledge graph"],
+    ["outline", "Outline search"],
     ["rerank", "Reranking"],
     ["second_look", "Second look"],
   ];
