@@ -35,6 +35,7 @@ def main() -> None:
 
     import uvicorn
 
+    from . import sample
     from .config import Config
     from .server import start
 
@@ -51,6 +52,8 @@ def main() -> None:
     app = start(config)
     if folder:
         _open(app.state.engine, folder, f"http://localhost:{port}")
+    else:
+        sample.install(app.state.engine)
     # The list of calls holds network addresses and names of files. Not for a server of strangers.
     quiet = config.public or bool(folder)
     uvicorn.run(
@@ -59,7 +62,13 @@ def main() -> None:
 
 
 def _open(engine, path: Path, address: str) -> None:
+    from . import sample
     from .folder import Folder
+
+    def work():
+        folder.sync()  # first, because the sample takes half a minute the first time
+        sample.install(engine)
+        folder.watch()
 
     folder = Folder(engine, path)
     print(
@@ -70,7 +79,7 @@ def _open(engine, path: Path, address: str) -> None:
         "\nLeave this window open. New and changed files are read by themselves.\n",
         flush=True,
     )
-    threading.Thread(target=folder.watch, daemon=True).start()
+    threading.Thread(target=work, daemon=True).start()
 
 
 if __name__ == "__main__":

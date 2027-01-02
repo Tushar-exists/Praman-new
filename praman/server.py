@@ -113,8 +113,7 @@ def _add_site(app: FastAPI, site: Path) -> None:
 
 
 def start(config: Config) -> FastAPI:
-    """With the real models, and the sample."""
-    logging.getLogger("httpx").setLevel(logging.WARNING)
-    engine = Engine(config, Store(config), Models.load())
-    sample.install(engine)
-    return create_app(engine)
+    """With the real models. The sample still has to be installed."""
+    for chatty in ("httpx", "bm25s"):
+        logging.getLogger(chatty).setLevel(logging.WARNING)
+    return create_app(Engine(config, Store(config), Models.load()))
