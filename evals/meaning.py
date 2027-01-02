@@ -37,6 +37,7 @@ from praman.library import Library
 from praman.models import Embedder, Models, Reader, Reranker
 from praman.search.graph import Graph
 from praman.search.meaning import nearest
+from praman.search.outline import Outline
 from praman.search.words import WordIndex
 from praman.settings import Settings
 from praman.store.documents import searchable
@@ -348,7 +349,7 @@ def plain(title: str) -> str:
 
 
 def fresh(part: int, parts: int, most: int | None = None) -> None:
-    """Answers each question twice with the settings of a new key: as today, and with the idea."""
+    """Answers each question three times: as older versions do, as new ones do, and with the idea."""
     documents, asked = fresh_questions()
     count = Counter((q["kind"], bool(q["answers"])) for q in asked)
     print(len(documents), "documents,", dict(count), flush=True)
@@ -362,6 +363,7 @@ def fresh(part: int, parts: int, most: int | None = None) -> None:
         vectors=models.embedder.passages(written),
         words=WordIndex(written),
         graph=Graph({}, []),
+        outline=Outline([], {}),
     )
 
     def changed(vectors, question, k):
@@ -370,9 +372,14 @@ def fresh(part: int, parts: int, most: int | None = None) -> None:
 
     for q in asked[part - 1 :: parts][:most]:
         outcome = {}
-        for name, search in (("today", nearest), (CHOSEN, changed)):
+        for name, search, version in (
+            ("before", nearest, 1),  # how versions of format 1 join and judge
+            ("today", nearest, 2),
+            (CHOSEN, changed, 2),
+        ):
             pipeline.nearest = search
-            answer = pipeline.ask(q["question"], library, Settings(), models).answer
+            settings = Settings(format=version)
+            answer = pipeline.ask(q["question"], library, settings, models).answer
             if answer is None:
                 outcome[name] = "not answered" if q["answers"] else "refused"
             else:
@@ -388,7 +395,7 @@ def report_fresh() -> None:
     rows = [row for file in files for row in json.loads(file.read_text("utf-8"))]
     print(len(files), "parts,", len(rows), "questions")
     for kind in KINDS:
-        for name in ("today", CHOSEN):
+        for name in ("before", "today", CHOSEN):
             count = Counter(row["outcome"][name] for row in rows if row["kind"] == kind)
             print(f"{kind}, {name}: {dict(sorted(count.items()))}")
     right = {name: [r["outcome"][name] == "right" for r in rows] for name in ("today", CHOSEN)}

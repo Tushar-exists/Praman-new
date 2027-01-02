@@ -14,6 +14,7 @@ from pathlib import Path
 import numpy as np
 
 from .confidence import NOBODY
+from .problem import Problem
 
 # Without this, converting a model reports to Google Analytics. Read by OpenVINO when it loads.
 os.environ["OPENVINO_TELEMETRY_OPTOUT"] = "1"
@@ -56,6 +57,11 @@ class Network:
     def run(self, texts: list[str], question: str | None = None) -> Iterator[tuple]:
         """Gives (position in `texts`, the encoded text, its row of every output). Texts of a like
         length go together, because a short text next to a long one is filled up with nothing."""
+        if question is not None:
+            with self._lock:
+                size = len(self._tokenizer(question)["input_ids"])
+            if size > MAX_TOKENS - 8:  # no room for a passage, and the tokenizer would fail
+                raise Problem(422, "This question is too long. Ask it in fewer words.")
         order = sorted(range(len(texts)), key=lambda i: len(texts[i]))
         for at in range(0, len(order), TOGETHER):
             batch = order[at : at + TOGETHER]
