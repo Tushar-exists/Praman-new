@@ -1,0 +1,35 @@
+# Repeats the search scores of docs/RESULTS.md with the real models. Started by hand: Actions, Measure.
+name: Measure
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [review-fixes]
+    paths: [evals/recall.py]
+
+permissions:
+  contents: read
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        questions: [fresh, mlqa]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/huggingface
+          key: models-${{ hashFiles('praman/models.py', 'uv.lock') }}
+      - run: uv sync --frozen
+      - run: uv run python -m evals.recall ${{ matrix.questions }}
+      - run: (echo '```'; uv run python -m evals.recall report; echo '```') | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: recall-${{ matrix.questions }}
+          path: data/recall
+          retention-days: 30

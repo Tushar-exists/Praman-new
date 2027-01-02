@@ -91,6 +91,7 @@ def questions() -> tuple[list[dict], dict[str, str]]:
                     "question": q["question"],
                     "answer": q["answers"][0]["text"] if has else None,
                     "kind": "same language" if document == question else "other language",
+                    "document": f"{number}.md" if has else None,
                 }
             )
     luck.shuffle(asked)

@@ -6,6 +6,7 @@ A question can be in another language than its document, and a third has no answ
 
 import json
 import random
+from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -83,6 +84,43 @@ def not_learned_from() -> list[dict]:
         for article in _download(SQUAD)
         if not any(p["context"] in seen for p in article["paragraphs"])
     ]
+
+
+def right_places() -> dict[str, list[str]]:
+    """For each question: the paragraph that answers it, in every language that has it."""
+    found = defaultdict(list)
+    for article in _download(SQUAD):
+        for paragraph in article["paragraphs"]:
+            for asked in paragraph["qas"]:
+                found[asked["question"]].append(paragraph["context"])
+    sets = [_download(XQUAD.format(language)) for language in LANGUAGES]
+    for articles in zip(*sets, strict=True):
+        for paragraphs in zip(*(a["paragraphs"] for a in articles), strict=True):
+            same_place = [p["context"] for p in paragraphs]
+            for paragraph in paragraphs:
+                for asked in paragraph["qas"]:
+                    found[asked["question"]] += same_place
+    return found
+
+
+def around(answer: str, context: str) -> list[str]:
+    """The answer with the few letters around it, everywhere it stands in its paragraph. Enough to
+    know the passage again after a long paragraph was cut."""
+    context, answer = " ".join(context.split()), " ".join(answer.split())
+    places = [i for i in range(len(context)) if context.startswith(answer, i)]
+    return [context[max(0, i - 15) : i + len(answer) + 15].strip() for i in places]
+
+
+def right_passages(asked: Question, texts: list[str], places: dict[str, list[str]]) -> set[int]:
+    """The positions of the passages that hold the answer, at the place where it is the answer.
+    In a short document, every place with these words counts."""
+    plain = [" ".join(text.split()) for text in texts]
+    if asked.library:
+        near = {" ".join(answer.split()) for answer in asked.answers}
+    else:
+        contexts = places.get(asked.question, [])
+        near = {p for c in contexts for answer in asked.answers for p in around(answer, c)}
+    return {i for i, text in enumerate(plain) if any(piece in text for piece in near)}
 
 
 def _download(address: str) -> list[dict]:
