@@ -25,6 +25,15 @@ Praman never writes an answer of its own, so it can't make one up. It can still 
 | **SQuAD 2.0,** English, half written to trick a reader | 300 | 115 | 113 | 26 | 46 |
 | **The sample,** Apollo 11, 11 languages, hard wording | 50 | 11 | 14 | 16 | 9 |
 
+**Against plain RAG.** The same 943 questions of the first three tests, with the same passages and search model, and Claude Haiku 5.5 to answer:
+
+| | Right | Wrong | Wrong when the document has no answer | Needs |
+|---|---|---|---|---|
+| **Praman** | 320 | **87** | **37** | Your own computer |
+| **Plain RAG** | **421** | 144 | 78 | A paid model that reads your passages |
+
+So if you want the most answers, use a language model. Praman is for when a wrong answer costs more than a missing one, when the text may not leave your computer, or when every answer must be a quote.
+
 **Where it loses answers:** on the fresh documents the search puts the right passage among its first 5 for 94% of the questions where we know it, but only 59% of all are answered right. Most of the rest is lost in reading, or Praman had the right words and didn't trust them. And about one answer in five is wrong over the three large tests, so read the proof before you rely on it. [All results, and how honest they are](docs/RESULTS.md).
 
 ## Run it

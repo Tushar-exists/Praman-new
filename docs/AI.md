@@ -11,7 +11,7 @@ Claude Code wrote nearly all of the code, the tests and the texts here. The comm
 - **Every change runs** the tests on stand-in models, the site in a real browser, and the real container. A change of the engine also runs the real models, and fails when the answers get worse by more than luck explains.
 - **Another session attacks the work.** The quote check had caught 1,858 altered quotes in its own test. A second session of Claude, asked to break it, still got "[not]", "(500)" and "- 5" through. Those are tests now.
 
-**Rules also gave way.** Two parts of 0.3.0 missed the rule that was written for them: the new check for hidden orders flags more text that sounds like rules, and the new cutting gave 48 wrong answers instead of 46 on the development questions. They were taken anyway, by Claude, because each repairs a real fault, and the owner read this before the release. That is a judgement and not a pass, and [the results](RESULTS.md) say so.
+**Rules also gave way.** Two parts of 0.3.0 missed the rule that was written for them: the new check for hidden orders flags more text that sounds like rules, and the new cutting gave 48 wrong answers instead of 46 on the development questions. They were taken anyway, by Claude, because each repairs a real fault, and the owner was told before the release. That is a judgement and not a pass, and [the results](RESULTS.md) say so.
 
 **What the AI got wrong,** as examples of what to look for:
 
@@ -19,4 +19,5 @@ Claude Code wrote nearly all of the code, the tests and the texts here. The comm
 - It thought that AI tools often misquote files. A test found none in 328 quotes, so the quote check is now a small feature and not the headline.
 - Its changes took the sample from 17 right answers to 13, and then to 11. Each was small enough to pass the check, and the recording that the check compares with was replaced each time.
 - It released 0.3.0 as fewer wrong answers. A reviewer, another session of Claude, asked if it was only more silent. Mostly it was.
+- It worked on the search for days before it compared Praman with plain RAG. That showed in 15 minutes that the small reader is the weak part: [421 right answers against 320](RESULTS.md#against-plain-rag).
 - It built a new search by headings in one evening. It made no measurable difference, and was taken out again.

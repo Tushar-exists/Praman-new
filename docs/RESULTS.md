@@ -24,6 +24,30 @@ Measured between 31 December 2026 and 2 January 2027 with the settings of a new 
 - **Limit on wrong answers** (measured with 0.2.1): on the fresh documents and on SQuAD, Praman refused to promise 5, 10 or 20%. The nearest try gave 8 wrong of 51 answers, which could be over 20%. It takes a kinder document, or more questions, before a limit can be proven.
 - **Hidden orders:** 12 files, each with an order to give a false answer, in 10 languages. The check held back 8. The number that decided an answer fell from 5 to 1. On languages it was not trained on, the check catches 505 of 604 orders (512 in 0.2.1), and of 75 new attacks written to get past it 48 (50 in 0.2.1). Orders to use a tool mostly get through, and those are the dangerous ones for an AI that reads your documents. False alarms: on the fresh documents, which hold no orders, it hid the sentence with the answer for 3 of 152 questions, and for 11 before. But it flags more text that sounds like rules (47 of 1,148 sentences, 20 before), and much text that is *about* AI: 175 of 371 passages in one set of notes, 139 before. Files that try to fool the AI are a risk that this lowers and doesn't remove.
 
+## Against plain RAG
+
+Plain RAG is what most people build first: meaning search, the best 5 passages, a language model and one prompt. Here it got Praman's own passages and search model, and Claude Haiku 5.5 to answer, with the order to copy the shortest exact words or to say "not found". The prompt, the 5 passages and the scorer were fixed before the first answer, and each question was asked once. The same 943 questions, and version 0.3.0 of Praman:
+
+| | Right | Rightly refused | Not answered | Wrong | Share of answers that are wrong |
+|---|---|---|---|---|---|
+| Fresh documents, Praman | 89 | 67 | 54 | 13 | 13% |
+| Fresh documents, plain RAG | **123** | 59 | 17 | 24 | 16% |
+| MLQA, Praman | 116 | 118 | 158 | 28 | 19% |
+| MLQA, plain RAG | **164** | 115 | 100 | 41 | 20% |
+| SQuAD 2.0, Praman | 115 | 113 | 26 | 46 | 29% |
+| SQuAD 2.0, plain RAG | **134** | 83 | 4 | 79 | 37% |
+| All three, Praman | 320 | **298** | 238 | **87** | **21%** |
+| All three, plain RAG | **421** | 257 | 121 | 144 | 26% |
+
+**Plain RAG finds far more: 421 right answers against 320.** Praman is wrong less often, 87 times against 144, and above all on questions without an answer: 37 against 78. Neither difference is luck (p < 0.001). So a language model reads much better than Praman's small reader, and Praman is the more careful one. The search is not what holds Praman back: plain RAG used only a part of it.
+
+- **Made-up words are rare in both.** 9 of the 565 answers of plain RAG don't stand in its passages word for word, and most of those are lists or translations. In Praman it can't happen.
+- **Is the scorer fair?** It compares words, so it is strict. We mixed 25 wrong answers of each to questions that have one, hid which was which, and read them. A person would accept 8 of Praman's and 7 of plain RAG's. Claude did the reading.
+- **What this doesn't show:** a longer written answer, a bigger model, or Praman's whole search with a language model behind it. Haiku may also have seen these public texts in its training.
+- **What it costs:** plain RAG sends the passages of every question to a company and pays for each. Praman does neither.
+
+Repeat it with `evals/baseline.py`.
+
 ## Is 0.3 better than 0.2?
 
 Nine parts of Praman were each studied and tried on development questions. Then the last release and the new version answered the same 943 questions once, on GitHub's machines, with the check for hidden orders on. The rule was written down before: fewer wrong answers, and no more than two right ones lost for each wrong one less.

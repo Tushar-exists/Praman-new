@@ -11,6 +11,10 @@ export function Questions() {
       "Yes. The marked words show where an answer comes from, so you can check it. They don't guarantee that it is the right one. That's why every project can have its own test, and a limit on wrong answers.",
     ],
     [
+      "Is it better than a language model with my files?",
+      "It is more careful, and it finds less. On 943 questions, plain RAG with Claude Haiku 5.5 gave 421 right and 144 wrong answers. Praman gave 320 right and 87 wrong. It runs on your own computer, costs nothing for each question, and every answer is a quote.",
+    ],
+    [
       "Where are my documents?",
       data.public
         ? `On this server's disk, and they survive a restart. It is a shared public server, so don't upload private documents. Projects that nobody uses for ${data.keep_days} days are deleted.`
