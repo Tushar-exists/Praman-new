@@ -15,6 +15,7 @@ class Switches(BaseModel):
     meaning: bool = True
     graph: bool = False
     graph_steps: Literal[1, 2] = 2
+    outline: bool = False
     rerank: bool = True
     compare: int = Field(default=20, ge=10, le=50)  # passages the reranker reads
     second_look: bool = True
@@ -22,8 +23,8 @@ class Switches(BaseModel):
 
     @model_validator(mode="after")
     def rules(self):
-        if not (self.words or self.meaning or self.graph):
-            raise ValueError("Turn on at least one search: words, meaning or graph.")
+        if not (self.words or self.meaning or self.graph or self.outline):
+            raise ValueError("Turn on at least one search: words, meaning, graph or outline.")
         if self.second_look and not self.rerank:
             raise ValueError("Second look needs reranking. Turn reranking on, or second look off.")
         return self
@@ -33,7 +34,9 @@ class Settings(Switches):
     """What a version saves. The thresholds are part of it, so changing the defaults later can't
     change how an old version behaves. A new switch must default to off for the same reason."""
 
-    format: int = 1
+    # How the searches are joined, and how the confidence is worked out. 1: every list counts the
+    # same, and three signs. 2: a rare shared word counts for more, and a fourth sign.
+    format: Literal[1, 2] = 2
     weak_below: float = 0.65  # best rerank score that triggers a second look
     look_further: int = 30  # passages that a second look adds
     read: int = 3  # passages that the reader sees after reranking

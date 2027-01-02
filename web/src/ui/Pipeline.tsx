@@ -3,13 +3,14 @@ import { STEPS } from "./text";
 
 /** The search as it is set now: every step in its order. A step that is off is only an outline. */
 export function Pipeline({ settings: s }: { settings: Switches }) {
-  const searches = [s.words, s.meaning, s.graph].filter(Boolean).length;
+  const searches = [s.words, s.meaning, s.graph, s.outline].filter(Boolean).length;
   return (
     <div tabIndex={0} role="group" aria-label="Steps of the search" className="relative flex items-stretch overflow-x-auto pb-1">
       <ol className="flex flex-col justify-center gap-2" aria-label="Searches">
         <Step name="words" on={s.words} />
         <Step name="meaning" on={s.meaning} />
         <Step name="graph" on={s.graph} more={s.graph ? `${s.graph_steps} step${s.graph_steps === 1 ? "" : "s"}` : ""} />
+        <Step name="outline" on={s.outline} />
       </ol>
       <span aria-hidden className="my-4 w-3 shrink-0 rounded-r-lg border-y border-r border-ink/20" />
       <Wire />

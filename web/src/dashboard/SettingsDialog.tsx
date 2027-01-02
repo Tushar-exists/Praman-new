@@ -1,5 +1,5 @@
 import { type ReactNode, useState } from "react";
-import { call, type Graph, type Limit, type Suggestion, type Switches, type Version } from "../api";
+import { call, FORMAT, type Doc, type Graph, type Limit, type Suggestion, type Switches, type Version } from "../api";
 import { useAction, useData } from "../data";
 import { go } from "../router";
 import { Alarm, Button, Dialog, Ready, Select, Switch } from "../ui/basics";
@@ -12,6 +12,7 @@ const NAMES = [
   "meaning",
   "graph",
   "graph_steps",
+  "outline",
   "rerank",
   "compare",
   "second_look",
@@ -27,23 +28,27 @@ export function SettingsDialog({ close }: { close: () => void }) {
   return (
     <Dialog title="Settings" size="side" close={close}>
       <Ready from={versions}>
-        {(all) => <Form active={only(all.find((version) => version.active)!.settings)} close={close} />}
+        {(all) => {
+          const { settings } = all.find((version) => version.active)!;
+          return <Form active={only(settings)} old={settings.format < FORMAT} close={close} />;
+        }}
       </Ready>
     </Dialog>
   );
 }
 
-function Form({ active, close }: { active: Switches; close: () => void }) {
+function Form({ active, old, close }: { active: Switches; old: boolean; close: () => void }) {
   const { secret, readOnly, renew } = useProject();
   const [now, setNow] = useState(active);
   const set = (change: Partial<Switches>) => setNow({ ...now, limit: null, ...change });
   const graph = useData<Graph>(secret, "/graph");
+  const documents = useData<Doc[]>(secret, "/documents");
   const limits = useData<Limit[]>(secret, "/limits");
   const { busy, error, run } = useAction();
 
-  const searches = [now.words, now.meaning, now.graph].filter(Boolean).length;
+  const searches = [now.words, now.meaning, now.graph, now.outline].filter(Boolean).length;
   const last = (on: boolean) => (on && searches === 1 ? "At least one search must stay on." : undefined);
-  const untested = same({ ...now, limit: null }, { ...active, limit: null })
+  const untested = !old && same({ ...now, limit: null }, { ...active, limit: null })
     ? undefined
     : "Save these switches and run a test first. The limit builds on that test.";
 
@@ -89,6 +94,18 @@ function Form({ active, close }: { active: Switches; close: () => void }) {
             ]}
           />
         </Row>
+        <Row
+          name="Outline search"
+          about="Finds the right section by its headings as well as its text. An experiment: in our test it made no clear difference."
+          on={now.outline}
+          set={(outline) => set({ outline })}
+          blocked={
+            last(now.outline) ??
+            (now.outline || documents.data?.some((one) => one.sections > 0)
+              ? undefined
+              : "No document has headings to search by. If yours do and were added before this switch was, upload them again.")
+          }
+        />
       </ul>
       <Group name="Put in order" about="Slower, and more often right." />
       <ul className="rail">
@@ -146,7 +163,7 @@ function Form({ active, close }: { active: Switches; close: () => void }) {
       <div className="sticky bottom-0 -mx-6 -mb-6 mt-6 flex justify-end gap-2 border-t border-ink/8 bg-white/95 px-6 py-4 backdrop-blur">
         <Button onClick={close}>{readOnly ? "Close" : "Cancel"}</Button>
         {!readOnly && (
-          <Button kind="main" busy={busy} disabled={same(now, active)} onClick={save}>
+          <Button kind="main" busy={busy} disabled={!old && same(now, active)} onClick={save}>
             Save as a new version
           </Button>
         )}

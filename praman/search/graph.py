@@ -37,16 +37,17 @@ class Graph:
         return found
 
     def search(self, things: set[int], steps: int, k: int) -> list[int]:
-        """The passages behind the links, best first. A link counts for less when it is further
-        away, or when its thing has many others: "NASA" links to everything and says little."""
+        """The passages behind the links, best first. Each thing shares its weight among its links,
+        and passes each share on to the thing at the other end. So a link counts for less when it
+        is further away, or when its thing has many others: "NASA" links to everything."""
         scores: dict[int, float] = defaultdict(float)
-        near, seen = things, set(things)
-        for step in range(1, steps + 1):
-            reached = set()
-            for thing in near:
+        weights = dict.fromkeys(things, 1.0)
+        for _ in range(steps):
+            passed_on: dict[int, float] = defaultdict(float)
+            for thing, weight in weights.items():
+                share = weight / len(self._links[thing])
                 for other, passage in self._links[thing]:
-                    scores[passage] += 1 / (step * len(self._links[thing]))
-                    reached.add(other)
-            near = reached - seen
-            seen |= reached
+                    scores[passage] += share
+                    passed_on[other] += share
+            weights = passed_on
         return sorted(scores, key=lambda passage: (-scores[passage], passage))[:k]

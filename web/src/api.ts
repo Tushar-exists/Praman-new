@@ -5,11 +5,14 @@ export type Switches = {
   meaning: boolean;
   graph: boolean;
   graph_steps: 1 | 2;
+  outline: boolean;
   rerank: boolean;
   compare: number;
   second_look: boolean;
   limit: 5 | 10 | 20 | null;
 };
+/** How a version joins the searches: see praman/settings.py. Older versions keep the old way. */
+export const FORMAT = 2;
 export type Settings = Switches & { format: number; weak_below: number; answer_above: number };
 export type KeyInfo = {
   id: string;
@@ -26,6 +29,7 @@ export type Doc = {
   trusted: number;
   passages: number;
   orders: number;
+  sections: number;
 };
 export type Change = { id: number; at: number; action: string; name: string };
 export type Proof = { source: number; before: string; after: string };

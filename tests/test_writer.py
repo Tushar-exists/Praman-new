@@ -98,12 +98,62 @@ def test_a_new_document_reads_only_its_own_passages(client, key, language_model,
     assert client.get("/v1/graph", headers=key).json()["links"] == 1
 
 
+def test_deleting_a_document_deletes_its_names_too(client, key, language_model, engine):
+    language_model.reply = lambda text: links((1, "Ada Obi", "leads", "Apollo team"))
+    client.post("/v1/graph", json=CHOICE, headers=key)
+    finish(client, key)
+    names = "select count(*) from things"
+    assert engine.store.links._db.number(names) == 2
+    [document] = client.get("/v1/documents", headers=key).json()
+    client.delete(f"/v1/documents/{document['id']}", headers=key)
+    assert engine.store.links._db.number(names) == 0
+
+
 def test_two_steps_reach_a_passage_that_one_step_does_not():
     graph = Graph({1: "Ada Obi", 2: "Apollo team", 3: "Lagos"}, [(1, 2, 0), (2, 3, 1)])
     ada = graph.named("Where does Ada Obi work?")
     assert ada == {1}
     assert graph.search(ada, 1, 10) == [0]
     assert graph.search(ada, 2, 10) == [0, 1]
+
+
+def test_a_link_of_a_neighbour_counts_for_less_than_a_direct_one():
+    """NASA has ten links. The last thing it links to has one more, in passage 0, and that once came
+    before the passages that name NASA itself."""
+    links = [(1, thing, thing) for thing in range(2, 12)] + [(11, 12, 0)]
+    links += [(thing, 20 + extra, 50) for thing in range(2, 11) for extra in range(3)]
+    graph = Graph({1: "NASA"} | {thing: f"thing {thing}" for thing in range(2, 30)}, links)
+    found = graph.search(graph.named("What is NASA?"), 2, 100)
+    assert all(found.index(direct) < found.index(0) for direct in range(2, 12))
+
+
+def test_a_passage_that_two_named_things_share_comes_first():
+    names = {1: "एडा", 2: "東京", 3: "x", 4: "y", 5: "z"}
+    graph = Graph(names, [(1, 3, 0), (2, 4, 1), (1, 5, 2), (2, 5, 2)])
+    things = graph.named("एडा 東京")
+    assert things == {1, 2}
+    assert graph.search(things, 1, 10)[0] == graph.search(things, 2, 10)[0] == 2
+
+
+def test_links_in_a_circle_end():
+    graph = Graph({1: "a", 2: "b", 3: "c"}, [(1, 2, 0), (2, 3, 1), (3, 1, 2)])
+    assert sorted(graph.search({1}, 2, 10)) == [0, 1, 2]
+
+
+def test_the_graph_page_counts_links_at_both_ends(client, key, language_model):
+    language_model.reply = lambda text: links(
+        (1, "Ada Obi", "leads", "Apollo team"), (1, "Apollo team", "works in", "Lagos")
+    )
+    client.post("/v1/graph", json=CHOICE, headers=key)
+    finish(client, key)
+    things = client.get("/v1/graph", headers=key).json()["shown"]["things"]
+    assert [(t["name"], t["links"]) for t in things] == [
+        ("Apollo team", 2),
+        ("Ada Obi", 1),
+        ("Lagos", 1),
+    ]
+    found = client.get("/v1/graph?search=LAGOS", headers=key).json()["shown"]["things"]
+    assert [t["name"] for t in found] == ["Lagos"]
 
 
 def test_written_questions_are_checked(client, key, language_model):

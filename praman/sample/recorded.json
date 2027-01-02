@@ -55,25 +55,25 @@
    "38-year-old"
   ],
   [
-   1,
+   2,
    "plaque",
    "affixed to leg of",
    "lunar landing vehicle"
   ],
   [
-   1,
+   2,
    "plaque",
    "signed by",
    "President Nixon"
   ],
   [
-   1,
+   2,
    "plaque",
    "signed by",
    "Michael Collins"
   ],
   [
-   1,
+   2,
    "Michael Collins",
    "crew member of",
    "Apollo 11"
@@ -109,13 +109,13 @@
    "Moon"
   ],
   [
-   2,
+   3,
    "Apollo 11",
    "carries flag of",
    "United Nations Organization"
   ],
   [
-   2,
+   3,
    "Apollo 11",
    "carries flag of",
    "District of Columbia"
@@ -145,19 +145,19 @@
    "2 hours and 40 minutes"
   ],
   [
-   3,
+   4,
    "Apollo 11",
    "launch time",
    "9:32 a.m. EDT July 16"
   ],
   [
-   3,
+   4,
    "Apollo 11",
    "launches from",
    "Kennedy Space Center Launch Complex 39-A"
   ],
   [
-   3,
+   4,
    "Kennedy Space Center Launch Complex 39-A",
    "belongs to",
    "National Aeronautics and Space Administration"
@@ -205,49 +205,49 @@
    "39"
   ],
   [
-   4,
+   5,
    "Armstrong",
    "commander of",
    "Gemini 8"
   ],
   [
-   4,
+   5,
    "Armstrong",
    "backup commander of",
    "Apollo 8"
   ],
   [
-   4,
+   5,
    "Collins",
    "pilot of",
    "Gemini 10"
   ],
   [
-   4,
+   5,
    "Collins",
    "former command module pilot on",
    "Apollo 8"
   ],
   [
-   4,
+   5,
    "Aldrin",
    "pilot of",
    "Gemini 12"
   ],
   [
-   4,
+   5,
    "Aldrin",
    "backup lunar module pilot of",
    "Apollo 8"
   ],
   [
-   4,
+   5,
    "Collins",
    "lieutenant colonel in",
    "USAF"
   ],
   [
-   4,
+   5,
    "Aldrin",
    "colonel in",
    "USAF"
@@ -487,4315 +487,4291 @@
    "12-hour"
   ],
   [
-   11,
+   12,
    "rendezvous sequence",
    "to be flown on",
    "Apollo 11"
   ],
   [
-   11,
+   12,
    "rendezvous sequence",
    "flown in Earth orbit on",
    "Apollo 9"
   ],
   [
-   11,
+   12,
    "rendezvous sequence",
    "flown in lunar orbit with",
    "Apollo 10"
   ],
   [
-   11,
+   12,
    "Apollo 10",
    "duplicated timeline except landing",
    "Apollo 11"
   ],
   [
-   12,
+   13,
    "Apollo 11",
    "launched from",
    "Kennedy Space Center Launch Complex 39A"
   ],
   [
-   12,
+   13,
    "Apollo 11",
    "launch azimuth from",
    "72 degrees"
   ],
   [
-   12,
+   13,
    "Apollo 11",
    "launch azimuth up to",
    "106 degrees"
   ],
   [
-   12,
+   13,
    "azimuth",
    "permits injection from",
    "Earth parking orbit"
   ],
   [
-   12,
+   13,
    "Earth parking orbit",
    "injection into",
    "free-return circumlunar trajectory"
   ],
   [
-   12,
+   13,
    "launch windows",
    "influenced by",
    "daylight launch"
   ],
   [
-   12,
+   13,
    "launch windows",
    "influenced by",
    "proper Sun angles"
   ],
   [
-   13,
+   14,
    "Saturn V first stage",
    "has thrust of",
    "7.6-million-pound"
   ],
   [
-   13,
+   14,
    "Saturn V first stage",
    "boosts space vehicle to altitude",
    "36.3 nm"
   ],
   [
-   13,
+   14,
    "Saturn V first stage",
    "increases vehicle velocity to",
    "9030.6 fps"
   ],
   [
-   13,
+   14,
    "Saturn V first stage",
    "powered flight lasts",
    "2 minutes 40.8 seconds"
   ],
   [
-   13,
+   14,
    "Saturn V first stage",
    "thrust builds to",
    "9,088,419 pounds"
   ],
   [
-   13,
+   14,
    "Saturn V first stage",
    "falls into",
    "Atlantic Ocean"
   ],
   [
-   13,
+   14,
    "second stage (S-II)",
    "has thrust of",
    "1-million-pound"
   ],
   [
-   13,
+   14,
    "second stage (S-II)",
    "carries space vehicle to altitude",
    "101.4 nm"
   ],
   [
-   13,
+   14,
    "second stage (S-II)",
    "carries space vehicle downrange",
    "885 nm"
   ],
   [
-   14,
+   15,
    "J-2 engines",
    "outer engines burn for",
    "6 minutes 29 seconds"
   ],
   [
-   14,
+   15,
    "J-2 engines",
    "center engine cut off at",
    "4 minutes 56 seconds"
   ],
   [
-   14,
+   15,
    "S-II",
    "plunges into",
    "Atlantic Ocean"
   ],
   [
-   14,
+   15,
    "Atlantic Ocean",
    "impact downrange from",
    "Kennedy Space Center"
   ],
   [
-   14,
+   15,
    "S-II",
    "impacts downrange about",
    "2,300 nm"
   ],
   [
-   14,
+   15,
    "S-II",
    "impacts after liftoff",
    "20 minutes"
   ],
   [
-   14,
+   15,
    "third stage (S-IVB)",
    "stage of",
    "Saturn V"
   ],
   [
-   14,
+   15,
    "third stage (S-IVB)",
    "first burn follows separation of",
    "S-II"
   ],
   [
-   15,
+   16,
    "circular Earth parking orbit",
    "begins downrange at",
    "4,818 nm"
   ],
   [
-   15,
+   16,
    "Earth orbital insertion",
    "velocity",
    "25,567 fps"
   ],
   [
-   15,
+   16,
    "Earth orbital insertion",
    "occurs at",
    "11 minutes 50 seconds ground elapsed time (GET)"
   ],
   [
-   15,
+   16,
    "circular Earth parking orbit",
    "inclination",
    "32.6 degrees"
   ],
   [
-   15,
+   16,
    "command module",
    "systems back up",
    "Saturn instrument unit inertial platform"
   ],
   [
-   16,
+   17,
    "command module computer",
    "feeds hand controller inputs to",
    "Saturn instrument unit"
   ],
   [
-   16,
+   17,
    "Apollo 11",
    "remains in",
    "Earth parking orbit"
   ],
   [
-   16,
+   17,
    "Apollo 11",
    "orbits before TLI for",
    "one-and-one-half revolutions"
   ],
   [
-   16,
+   17,
    "Carnarvon, Australia, Manned Space Flight Network station",
    "relays final go for",
    "translunar injection (TLI) burn"
   ],
   [
-   17,
+   18,
    "S-IVB third-stage engine",
    "restarts over",
    "mid-Pacific"
   ],
   [
-   17,
+   18,
    "S-IVB third-stage engine",
    "restarts at",
    "2:44:15 GET"
   ],
   [
-   17,
+   18,
    "S-IVB third-stage engine",
    "injects toward Moon",
    "Apollo 11"
   ],
   [
-   17,
+   18,
    "S-IVB third-stage engine",
    "restarts during",
    "Earth parking orbit"
   ],
   [
-   17,
+   18,
    "TLI",
    "cutoff velocity",
    "35,533 fps"
   ],
   [
-   17,
+   18,
    "TLI",
    "velocity increase of",
    "9971 fps"
   ],
   [
-   17,
+   18,
    "TLI",
    "targeted overspeed of",
    "6 fps"
   ],
   [
-   17,
+   18,
    "TLI",
    "compensates in advance for",
    "SPS evasive maneuver"
   ],
   [
-   17,
+   18,
    "TLI",
    "places on free-return trajectory",
    "Apollo 11"
   ],
   [
-   17,
+   18,
    "SM RCS thrusters",
    "can make",
    "midcourse corrections"
   ],
   [
-   18,
+   19,
    "Apollo 11",
    "crew separates",
    "command/service module"
   ],
   [
-   18,
+   19,
    "command/service module",
    "separates from",
    "spacecraft lunar module adapter (SLA)"
   ],
   [
-   18,
+   19,
    "command/service module",
    "thrusts away from",
    "S-IVB"
   ],
   [
-   18,
+   19,
    "command/service module",
    "docks with",
    "lunar module"
   ],
   [
-   18,
+   19,
    "command/service module",
    "separates after liftoff at",
    "about three hours"
   ],
   [
-   18,
+   19,
    "command/service module",
    "separates after TLI burn by",
    "25 minutes"
   ],
   [
-   18,
+   19,
    "lunar module",
    "docking expected at",
    "about three hours and 21 minutes GET"
   ],
   [
-   18,
+   19,
    "command module surge tank",
    "pressurizes",
    "LM"
   ],
   [
-   19,
+   20,
    "spacecraft",
    "ejected from",
    "spacecraft LM adapter"
   ],
   [
-   19,
+   20,
    "spacecraft",
    "ejected at",
    "4:09 GET"
   ],
   [
-   19,
+   20,
    "spacecraft",
    "ejected by",
    "spring devices"
   ],
   [
-   19,
+   20,
    "spring devices",
    "located at",
    "LM landing gear \"knee\" attach points"
   ],
   [
-   19,
+   20,
    "midcourse correction burns",
    "planned during",
    "translunar coast phase"
   ],
   [
-   19,
+   20,
    "midcourse correction burns",
    "depend on trajectory from",
    "TLI maneuver"
   ],
   [
-   19,
+   20,
    "midcourse correction burns",
    "planned at",
    "TLI +9 hours"
   ],
   [
-   19,
+   20,
    "midcourse correction burns",
    "planned at",
    "TLI +24 hours"
   ],
   [
-   19,
+   20,
    "midcourse correction burns",
    "planned at",
    "lunar orbit insertion (LOI) -22 hours"
   ],
   [
-   19,
+   20,
    "midcourse correction burns",
    "planned at",
    "LOI -5 hours"
   ],
   [
-   20,
+   21,
    "spacecraft",
    "coasts in",
    "passive thermal control (PTC)"
   ],
   [
-   20,
+   21,
    "passive thermal control (PTC)",
    "stabilizes response to",
    "solar exposure"
   ],
   [
-   20,
+   21,
    "lunar orbit insertion burns",
    "first made at",
    "75:54:28 GET"
   ],
   [
-   20,
+   21,
    "lunar orbit insertion burns",
    "first made at altitude",
    "about 80 nm"
   ],
   [
-   20,
+   21,
    "LOI-1",
    "retrograde velocity change of",
    "2,924 fps"
   ],
   [
-   20,
+   21,
    "LOI-1",
    "inserts into lunar orbit",
    "Apollo 11"
   ],
   [
-   20,
+   21,
    "Apollo 11",
    "enters orbit of",
    "60x170-nm"
   ],
   [
-   21,
+   22,
    "LOI-2",
    "performed at",
    "80:09:30 GET"
   ],
   [
-   21,
+   22,
    "LOI-2",
    "adjusts orbit to",
    "54x65-nm orbit"
   ],
   [
-   21,
+   22,
    "54x65-nm orbit",
    "becomes circular at",
    "60 nm"
   ],
   [
-   21,
+   22,
    "LOI-2",
    "burn of",
    "157.8 fps"
   ],
   [
-   21,
+   22,
    "LOI",
    "performed with",
    "SPS engine"
   ],
   [
-   21,
+   22,
    "spacecraft",
    "out of contact with",
    "MSFN stations"
   ],
   [
-   21,
+   22,
    "lunar module pilot",
    "enters for checkout",
    "lunar module"
   ],
   [
-   21,
+   22,
    "lunar module pilot",
    "returns to",
    "command module"
   ],
   [
-   22,
+   23,
    "lunar module",
    "to land at",
    "Apollo site 2"
   ],
   [
-   22,
+   23,
    "Undocking",
    "takes place at",
    "100:09:50 GET"
   ],
   [
-   22,
+   23,
    "service module RCS",
    "burn of",
    "2.5 fps"
   ],
   [
-   22,
+   23,
    "service module RCS",
    "places in equiperiod orbit",
    "CSM"
   ],
   [
-   22,
+   23,
    "CSM",
    "maximum separation",
    "2.2 nm"
   ],
   [
-   22,
+   23,
    "descent orbit insertion burn",
    "made with",
    "lunar module descent engine"
   ],
   [
-   22,
+   23,
    "descent orbit insertion burn",
    "burn of",
    "74.2 fps"
   ],
   [
-   22,
+   23,
    "descent orbit insertion burn",
    "made at",
    "101:38:48 GET"
   ],
   [
-   22,
+   23,
    "descent orbit insertion burn",
    "made on",
    "lunar farside"
   ],
   [
-   23,
+   24,
    "DOI maneuver",
    "lowers pericynthion of",
    "LM"
   ],
   [
-   23,
+   24,
    "LM",
    "pericynthion lowered to",
    "50,000 feet"
   ],
   [
-   23,
+   24,
    "LM",
    "pericynthion uprange of",
    "landing site 2"
   ],
   [
-   23,
+   24,
    "powered descent initiation",
    "begins at",
    "102:53:13 GET"
   ],
   [
-   23,
+   24,
    "powered descent initiation",
    "uses",
    "LM descent engine"
   ],
   [
-   23,
+   24,
    "PDI maneuver",
    "starts before touchdown by",
    "260 nm"
   ],
   [
-   23,
+   24,
    "burn",
    "starts at",
    "10 per cent throttle"
   ],
   [
-   23,
+   24,
    "burn",
    "remainder at",
    "40 per cent throttle"
   ],
   [
-   24,
+   25,
    "spacecraft",
    "windows up at",
    "45,000 feet"
   ],
   [
-   24,
+   25,
    "LM landing radar",
    "data integrated by",
    "LM guidance computer"
   ],
   [
-   24,
+   25,
    "braking phase",
    "ends at",
    "7,000 feet"
   ],
   [
-   24,
+   25,
    "approach phase",
    "start called",
    "high gate"
   ],
   [
-   24,
+   25,
    "landing phase",
    "start called",
    "low gate"
   ],
   [
-   24,
+   25,
    "landing phase",
    "starts at",
    "500 feet"
   ],
   [
-   24,
+   25,
    "final vertical descent to touchdown",
    "begins at about",
    "150 feet"
   ],
   [
-   24,
+   25,
    "Vertical descent rate",
    "will be",
    "three fps"
   ],
   [
-   25,
+   26,
    "Armstrong",
    "spends about 22 hours on",
    "lunar surface"
   ],
   [
-   25,
+   26,
    "Aldrin",
    "spends about 22 hours on",
    "lunar surface"
   ],
   [
-   25,
+   26,
    "lunar module",
    "touchdown at",
    "102:47:11 GET"
   ],
   [
-   25,
+   26,
    "oxygen purge system units (OPS)",
    "attached to",
    "portable life support system (PLSS) backpacks"
   ],
   [
-   25,
+   26,
    "LM depressurization",
    "scheduled for",
    "112:30 GET"
   ],
   [
-   26,
+   27,
    "commander",
    "first to step onto",
    "lunar surface"
   ],
   [
-   26,
+   27,
    "lunar module pilot",
    "films movements of",
    "commander"
   ],
   [
-   26,
+   27,
    "commander",
    "deploys",
    "TV"
   ],
   [
-   26,
+   27,
    "LM pilot",
    "leaves LM after commander by",
    "about 25 minutes"
   ],
   [
-   26,
+   27,
    "Early Apollo Scientific Experiments Package (EASEP)",
    "deployed on",
    "lunar surface"
   ],
   [
-   26,
+   27,
    "commander",
    "collects",
    "contingency sample"
   ],
   [
-   26,
+   27,
    "contingency sample",
    "placed in",
    "suit pocket"
   ],
   [
-   27,
+   28,
    "loose materials",
    "collected up to",
    "130 pounds"
   ],
   [
-   27,
+   28,
    "core samples",
    "stowed in",
    "air-tight sample return containers"
   ],
   [
-   27,
+   28,
    "SWC experiment",
    "placed for return in",
    "SRC"
   ],
   [
-   27,
+   28,
    "SWC experiment",
    "measures constituents of",
    "solar wind"
   ],
   [
-   27,
+   28,
    "Dr. Johannes Geiss",
    "principal experimenter of",
    "SWC experiment"
   ],
   [
-   27,
+   28,
    "Dr. Johannes Geiss",
    "affiliated with",
    "University of Bern"
   ],
   [
-   27,
+   28,
    "University of Bern",
    "located in",
    "Switzerland"
   ],
   [
-   27,
+   28,
    "crew",
    "photographs",
    "landing site terrain"
   ],
   [
-   27,
+   28,
    "crew",
    "inspects during EVA",
    "LM"
   ],
   [
-   27,
+   28,
    "crew",
    "can range from LM up to",
    "about 100 feet"
   ],
   [
-   28,
+   29,
    "PLSS backpacks",
    "jettisoned through",
    "LM front hatch"
   ],
   [
-   28,
+   29,
    "modularized equipment stowage assembly (MESA)",
    "located on",
    "LM descent stage"
   ],
   [
-   28,
+   29,
    "modularized equipment stowage assembly (MESA)",
    "houses",
    "Equipment for collecting and stowing lunar surface samples"
   ],
   [
-   28,
+   29,
    "commander",
    "unstows equipment from",
    "MESA"
   ],
   [
-   28,
+   29,
    "Large scoop",
    "collects samples of",
    "loose lunar surface material"
   ],
   [
-   29,
+   30,
    "Extension handle",
    "fits",
    "large scoop"
   ],
   [
-   29,
+   30,
    "Extension handle",
    "fits",
    "core tubes"
   ],
   [
-   29,
+   30,
    "Extension handle",
    "fits",
    "hammer"
   ],
   [
-   29,
+   30,
    "Tongs",
    "collect",
    "samples of rock"
   ],
   [
-   29,
+   30,
    "Gnomon",
    "reference for",
    "lunar surface photography"
   ],
   [
-   29,
+   30,
    "Hammer",
    "drives",
    "core tubes"
   ],
   [
-   29,
+   30,
    "contingency lunar sample return container",
    "stowed in",
    "LM cabin"
   ],
   [
-   29,
+   30,
    "contingency lunar sample return container",
    "used by",
    "commander"
   ],
   [
-   29,
+   30,
    "bag",
    "attached to",
    "extending handle"
   ],
   [
-   29,
+   30,
    "commander",
    "scoops up",
    "one liter"
   ],
   [
-   30,
+   31,
    "commander",
    "stows in pressure suit pocket",
    "contingency sample"
   ],
   [
-   30,
+   31,
    "commander",
    "deploys",
    "Early Apollo Scientific Experiments Package (EASEP)"
   ],
   [
-   30,
+   31,
    "lunar module pilot",
    "deploys",
    "Early Apollo Scientific Experiments Package (EASEP)"
   ],
   [
-   30,
+   31,
    "commander",
    "deploys",
    "Solar Wind Composition (SWC) experiment"
   ],
   [
-   30,
+   31,
    "lunar module pilot",
    "deploys",
    "Solar Wind Composition (SWC) experiment"
   ],
   [
-   30,
+   31,
    "LM ascent stage",
    "lifts off after",
    "22-hour"
   ],
   [
-   30,
+   31,
    "LM ascent stage",
    "rendezvous with",
    "CSM"
   ],
   [
-   30,
+   31,
    "LM ascent engine",
    "ignites at",
    "124:23:21"
   ],
   [
-   30,
+   31,
    "LM ascent engine",
    "burns for",
    "7 min 14 sec"
   ],
   [
-   30,
+   31,
    "LM ascent engine",
    "total velocity of burn",
    "6,055 fps"
   ],
   [
-   31,
+   32,
    "LM crew",
    "computes rendezvous with",
    "CSM"
   ],
   [
-   31,
+   32,
    "CSM",
    "distance ahead of LM",
    "255 nm"
   ],
   [
-   31,
+   32,
    "LM RCS thrusters",
    "used by",
    "LM"
   ],
   [
-   32,
+   33,
    "Apollo 11",
    "prime recovery line in",
    "mid-Pacific"
   ],
   [
-   32,
+   33,
    "prime recovery line",
    "runs along",
    "175th west meridian of longitude"
   ],
   [
-   32,
+   33,
    "prime recovery line",
    "above",
    "15 degrees north latitude"
   ],
   [
-   32,
+   33,
    "prime recovery line",
    "jogs below equator to",
    "165 degrees west longitude"
   ],
   [
-   32,
+   33,
    "USS Hornet",
    "prime recovery ship of",
    "Apollo 11"
   ],
   [
-   32,
+   33,
    "USS Hornet",
    "stationed near",
    "end-of-mission aiming point"
   ],
   [
-   32,
+   33,
    "Splashdown",
    "latitude",
    "10.6 degrees north"
   ],
   [
-   32,
+   33,
    "Splashdown",
    "longitude",
    "172.5 degrees west"
   ],
   [
-   32,
+   33,
    "Splashdown",
    "ground elapsed time",
    "195 hrs 15 min"
   ],
   [
-   32,
+   33,
    "lunar landing mission",
    "launched on",
    "July 16"
   ],
   [
-   33,
+   34,
    "antipode",
    "directly opposite",
    "Moon"
   ],
   [
-   33,
+   34,
    "antipode",
    "projected through center of",
    "Earth"
   ],
   [
-   33,
+   34,
    "Launch abort landing areas",
    "extend downrange from Kennedy Space Center",
    "3,200 nautical miles"
   ],
   [
-   33,
+   34,
    "Launch abort landing areas",
    "extend downrange from",
    "Kennedy Space Center"
   ],
   [
-   33,
+   35,
    "destroyer USS New",
    "on station in",
    "launch abort area"
   ],
   [
-   33,
+   35,
    "insertion tracking ship USNS Vanguard",
    "on station in",
    "launch abort area"
   ],
   [
-   33,
+   35,
    "minesweeper-countermeasures ship USS Ozark",
    "on station in",
    "launch abort area"
   ],
   [
-   34,
+   35,
    "13 HC-130 aircraft",
    "on standby at",
    "Guam"
   ],
   [
-   34,
+   35,
    "13 HC-130 aircraft",
    "on standby at",
    "Hawaii"
   ],
   [
-   34,
+   35,
    "13 HC-130 aircraft",
    "on standby at",
    "Bermuda"
   ],
   [
-   34,
+   35,
    "13 HC-130 aircraft",
    "on standby at",
    "Lajes, Azores"
   ],
   [
-   34,
+   35,
    "13 HC-130 aircraft",
    "on standby at",
    "Ascension Island"
   ],
   [
-   34,
+   35,
    "13 HC-130 aircraft",
    "on standby at",
    "Mauritius"
   ],
   [
-   34,
+   35,
    "13 HC-130 aircraft",
    "on standby at",
    "Panama Canal Zone"
   ],
   [
-   34,
+   36,
    "Apollo 11 recovery operations",
    "directed from",
    "Recovery Operations Control Room"
   ],
   [
-   34,
+   36,
    "Recovery Operations Control Room",
    "located in",
    "Mission Control Center"
   ],
   [
-   34,
+   36,
    "Apollo 11 recovery operations",
    "supported by",
    "Atlantic Recovery Control Center"
   ],
   [
-   34,
+   36,
    "Apollo 11 recovery operations",
    "supported by",
    "Pacific Recovery Control Center"
   ],
   [
-   34,
+   36,
    "Atlantic Recovery Control Center",
    "located in",
    "Norfolk, Va."
   ],
   [
-   34,
+   36,
    "Pacific Recovery Control Center",
    "located in",
    "Kunia, Hawaii"
   ],
   [
-   35,
+   36,
    "Apollo 11 crew",
    "will don",
    "biological isolation garments"
   ],
   [
-   35,
+   36,
    "recovery swimmer",
    "passes through spacecraft hatch",
    "biological isolation garments"
   ],
   [
-   35,
+   36,
    "Apollo 11 crew",
    "carried by helicopter to",
    "Hornet"
   ],
   [
-   35,
+   36,
    "Apollo 11 crew",
    "will enter",
    "Mobile Quarantine Facility (MQF)"
   ],
   [
-   35,
+   36,
    "Apollo 11 crew",
    "enters quarantine facility after landing",
    "about 90 minutes"
   ],
   [
-   35,
+   37,
    "MQF",
    "offloaded at",
    "Ford Island, Hawaii"
   ],
   [
-   35,
+   37,
    "MQF",
    "loaded on",
    "C-141 aircraft"
   ],
   [
-   35,
+   37,
    "C-141 aircraft",
    "flies to",
    "Ellington AFB, Texas"
   ],
   [
-   35,
+   37,
    "MQF",
    "trucked to",
    "Lunar Receiving Laboratory (LRL)"
   ],
   [
-   35,
+   37,
    "crew",
    "arrives at",
    "Lunar Receiving Laboratory (LRL)"
   ],
   [
-   36,
+   37,
    "crew",
    "arrival date",
    "July 27"
   ],
   [
-   36,
+   37,
    "crew",
    "will go into",
    "LRL Crew Reception area"
   ],
   [
-   36,
+   37,
    "crew",
    "quarantined for",
    "21 days"
   ],
   [
-   37,
+   38,
    "Two television cameras",
    "carried aboard",
    "Apollo 11"
   ],
   [
-   37,
+   38,
    "color camera",
    "same type used on",
    "Apollo 10"
   ],
   [
-   37,
+   38,
    "color camera",
    "stowed for use aboard",
    "command module"
   ],
   [
-   37,
+   38,
    "black-and-white Apollo lunar television camera",
    "stowed in",
    "LM descent stage"
   ],
   [
-   37,
+   38,
    "black-and-white Apollo lunar television camera",
    "televises first step onto",
    "Moon"
   ],
   [
-   37,
+   38,
    "black-and-white Apollo lunar television camera",
    "weighs",
    "7.25 pounds"
   ],
   [
-   37,
+   38,
    "black-and-white Apollo lunar television camera",
    "draws",
    "6.5 watts"
   ],
   [
-   37,
+   38,
    "black-and-white Apollo lunar television camera",
    "powered by",
    "24-32 volts DC"
   ],
   [
-   37,
+   38,
    "black-and-white Apollo lunar television camera",
    "scan rate",
    "10 frames-per-second"
   ],
   [
-   37,
+   38,
    "black-and-white Apollo lunar television camera",
    "resolution",
    "320 lines-per-frame"
   ],
   [
-   38,
+   39,
    "MESA (Modular Equipment Stowage Assembly)",
    "located in",
    "LM descent stage"
   ],
   [
-   38,
+   39,
    "Armstrong",
    "starts down",
    "LM ladder"
   ],
   [
-   38,
+   39,
    "TV camera",
    "swings down on",
    "MESA"
   ],
   [
-   38,
+   39,
    "Armstrong",
    "will mount",
    "TV camera"
   ],
   [
-   39,
+   40,
    "Apollo lunar television camera",
    "built by",
    "Westinghouse Electric Corp., Aerospace Division"
   ],
   [
-   39,
+   40,
    "Westinghouse Electric Corp., Aerospace Division",
    "located in",
    "Baltimore, Md."
   ],
   [
-   39,
+   40,
    "color TV camera",
    "made by",
    "Westinghouse"
   ],
   [
-   39,
+   40,
    "color TV camera",
    "weighs",
    "12-pound"
   ],
   [
-   39,
+   40,
    "three-inch monitor",
    "mountable in",
    "command module"
   ],
   [
-   39,
+   40,
    "black-and-white signal",
    "converted to color at",
    "Mission Control Center"
   ],
   [
-   40,
+   41,
    "70mm Hasselblad electric camera",
    "stowed aboard",
    "command module"
   ],
   [
-   40,
+   41,
    "Hasselblad 70mm lunar surface superwide angle cameras",
    "stowed aboard",
    "LM"
   ],
   [
-   40,
+   41,
    "35mm stereo close-up camera",
    "stowed in",
    "LM MESA"
   ],
   [
-   40,
+   41,
    "Maurer 16mm data acquisition cameras",
    "carried in",
    "CSM"
   ],
   [
-   40,
+   41,
    "Maurer 16mm data acquisition cameras",
    "carried in",
    "LM"
   ],
   [
-   40,
+   41,
    "Armstrong",
    "will use",
    "Hasselblad lunar surface camera"
   ],
   [
-   40,
+   41,
    "Aldrin",
    "will use",
    "Hasselblad lunar surface camera"
   ],
   [
-   41,
+   42,
    "35mm stereo close-up camera",
    "stowed in",
    "MESA"
   ],
   [
-   41,
+   42,
    "35mm stereo close-up camera",
    "shoots",
    "24mm square color stereo pairs"
   ],
   [
-   41,
+   42,
    "35mm stereo close-up camera",
    "equipped with",
    "stand-off hood"
   ],
   [
-   42,
+   43,
    "film casette",
    "stowed in",
    "commander's contingency sample container pocket"
   ],
   [
-   42,
+   43,
    "camera body",
    "left on",
    "lunar surface"
   ],
   [
-   43,
+   44,
    "craters",
    "range in diameter up to",
    "180 miles"
   ],
   [
-   43,
+   44,
    "craters",
    "thought formed by impact of",
    "meteorites"
   ],
   [
-   43,
+   44,
    "Gravity",
    "one-sixth that of",
    "Earth"
   ],
   [
-   43,
+   44,
    "Micrometeoroids",
    "pelt",
    "Moon"
   ],
   [
-   44,
+   45,
    "Lunar Orbiter spacecraft",
    "spacecraft of",
    "NASA"
   ],
   [
-   45,
+   46,
    "Moon",
    "has diameter",
    "2,160 miles"
   ],
   [
-   45,
+   46,
    "Moon",
    "has circumference",
    "6,790 miles"
   ],
   [
-   45,
+   46,
    "Moon",
    "mean distance from Earth",
    "238,857 miles"
   ],
   [
-   45,
+   46,
    "Month",
    "lasts",
    "27 days, 7 hours, 43 minutes"
   ],
   [
-   45,
+   46,
    "Mean velocity in orbit",
    "is",
    "2,287 miles per hour"
   ],
   [
-   45,
+   46,
    "Escape velocity",
    "is",
    "1.48 miles per second"
   ],
   [
-   46,
+   47,
    "Apollo Site Selection Board",
    "board of",
    "NASA"
   ],
   [
-   46,
+   47,
    "Apollo Site Selection Board",
    "studies landing sites for",
    "Apollo lunar module"
   ],
   [
-   46,
+   47,
    "Lunar Orbiter spacecraft",
    "provided photographs for selection of",
    "final sites"
   ],
   [
-   46,
+   47,
    "Surveyor spacecraft",
    "provided photos and surface data for",
    "final sites"
   ],
   [
-   46,
+   47,
    "Surveyor spacecraft",
    "soft-landed on",
    "Moon"
   ],
   [
-   47,
+   48,
    "original sites",
    "located on visible side of",
    "Moon"
   ],
   [
-   47,
+   48,
    "original sites",
    "east and west of Moon's center within",
    "45 degrees"
   ],
   [
-   47,
+   48,
    "original sites",
    "north and south of equator within",
    "5 degrees"
   ],
   [
-   49,
+   50,
    "approach path and landing area",
    "slope less than",
    "2 degrees"
   ],
   [
-   50,
+   51,
    "Apollo spacecraft",
    "used for",
    "Apollo 11 mission"
   ],
   [
-   50,
+   51,
    "Apollo spacecraft",
    "comprises",
    "Command Module 107"
   ],
   [
-   50,
+   51,
    "Apollo spacecraft",
    "comprises",
    "Service Module 107"
   ],
   [
-   50,
+   51,
    "Apollo spacecraft",
    "comprises",
    "Lunar Module 5"
   ],
   [
-   50,
+   51,
    "Apollo spacecraft",
    "comprises",
    "spacecraft-lunar module adapter (SLA)"
   ],
   [
-   50,
+   51,
    "Apollo spacecraft",
    "comprises",
    "launch escape system"
   ],
   [
-   50,
+   51,
    "SLA",
    "mating structure atop",
    "S-IVB stage"
   ],
   [
-   50,
+   51,
    "S-IVB stage",
    "stage of",
    "Saturn V launch vehicle"
   ],
   [
-   50,
+   51,
    "SLA",
    "housing for",
    "lunar module"
   ],
   [
-   50,
+   51,
    "Launch Escape System (LES)",
    "propels to safety",
    "command module"
   ],
   [
-   50,
+   51,
    "Launch Escape System (LES)",
    "mounted by four frangible bolts to",
    "command module"
   ],
   [
-   51,
+   52,
    "launch escape system motor",
    "thrust",
    "147,000 pound-thrust"
   ],
   [
-   51,
+   52,
    "pitch control motor",
    "thrust",
    "2,400-pound-thrust"
   ],
   [
-   51,
+   52,
    "tower jettison motor",
    "thrust",
    "31,500-pound-thrust"
   ],
   [
-   51,
+   52,
    "Command Module (CM)",
    "height",
    "11 feet 5 inches"
   ],
   [
-   51,
+   52,
    "Command Module (CM)",
    "base diameter",
    "12 feet 10 inches"
   ],
   [
-   51,
+   52,
    "Command Module (CM)",
    "launch weight",
    "12,250 pounds"
   ],
   [
-   52,
+   53,
    "Heat-shields",
    "made of",
    "brazed stainless steel honeycomb"
   ],
   [
-   52,
+   53,
    "Heat-shields",
    "outer layer of",
    "phenolic epoxy resin"
   ],
   [
-   52,
+   53,
    "Heat-shields",
    "thickness at apex",
    "0.7 inch"
   ],
   [
-   52,
+   53,
    "Heat-shields",
    "thickness at aft end",
    "2.7 inches"
   ],
   [
-   53,
+   54,
    "lunar module",
    "designed for operations near and on",
    "Moon"
   ],
   [
-   53,
+   54,
    "lunar module",
    "height",
    "22 feet 11 inches"
   ],
   [
-   53,
+   54,
    "lunar module",
    "width diagonally across landing gear",
    "31 feet"
   ],
   [
-   53,
+   54,
    "ascent stage",
    "stage of",
    "lunar module"
   ],
   [
-   53,
+   54,
    "descent stages",
    "stage of",
    "lunar module"
   ],
   [
-   53,
+   54,
    "ascent stage",
    "joined by four explosive bolts and umbilicals to",
    "descent stages"
   ],
   [
-   53,
+   54,
    "ascent stage",
    "rendezvous and docking with",
    "CSM"
   ],
   [
-   53,
+   54,
    "crew compartment",
    "section of",
    "ascent stage"
   ],
   [
-   53,
+   54,
    "midsection",
    "section of",
    "ascent stage"
   ],
   [
-   53,
+   54,
    "aft equipment bay",
    "section of",
    "ascent stage"
   ],
   [
-   54,
+   55,
    "crew compartment",
    "pressurized to",
    "4.8 psig"
   ],
   [
-   54,
+   55,
    "midsection",
    "pressurized to",
    "4.8 psig"
   ],
   [
-   54,
+   55,
    "LM cabin",
    "volume",
    "235 cubic feet"
   ],
   [
-   54,
+   55,
    "ascent stage",
    "height",
    "12 feet 4 inches"
   ],
   [
-   54,
+   55,
    "ascent stage",
    "diameter",
    "14 feet 1 inch"
   ],
   [
-   54,
+   55,
    "cylindrical crew compartment",
    "made of",
    "machined longerons"
   ],
   [
-   54,
+   55,
    "cylindrical crew compartment",
    "made of",
    "fusion-welded aluminum sheet"
   ],
   [
-   54,
+   55,
    "cylindrical crew compartment",
    "diameter",
    "92 inches"
   ],
   [
-   54,
+   55,
    "cylindrical crew compartment",
    "depth",
    "42 inches"
   ],
   [
-   55,
+   56,
    "Two flight stations",
    "equipped with",
    "control and display panels"
   ],
   [
-   55,
+   56,
    "Two flight stations",
    "equipped with",
    "two front windows"
   ],
   [
-   55,
+   56,
    "Two flight stations",
    "equipped with",
    "overhead docking window"
   ],
   [
-   55,
+   56,
    "alignment optical telescope",
    "located between",
    "two flight stations"
   ],
   [
-   56,
+   57,
    "Apollo 11 spacecraft",
    "boosted by",
    "sixth Saturn V launch vehicle"
   ],
   [
-   56,
+   57,
    "Saturn V launch vehicle",
    "height",
    "281-foot"
   ],
   [
-   56,
+   57,
    "Saturn V launch vehicle",
    "payload to 105 nm Earth orbit",
    "125-ton"
   ],
   [
-   56,
+   57,
    "Saturn V launch vehicle",
    "boosts to lunar orbit",
    "about 50 tons"
   ],
   [
-   56,
+   57,
    "Saturn V launch vehicle",
    "developed by",
    "NASA-Marshall Space Flight Center"
   ],
   [
-   57,
+   58,
    "third Saturn V (AS-503)",
    "carried",
    "Apollo 8"
   ],
   [
-   57,
+   58,
    "Saturn V rockets",
    "launched on",
    "November 9, 1967"
   ],
   [
-   57,
+   58,
    "Saturn V rockets",
    "launched on",
    "April 4, 1968"
   ],
   [
-   57,
+   58,
    "Saturn V rockets",
    "launched on",
    "December 21, 1968"
   ],
   [
-   57,
+   58,
    "Saturn V rockets",
    "launched on",
    "March 3, 1969"
   ],
   [
-   57,
+   58,
    "Saturn V rockets",
    "launched on",
    "May 18, 1969"
   ],
   [
-   57,
+   58,
    "Saturn V rockets",
    "carried crew of",
    "Apollo 8"
   ],
   [
-   57,
+   58,
    "Saturn V rockets",
    "carried crew of",
    "9"
   ],
   [
-   57,
+   58,
    "Saturn V rockets",
    "carried crew of",
    "10"
   ],
   [
-   58,
+   59,
    "Range Safety Officer",
    "may act against hazard from",
    "remaining intact vehicle"
   ],
   [
-   58,
+   59,
    "first stage (S-IC)",
    "developed jointly by",
    "National Aeronautics and Space Administration's Marshall Space Flight Center"
   ],
   [
-   58,
+   59,
    "first stage (S-IC)",
    "developed jointly by",
    "Boeing Co."
   ],
   [
-   58,
+   59,
    "first stage (S-IC)",
    "has thrust of",
    "7.6 million pound"
   ],
   [
-   58,
+   59,
    "Marshall Center",
    "assembled",
    "four S-IC stages"
   ],
   [
-   58,
+   59,
    "Boeing",
    "assembles",
    "Subsequent flight stages"
   ],
   [
-   58,
+   59,
    "Michoud Assembly Facility",
    "located in",
    "New Orleans"
   ],
   [
-   58,
+   59,
    "Boeing",
    "assembles stages at",
    "Michoud Assembly Facility"
   ],
   [
-   58,
+   59,
    "booster stage",
    "height",
    "138 feet"
   ],
   [
-   58,
+   59,
    "booster stage",
    "diameter",
    "33 feet"
   ],
   [
-   58,
+   60,
    "five engines",
    "burn",
    "kerosene (RP-1) fuel"
   ],
   [
-   58,
+   60,
    "five engines",
    "burn",
    "liquid oxygen"
   ],
   [
-   59,
+   60,
    "five F-1 engines",
    "propellant flow rate",
    "29,364.5 pounds (2,230 gallons) per second"
   ],
   [
-   59,
+   60,
    "Space Division of North American Rockwell Corp.",
    "builds",
    "S-II stage"
   ],
   [
-   59,
+   60,
    "S-II stage",
    "built at",
    "Seal Beach, California"
   ],
   [
-   59,
+   60,
    "S-II stage",
    "has thrust of",
    "1 million pound"
   ],
   [
-   59,
+   60,
    "Four of the engines",
    "mounted on",
    "ring"
   ],
   [
-   59,
+   60,
    "Four of the engines",
    "mounted at intervals of",
    "90 degree"
   ],
   [
-   59,
+   60,
    "fifth engine",
    "mounted rigidly in",
    "center"
   ],
   [
-   60,
+   61,
    "S-II for Apollo 11",
    "static tested by",
    "North American Rockwell"
   ],
   [
-   60,
+   61,
    "S-II for Apollo 11",
    "static tested at",
    "NASA-Mississippi Test Facility"
   ],
   [
-   60,
+   61,
    "S-II for Apollo 11",
    "static tested on",
    "September 3, 1968"
   ],
   [
-   60,
+   61,
    "S-II for Apollo 11",
    "shipped to test site via",
    "Panama Canal"
   ],
   [
-   60,
-   "third stage (S-IVB)",
-   "developed by",
-   "McDonnell Douglas Astronautics Co."
-  ],
-  [
-   60,
+   61,
    "stage",
    "length",
    "81 foot 7 inch"
   ],
   [
-   60,
+   61,
    "stage",
    "diameter",
    "33 foot"
   ],
   [
-   60,
+   61,
    "forward skirt",
    "attaches to",
    "third stage"
   ],
   [
-   60,
+   61,
    "interstage section",
    "attaches to",
    "first stage"
   ],
   [
-   60,
+   61,
    "liquid oxygen tank",
    "separated by insulted common bulkhead from",
    "hydrogen tank"
   ],
   [
-   60,
+   61,
    "engines",
    "mounted on",
    "thrust structure"
   ],
   [
-   61,
+   62,
+   "third stage (S-IVB)",
+   "developed by",
+   "McDonnell Douglas Astronautics Co."
+  ],
+  [
+   62,
    "stage",
    "passed static firing test at",
    "Sacramento, Calif."
   ],
   [
-   61,
+   62,
    "stage",
    "passed static firing test on",
    "July 17, 1968"
   ],
   [
-   61,
+   62,
    "stage",
    "flown to",
    "NASA-Kennedy Space Center"
   ],
   [
-   61,
+   62,
    "stage",
    "flown by",
    "Super Guppy"
   ],
   [
-   61,
+   62,
    "S-IVB",
    "length",
    "58 feet 4 inches"
   ],
   [
-   61,
+   62,
    "S-IVB",
    "diameter",
    "21 feet 8 inches"
   ],
   [
-   61,
+   62,
    "S-IVB",
    "dry weight",
    "25,000 pounds"
   ],
   [
-   61,
+   62,
    "S-IVB",
    "weight at first ignition",
    "262,000 pounds"
   ],
   [
-   61,
+   63,
    "liquid oxygen",
    "temperature",
    "293 degrees below zero Fahrenheit"
   ],
   [
-   61,
+   63,
    "liquid hydrogen",
    "temperature",
    "423 degrees below zero"
   ],
   [
-   62,
+   63,
    "J-2 engine",
    "produces maximum thrust of",
    "230,000 pounds"
   ],
   [
-   62,
+   63,
    "instrument unit (IU)",
    "has height of",
    "three feet"
   ],
   [
-   62,
+   63,
    "instrument unit (IU)",
    "has diameter of",
    "21 feet 8 inches"
   ],
   [
-   62,
+   63,
    "instrument unit (IU)",
    "weighs",
    "4,306 pounds"
   ],
   [
-   62,
+   63,
    "instrument unit (IU)",
    "contains",
    "guidance, navigation and control equipment"
   ],
   [
-   62,
+   64,
    "path-adaptive guidance scheme",
    "used in",
    "Saturn V instrument unit"
   ],
   [
-   62,
+   64,
    "programmed trajectory",
    "used during",
    "first stage boost"
   ],
   [
-   63,
+   64,
    "International Business Machines Corp.",
    "prime contractor for",
    "instrument unit"
   ],
   [
-   63,
+   64,
    "International Business Machines Corp.",
    "supplier of",
    "guidance signal processor"
   ],
   [
-   63,
+   64,
    "International Business Machines Corp.",
    "supplier of",
    "guidance computer"
   ],
   [
-   63,
+   64,
    "Saturn V",
    "has",
    "41 rocket engines"
   ],
   [
-   63,
+   64,
    "41 rocket engines",
    "minimum thrust rating",
    "72 pounds"
   ],
   [
-   63,
+   64,
    "41 rocket engines",
    "maximum thrust rating over",
    "1.5 million pounds"
   ],
   [
-   63,
+   65,
    "five F-1 engines",
    "part of",
    "first stage"
   ],
   [
-   63,
+   65,
    "five F-1 engines",
    "burn",
    "RP-1 (kerosene)"
   ],
   [
-   63,
+   65,
    "five F-1 engines",
    "burn",
    "liquid oxygen"
   ],
   [
-   64,
+   65,
    "Engines in the first stage",
    "liftoff thrust each",
    "1,530,771 pounds"
   ],
   [
-   64,
+   65,
    "Engines in the first stage",
    "thrust each before cutoff",
    "1,817,684 pounds"
   ],
   [
-   64,
+   65,
    "F-1 engine",
    "weighs almost",
    "10 tons"
   ],
   [
-   64,
+   65,
    "F-1 engine",
    "height more than",
    "18 feet"
   ],
   [
-   64,
+   65,
    "F-1 engine",
    "nozzle-exit diameter nearly",
    "14 feet"
   ],
   [
-   64,
+   65,
    "F-1 engine",
    "consumes per second almost",
    "three tons"
   ],
   [
-   64,
+   65,
    "cluster of five J-2 engines",
    "main propulsion for",
    "second stage"
   ],
   [
-   64,
+   65,
    "cluster of five J-2 engines",
    "burns",
    "liquid hydrogen"
   ],
   [
-   64,
+   65,
    "cluster of five J-2 engines",
    "burns",
    "liquid oxygen"
   ],
   [
-   65,
+   66,
    "Each engine",
    "mean thrust more than",
    "227,000 pounds"
   ],
   [
-   65,
+   66,
    "Each engine",
    "mean thrust at mixture ratio",
    "5:1"
   ],
   [
-   65,
+   66,
    "stage",
    "total mean thrust more than",
    "1.135 million pounds"
   ],
   [
-   65,
+   66,
    "J-2",
    "weighs",
    "3,500-pound"
   ],
   [
-   65,
+   66,
    "J-2",
    "more efficient than",
    "F-1"
   ],
   [
-   65,
+   66,
    "J-2",
    "burns",
    "hydrogen"
   ],
   [
-   65,
+   66,
    "F-1",
    "produced by",
    "Rocketdyne Division of North American Rockwell Corp."
   ],
   [
-   65,
+   66,
    "J-2",
    "produced by",
    "Rocketdyne Division of North American Rockwell Corp."
   ],
   [
-   66,
+   67,
    "Saturn V launch vehicle",
    "has in-flight measurement count",
    "1,348 measurements"
   ],
   [
-   66,
+   67,
    "center engine of the S-II",
    "was cut off early during",
    "Apollo 10 flight"
   ],
   [
-   66,
+   67,
    "longitudinal oscillations",
    "reported by astronauts on",
    "Apollo 9 mission"
   ],
   [
-   67,
+   68,
    "intravehicular pressure garment assembly",
    "worn by",
    "command module pilot"
   ],
   [
-   67,
+   68,
    "extravehicular pressure garment assembly",
    "worn by",
    "commander"
   ],
   [
-   67,
+   68,
    "extravehicular pressure garment assembly",
    "worn by",
    "lunar module pilot"
   ],
   [
-   67,
+   68,
    "extravehicular version",
    "has over basic suit",
    "integral thermal/meteoroid garment"
   ],
   [
-   67,
+   68,
    "basic pressure garment",
    "includes",
    "nomex comfort layer"
   ],
   [
-   67,
+   68,
    "basic pressure garment",
    "includes",
    "neoprene-coated nylon pressure bladder"
   ],
   [
-   67,
+   68,
    "basic pressure garment",
    "includes",
    "nylon restraint layer"
   ],
   [
-   68,
+   69,
    "extravehicular suit",
    "part of",
    "extravehicular mobility unit (EMU)"
   ],
   [
-   68,
+   69,
    "liquid cooling garment",
    "part of",
    "extravehicular mobility unit (EMU)"
   ],
   [
-   68,
+   69,
    "portable life support system (PLSS)",
    "part of",
    "extravehicular mobility unit (EMU)"
   ],
   [
-   68,
+   69,
    "oxygen purge system",
    "part of",
    "extravehicular mobility unit (EMU)"
   ],
   [
-   68,
+   69,
    "lunar extravehicular visor assembly",
    "part of",
    "extravehicular mobility unit (EMU)"
   ],
   [
-   68,
+   69,
    "extravehicular mobility unit (EMU)",
    "provides life support for",
    "four-hour mission"
   ],
   [
-   68,
+   69,
    "EMU",
    "total weight",
    "183 pounds"
   ],
   [
-   68,
+   69,
    "intravehicular suit",
    "weighs",
    "35.6 pounds"
   ],
   [
-   68,
+   69,
    "PLSS",
    "circulates cooling water through",
    "Liquid cooling garment"
   ],
   [
-   68,
+   69,
    "Liquid cooling garment",
    "replaces during EVA",
    "constant wear-garment"
   ],
   [
-   69,
+   70,
    "Portable life support system",
    "supplies oxygen at",
    "3.9 psi"
   ],
   [
-   69,
+   70,
    "Portable life support system",
    "supplies cooling water to",
    "liquid cooling garment"
   ],
   [
-   69,
+   70,
    "lithium hydroxide canister",
    "cleanses return oxygen for",
    "Portable life support system"
   ],
   [
-   69,
+   70,
    "Oxygen purge system",
    "mounted atop",
    "PLSS"
   ],
   [
-   69,
+   70,
    "Oxygen purge system",
    "provides contingency supply for",
    "30-minute"
   ],
   [
-   69,
+   70,
    "two two-pound bottles",
    "pressurized to",
    "5,880 psia"
   ],
   [
-   70,
+   71,
    "Apollo 11 crew",
    "selects menu from",
    "food selection list"
   ],
   [
-   70,
+   71,
    "food selection list",
    "comprises",
    "More than 70 items"
   ],
   [
-   70,
+   71,
    "Balanced meals for five days",
    "packed in",
    "man/day overwraps"
   ],
   [
-   70,
+   71,
    "snack pantry",
    "permits locating food for",
    "crew"
   ],
   [
-   71,
+   72,
    "dispenser for drinking water",
    "water source in",
    "command module"
   ],
   [
-   71,
+   72,
    "two water spigots",
    "water source in",
    "command module"
   ],
   [
-   71,
+   72,
    "two water spigots",
    "located at",
    "food preparation station"
   ],
   [
-   71,
+   72,
    "two water spigots",
    "one supplies water at",
    "about 155 degrees F"
   ],
   [
-   71,
+   72,
    "two water spigots",
    "other supplies water at",
    "about 55 degrees F"
   ],
   [
-   71,
+   72,
    "Command module potable water",
    "supplied from",
    "service module fuel cell byproduct water"
   ],
   [
-   71,
+   72,
    "food bag",
    "kneaded for",
    "about three minutes"
   ],
   [
-   71,
+   72,
    "germicide pills",
    "attached to",
    "food bags"
   ],
   [
-   71,
+   72,
    "bags",
    "stowed in",
    "waste disposal compartments"
   ],
   [
-   72,
+   73,
    "two-ounce tube of toothpaste",
    "packaged with",
    "food"
   ],
   [
-   72,
+   73,
    "toothbrush",
    "packaged with",
    "food"
   ],
   [
-   72,
+   73,
    "man-meal package",
    "contains",
    "3.5-by-four-inch wet-wipe cleansing towel"
   ],
   [
-   72,
+   73,
    "three packages of 12-by-12-inch dry towels",
    "stowed beneath",
    "command module pilot's couch"
   ],
   [
-   72,
+   73,
    "package",
    "contains",
    "seven towels"
   ],
   [
-   72,
+   73,
    "medical kit",
    "contains",
    "three motion sickness injectors"
   ],
   [
-   72,
+   73,
    "medical kit",
    "contains",
    "three pain suppression injectors"
   ],
   [
-   72,
+   73,
    "medical kit",
    "contains",
    "two-ounce bottle first aid ointment"
   ],
   [
-   72,
+   73,
    "medical kit",
    "contains",
    "three nasal sprays"
   ],
   [
-   72,
+   73,
    "medical kit",
    "contains",
    "12 adhesive bandages"
   ],
   [
-   72,
+   73,
    "medical kit",
    "contains",
    "one oral thermometer"
   ],
   [
-   72,
+   73,
    "medical kit",
    "contains",
    "four spare crew biomedical harnesses"
   ],
   [
-   73,
+   74,
    "medical kit",
    "contains",
    "72 aspirin"
   ],
   [
-   73,
+   74,
    "medical kit",
    "contains",
    "60 antibiotic"
   ],
   [
-   73,
+   74,
    "survival kit",
    "stowed in",
    "two rucksacks"
   ],
   [
-   73,
+   74,
    "survival kit",
    "stowed in",
    "right-hand forward equipment bay"
   ],
   [
-   73,
+   74,
    "right-hand forward equipment bay",
    "above",
    "lunar module pilot"
   ],
   [
-   73,
+   74,
    "rucksack No. 1",
    "contains",
    "two combination survival lights"
   ],
   [
-   73,
+   74,
    "rucksack No. 1",
    "contains",
    "one desalter kit"
   ],
   [
-   73,
+   74,
    "rucksack No. 1",
    "contains",
    "one radio beacon"
   ],
   [
-   73,
+   74,
    "rucksack No. 1",
    "contains",
    "one knife in sheath"
   ],
   [
-   73,
+   74,
    "rucksack No. 1",
    "contains",
    "three water containers"
   ],
   [
-   74,
+   75,
    "crewmen of Apollo 11",
    "training per mission hour",
    "more than five hours"
   ],
   [
-   74,
+   75,
    "lunar-orbit mission",
    "duration",
    "eight-day"
   ],
   [
-   74,
+   75,
    "Apollo 11 crew training syllabus",
    "included hours of training",
    "More than 1,000 hours"
   ],
   [
-   74,
+   75,
    "Apollo 11 crewmen",
    "took part in checkouts at",
    "North American Rockwell plant"
   ],
   [
-   74,
+   75,
    "North American Rockwell plant",
    "located in",
    "Downey, Calif."
   ],
   [
-   74,
+   75,
    "Apollo 11 crewmen",
    "took part in checkouts at",
    "Grumman Aircraft Engineering Corp."
   ],
   [
-   74,
+   75,
    "Grumman Aircraft Engineering Corp.",
    "located in",
    "Bethpage, N.Y."
   ],
   [
-   74,
+   75,
    "Apollo 11 crewmen",
    "took part in prelaunch testing at",
    "NASA Kennedy Space Center"
   ],
   [
-   75,
+   76,
    "Apollo Guidance and Navigation system",
    "briefings held at",
    "Massachusetts Institute of Technology Instrumentation Laboratory"
   ],
   [
-   75,
+   76,
    "command module and lunar module simulators",
    "located at",
    "MSC"
   ],
   [
-   75,
+   76,
    "command module and lunar module simulators",
    "located at",
    "KSC"
   ],
   [
-   75,
+   76,
    "command module and lunar module simulators",
    "training hours per man",
    "More than 400 hours"
   ],
   [
-   75,
+   76,
    "closed-loop simulations",
    "conducted with",
    "flight controllers"
   ],
   [
-   75,
+   76,
    "flight controllers",
    "based in",
    "Mission Control Center"
   ],
   [
-   75,
+   76,
    "MSC Flight Acceleration Facility manned centrifuge",
    "used for",
    "Entry corridor deceleration profiles"
   ],
   [
-   76,
+   77,
    "Apollo 11 scientific experiments",
    "stowed in",
    "LM's scientific equipment bay"
   ],
   [
-   76,
+   77,
    "LM's scientific equipment bay",
    "located in",
    "descent stage"
   ],
   [
-   76,
+   77,
    "Apollo 11 scientific experiments",
    "deployed near",
    "touchdown point of the lunar module"
   ],
   [
-   76,
+   77,
    "Early Apollo Scientific Experiments Package (EASEP)",
    "carried only on",
    "Apollo 11"
   ],
   [
-   76,
+   77,
    "Apollo Lunar Surface Experiment Package (ALSEP)",
    "carried on",
    "subsequent Apollo lunar landing missions"
   ],
   [
-   76,
+   77,
    "Early Apollo Scientific Experiments Package (EASEP)",
    "consists of",
    "passive seismic experiments package (PSEP)"
   ],
   [
-   76,
+   77,
    "Early Apollo Scientific Experiments Package (EASEP)",
    "consists of",
    "laser ranging retro-reflector (LRRR)"
   ],
   [
-   78,
+   79,
    "seismic experiment package",
    "has subsystem",
    "structure/thermal subsystem"
   ],
   [
-   78,
+   79,
    "seismic experiment package",
    "has subsystem",
    "electrical power subsystem"
   ],
   [
-   78,
+   79,
    "seismic experiment package",
    "has subsystem",
    "data subsystem"
   ],
   [
-   78,
+   79,
    "seismic experiment package",
    "has subsystem",
    "passive seismic experiment subsystem"
   ],
   [
-   78,
+   79,
    "electrical power subsystem",
    "generates",
    "34 to 46 watts"
   ],
   [
-   78,
+   79,
    "electrical power subsystem",
    "powered by",
    "solar panel array"
   ],
   [
-   78,
+   79,
    "data subsystem",
    "receives uplink commands from",
    "MSFN"
   ],
   [
-   78,
+   79,
    "passive seismic experiment subsystem",
    "measures",
    "lunar seismic activity"
   ],
   [
-   78,
+   79,
    "laser ranging retro-reflector experiment",
    "is",
    "retro-reflector array"
   ],
   [
-   78,
+   79,
    "retro-reflector array",
    "aimed toward",
    "Earth"
   ],
   [
-   78,
+   79,
    "retro-reflector array",
    "built of",
    "cubes of fused silica"
   ],
   [
-   79,
+   80,
    "Laser ranging beams",
    "measure",
    "Earth-Moon distances"
   ],
   [
-   79,
+   80,
    "McDonald Observatory",
    "beams lasers to",
    "LRRR"
   ],
   [
-   79,
+   80,
    "McDonald Observatory",
    "located at",
    "Ft. Davis, Tex."
   ],
   [
-   79,
+   80,
    "Lick Observatory",
    "beams lasers to",
    "LRRR"
   ],
   [
-   79,
+   80,
    "Lick Observatory",
    "located at",
    "Mt. Hamilton, Calif."
   ],
   [
-   79,
+   80,
    "Catalina Station",
    "station of",
    "University of Arizona"
   ],
   [
-   79,
+   80,
    "Catalina Station",
    "beams lasers to",
    "LRRR"
   ],
   [
-   79,
+   80,
    "Dr. C. O. Alley",
    "affiliated with",
    "University of Maryland"
   ],
   [
-   79,
+   80,
    "Dr. C. O. Alley",
    "principal investigator for",
    "Laser Ranging Retro Reflector"
   ],
   [
-   79,
+   80,
    "Dr. Garry Latham",
    "affiliated with",
    "Lamont Geological Observatory"
   ],
   [
-   79,
+   80,
    "Dr. Garry Latham",
    "principal investigator for",
    "Passive Seismic Experiments Package"
   ],
   [
-   80,
+   81,
    "Apollo Lunar Radioisotopic Heater (ALRH)",
    "developed by",
    "Atomic Energy Commission"
   ],
   [
-   80,
+   81,
    "isotopic heater system",
    "built into",
    "passive seismometer experiment package"
   ],
   [
-   80,
+   81,
    "Apollo 11 astronauts",
    "will leave on",
    "Moon"
   ],
   [
-   80,
+   81,
    "isotopic heater system",
    "protects",
    "seismic recorder"
   ],
   [
-   80,
+   81,
    "Apollo Lunar Radioisotopic Heater (ALRH)",
    "fueled with",
    "plutonium 238"
   ],
   [
-   80,
+   81,
    "each of the two heaters",
    "fuel amount",
    "about 1.2 ounces"
   ],
   [
-   81,
+   82,
    "lunar night",
    "lasts",
    "340-hour"
   ],
   [
-   81,
+   82,
    "15-watt heaters",
    "keep warm",
    "seismometer"
   ],
   [
-   81,
+   82,
    "seismometer",
    "minimum temperature",
    "-65 degrees below zero F."
   ],
   [
-   81,
+   82,
    "heaters",
    "diameter and length",
    "three inches"
   ],
   [
-   81,
+   82,
    "heaters",
    "weigh each",
    "two pounds and two ounces"
   ],
   [
-   81,
+   82,
    "complete seismometer package",
    "weighs",
    "100 pounds"
   ],
   [
-   81,
+   82,
    "plutonium fuel",
    "encased in",
    "tantalum-tungsten alloy"
   ],
   [
-   81,
+   82,
    "plutonium fuel",
    "encased in",
    "platinum-rhodium alloy"
   ],
   [
-   81,
+   82,
    "plutonium fuel",
    "encased in",
    "titanium"
   ],
   [
-   81,
+   82,
    "plutonium fuel",
    "encased in",
    "fibrous carbon"
   ],
   [
-   81,
+   82,
    "plutonium fuel",
    "encased in",
    "graphite"
   ],
   [
-   81,
+   82,
    "outside layer",
    "made of",
    "stainless steel"
   ],
   [
-   81,
+   82,
    "Sandia Laboratories",
    "located at",
    "Albuquerque, New Mexico"
   ],
   [
-   81,
+   82,
    "Sandia Laboratories",
    "performed",
    "Extensive safety analyses and tests"
   ],
   [
-   82,
+   83,
    "NASA's John F. Kennedy Space Center",
    "performs launch of",
    "Apollo 11 space vehicle"
   ],
   [
-   82,
+   83,
    "government-industry team",
    "team size",
    "about 500"
   ],
   [
-   82,
+   83,
    "government-industry team",
    "conducts",
    "final countdown"
   ],
   [
-   82,
+   83,
    "Firing Room 1",
    "part of",
    "Launch Control Center (LCC)"
   ],
   [
-   82,
+   83,
    "government-industry team",
    "works from",
    "Firing Room 1"
   ],
   [
-   82,
+   83,
    "more than 5,000 persons",
    "back up",
    "firing room team"
   ],
   [
-   82,
+   83,
    "more than 5,000 persons",
    "involved in launch operations at",
    "KSC"
   ],
   [
-   82,
+   83,
    "lunar module",
    "flight hardware of",
    "Apollo 11"
   ],
   [
-   82,
+   83,
    "lunar module",
    "first Apollo 11 flight hardware at",
    "KSC"
   ],
   [
-   83,
+   84,
    "LM",
    "moved into",
    "altitude chamber"
   ],
   [
-   83,
+   84,
    "altitude chamber",
    "located in",
    "Manned Spacecraft Operations Building"
   ],
   [
-   83,
+   84,
    "LM",
    "initially inspected in",
    "January"
   ],
   [
-   83,
+   84,
    "altitude chamber",
    "simulated altitudes above",
    "200,000 feet"
   ],
   [
-   83,
+   84,
    "assembled spacecraft",
    "moved to VAB on",
    "April 14"
   ],
   [
-   83,
+   84,
    "assembled spacecraft",
    "mated in VAB to",
    "launch vehicle"
   ],
   [
-   84,
+   85,
    "Pad A",
    "destination of move from",
    "VAB"
   ],
   [
-   84,
+   85,
    "Pad A",
    "destination of move on",
    "May 21"
   ],
   [
-   84,
+   85,
    "Apollo 10",
    "enroute to",
    "Moon"
   ],
   [
-   84,
+   85,
    "Apollo 11",
    "fifth launch at",
    "Pad A"
   ],
   [
-   84,
+   85,
    "Pad A",
    "part of",
    "Complex 39"
   ],
   [
-   84,
+   85,
    "Saturn V",
    "first two unmanned launches at",
    "Pad A"
   ],
   [
-   84,
+   85,
    "Apollo 8",
    "launched from",
    "Pad A"
   ],
   [
-   84,
+   85,
    "Apollo 10",
    "only launch to date from",
    "Pad B"
   ],
   [
-   85,
+   86,
    "RP-1",
    "fuel of",
    "launch vehicle first stage"
   ],
   [
-   85,
+   86,
    "hypergolic fuels",
    "loaded aboard",
    "space vehicle"
   ],
   [
-   85,
+   86,
    "countdown demonstration test",
    "final major test of",
    "space vehicle"
   ],
   [
-   85,
+   86,
    "CDDT",
    "conducted for",
    "Apollo 11"
   ],
   [
-   85,
+   86,
    "CDDT",
    "wet portion ran down to",
    "T-8.9 seconds"
   ],
   [
-   85,
+   86,
    "astronaut crew",
    "did not participate in",
    "wet CDDT"
   ],
   [
-   86,
+   87,
    "Launch Complex 39",
    "located at",
    "Kennedy Space Center"
   ],
   [
-   86,
+   87,
    "Launch Complex 39",
    "built specifically for",
    "Apollo Saturn V"
   ],
   [
-   86,
+   87,
    "Apollo Saturn V",
    "will carry astronauts to",
    "Moon"
   ],
   [
-   86,
-   "Vehicle Assembly Building",
-   "heart of",
-   "Launch Complex 39"
-  ],
-  [
-   86,
-   "space vehicle",
-   "assembled and tested in",
-   "Vehicle Assembly Building"
-  ],
-  [
-   87,
+   88,
    "space vehicle",
    "height",
    "363-foot-tall"
   ],
   [
-   87,
+   88,
    "VAB",
    "contains space of",
    "129,482,000 cubic feet"
   ],
   [
-   87,
+   88,
    "VAB",
    "has length of",
    "716 feet"
   ],
   [
-   87,
+   88,
    "VAB",
    "has width of",
    "518 feet"
   ],
   [
-   87,
+   88,
    "VAB",
    "covers floor space of",
    "343,500 square feet"
   ],
   [
-   87,
+   88,
    "VAB",
    "foundation rests on",
    "4,225 steel pilings"
   ],
   [
-   87,
+   88,
    "4,225 steel pilings",
    "each has diameter of",
    "16 inches"
   ],
   [
-   87,
+   88,
    "4,225 steel pilings",
    "driven to bedrock from",
    "150 to 170 feet"
   ],
   [
-   87,
+   88,
    "4,225 steel pilings",
    "end-to-end length",
    "123 miles"
   ],
   [
-   87,
+   89,
    "high bay area",
    "has height of",
    "525 feet"
   ],
   [
-   87,
+   89,
    "low bay area",
    "has height of",
    "210 feet"
   ],
   [
-   87,
+   89,
    "transfer aisle",
    "services",
    "high bay area"
   ],
   [
-   87,
+   89,
    "transfer aisle",
    "services",
    "low bay area"
   ],
   [
-   88,
+   89,
    "low bay work area",
    "has width of",
    "approximately 442 feet"
   ],
   [
-   88,
+   89,
    "low bay work area",
    "has length of",
    "274 feet"
   ],
   [
-   88,
+   89,
    "low bay work area",
    "contains",
    "eight stage-preparation and checkout cells"
   ],
   [
-   88,
+   89,
    "eight stage-preparation and checkout cells",
    "simulate interface with",
    "instrument unit"
   ],
   [
-   88,
+   89,
    "instrument unit",
    "part of",
    "Saturn V launch vehicle"
   ],
   [
-   88,
+   89,
    "Apollo 11 launch vehicle upper stages",
    "arrived at",
    "Kennedy Space Center"
   ],
   [
-   88,
+   89,
    "Apollo 11 launch vehicle upper stages",
    "moved to",
    "low bay of the VAB"
   ],
   [
-   88,
-   "second and third stages",
-   "tested in",
-   "low bay of the VAB"
-  ],
-  [
-   88,
+   90,
    "second and third stages",
    "mated with",
    "S-IC first stage"
   ],
   [
-   88,
+   90,
    "S-IC first stage",
    "atop",
    "Mobile Launcher"
   ],
   [
-   88,
+   90,
    "Mobile Launcher",
    "located in",
    "high bay area"
   ],
   [
-   89,
+   90,
    "high bay",
    "assembles and checks out",
    "launch vehicle"
   ],
   [
-   89,
+   90,
    "high bay",
    "assembles and checks out",
    "spacecraft"
   ],
   [
-   89,
+   90,
    "high bay",
    "contains",
    "four separate bays"
   ],
   [
-   89,
+   90,
    "four separate bays",
    "number equipped",
    "three bays"
   ],
   [
-   89,
+   90,
    "four separate bays",
    "includes reserved bay",
    "the fourth"
   ],
   [
-   89,
+   90,
    "Work platforms",
    "located in",
    "high bays"
   ],
   [
-   89,
+   90,
    "high bay",
    "has",
    "five platforms"
   ],
   [
-   89,
+   90,
    "Work platforms",
    "as high as",
    "three-story buildings"
   ],
   [
-   89,
-   "five platforms",
-   "each consists of",
-   "two bi-parting sections"
-  ],
-  [
-   89,
+   91,
    "two bi-parting sections",
    "provide access of",
    "360-degree"
   ],
   [
-   90,
+   91,
    "air conditioning system",
    "has capacity of",
    "10,000-ton"
   ],
   [
-   90,
+   91,
    "air conditioning system",
    "sufficient to cool",
    "about 3,000 homes"
   ],
   [
-   90,
+   91,
    "office, laboratory, and workshop complex",
    "located in",
    "low bay area of the VAB"
   ],
   [
-   90,
+   91,
    "VAB",
    "has",
    "141 lifting devices"
   ],
   [
-   90,
+   91,
    "141 lifting devices",
    "includes",
    "two 250-ton high-lift bridge cranes"
   ],
   [
-   90,
+   92,
    "mobile launchers",
    "carried by",
    "transporter vehicles"
   ],
   [
-   90,
+   92,
    "mobile launchers",
    "move through",
    "four doors"
   ],
   [
-   90,
+   92,
    "four doors",
    "located in",
    "high bay area"
   ],
   [
-   90,
+   92,
    "four doors",
    "width at base",
    "152 feet"
   ],
   [
-   90,
+   92,
    "four doors",
    "height at base section",
    "114 feet"
   ],
   [
-   90,
+   92,
    "four doors",
    "narrows to",
    "76 feet"
   ],
   [
-   91,
+   92,
    "Total door height",
    "is",
    "456 feet"
   ],
   [
-   91,
+   92,
    "Launch Control Center (LCC)",
    "adjacent to",
    "VAB"
   ],
   [
-   91,
+   92,
    "mobile launcher",
    "launch base and umbilical tower for",
    "space vehicle"
   ],
   [
-   91,
+   92,
    "Complex 39",
    "uses",
    "Three mobile launchers"
   ],
   [
-   91,
+   93,
    "launcher base",
    "height",
    "25 feet"
   ],
   [
-   91,
+   93,
    "launcher base",
    "length",
    "160 feet"
   ],
   [
-   91,
+   93,
    "launcher base",
    "width",
    "135 feet"
   ],
   [
-   91,
+   93,
    "launcher base",
    "positioned on",
    "six steel pedestals"
   ],
   [
-   91,
+   93,
    "six steel pedestals",
    "height",
    "22 feet"
   ],
   [
-   92,
+   93,
    "four extendable columns",
    "stiffen",
    "mobile launcher"
   ],
   [
-   92,
+   93,
    "umbilical tower",
    "extends above launch platform",
    "398 feet"
   ],
   [
-   92,
+   93,
    "umbilical tower",
    "mounted on",
    "launcher base"
   ],
   [
-   92,
+   94,
    "hammerhead crane",
    "at top of",
    "umbilical tower"
   ],
   [
-   92,
+   94,
    "hammerhead crane",
    "hook height",
    "376 feet"
   ],
   [
-   92,
+   94,
    "hammerhead crane",
    "traverse radius",
    "85 feet"
   ],
   [
-   92,
+   94,
    "12-million-pound mobile launcher",
    "height on pedestals",
    "445 feet"
   ],
   [
-   92,
+   94,
    "12-million-pound mobile launcher",
    "weight",
    "12-million-pound"
   ],
   [
-   92,
+   94,
    "The base",
    "covers",
    "half an acre"
   ],
   [
-   92,
+   94,
    "The base",
    "built of",
    "25-foot steel girders"
   ],
   [
-   93,
+   94,
    "umbilical tower",
    "has",
    "nine hydraulically-operated service arms"
   ],
   [
-   93,
+   94,
    "service arms",
    "support lines for",
    "vehicle umbilical systems"
   ],
   [
-   93,
+   94,
    "service arms",
    "provide spacecraft access for",
    "astronaut crew"
   ],
   [
-   93,
+   95,
    "Apollo spacecraft access arm",
    "partially retracted at",
    "T-43 minutes"
   ],
   [
-   93,
+   95,
    "A third service arm",
    "released at",
    "T-30 seconds"
   ],
   [
-   93,
+   95,
    "a fourth",
    "released at about",
    "T-16.5 seconds"
   ],
   [
-   93,
+   95,
    "remaining five arms",
    "swing back after",
    "T-0"
   ],
   [
-   94,
+   95,
    "transporter",
    "has",
    "leveling system"
   ],
   [
-   94,
+   95,
    "leveling system",
    "keeps vertical within",
    "plus-or-minus 10 minutes of arc"
   ],
   [
-   94,
+   96,
    "transporter",
    "overall height",
    "20 feet"
   ],
   [
-   94,
+   96,
    "mobile launcher",
    "mounted for transport on",
    "top deck"
   ],
   [
-   94,
+   96,
    "deck",
    "size",
    "90 by 90 feet"
   ],
   [
-   94,
+   96,
    "transporter",
    "moves on",
    "roadway"
   ],
   [
-   94,
+   96,
    "roadway",
    "width",
    "131 feet"
   ],
   [
-   94,
+   96,
    "roadway",
    "divided by",
    "median strip"
   ],
   [
-   94,
+   96,
    "roadway",
    "designed for combined weight",
    "about 18 million pounds"
   ],
   [
-   95,
+   96,
    "river rock",
    "depth on",
    "curves"
   ],
   [
-   95,
+   96,
    "river rock",
    "depth on",
    "straightway"
   ],
   [
-   95,
+   96,
    "river rock",
    "depth on curves",
    "eight inches"
   ],
   [
-   95,
+   96,
    "river rock",
    "depth on straightway",
    "six inches"
   ],
   [
-   95,
+   97,
    "mobile service structure",
    "height",
    "402-foot"
   ],
   [
-   95,
+   97,
    "mobile service structure",
    "weight",
    "9.8-million-pound"
   ],
   [
-   95,
+   97,
    "mobile service structure",
    "services",
    "Apollo launch vehicle"
   ],
   [
-   95,
+   97,
    "mobile service structure",
    "provides access to",
    "Saturn launch vehicle"
   ],
   [
-   95,
+   97,
    "mobile service structure",
    "provides access to",
    "Apollo spacecraft"
   ],
   [
-   95,
+   97,
    "transporter",
    "deposits",
    "mobile launcher"
   ],
   [
-   95,
+   97,
    "transporter",
    "returns to",
    "parking area"
   ],
   [
-   95,
+   97,
    "parking area",
    "distance from pad A",
    "about 7,000 feet"
   ],
   [
-   96,
+   97,
    "mobile service structure",
    "moved to",
    "launch pad"
   ],
   [
-   96,
+   98,
    "mobile service structure",
    "secured to",
    "four mount mechanisms"
   ],
   [
-   96,
+   98,
    "mobile service structure",
    "removed at",
    "about T-11 hours"
   ],
   [
-   96,
+   98,
    "mobile service structure",
    "returned to",
    "parking area"
   ],
   [
-   96,
+   98,
    "water deluge system",
    "provides",
    "a million gallons"
   ],
   [
-   96,
+   98,
    "water deluge system",
    "used during launch of",
    "Apollo 11"
   ],
   [
-   96,
+   98,
    "spray system",
    "cools",
    "service arms"
   ],
   [
-   96,
+   98,
    "five Saturn F-1 engines",
    "heat affects",
    "service arms"
   ],
   [
-   97,
+   98,
    "29 water nozzles",
    "located on deck of",
    "mobile launcher"
   ],
   [
-   97,
+   99,
    "deck deluge",
    "initial duration",
    "30 seconds"
   ],
   [
-   97,
+   99,
    "deck deluge",
    "initial flow rate",
    "50,000 gallons-per-minute"
   ],
   [
-   97,
+   99,
    "deck deluge",
    "reduced flow rate",
    "20,000 gallons-per-minute"
   ],
   [
-   97,
+   99,
    "flame trench",
    "width",
    "58 feet"
   ],
   [
-   97,
+   99,
    "flame trench",
    "base height above sea level",
    "approximately six feet"
   ],
   [
-   97,
+   99,
    "trench and deflector",
    "height",
    "approximately 42 feet"
   ],
   [
-   98,
+   100,
    "Mission Control Center",
    "located at",
    "Manned Spacecraft Center"
   ],
   [
-   98,
+   100,
    "Manned Spacecraft Center",
    "located in",
    "Houston"
   ],
   [
-   98,
+   100,
    "Mission Control Center",
    "focal point for",
    "Apollo flight control activities"
   ],
   [
-   98,
+   100,
    "center",
    "receives data from",
    "Manned Space Flight Network"
   ],
   [
-   98,
+   100,
    "center",
    "processes data through",
    "Mission Control Center Real-Time Computer Complex"
   ],
   [
-   98,
+   100,
    "center",
    "displays data in",
    "Mission Operations Control Room"
   ],
   [
-   98,
+   100,
    "center",
    "displays data in",
    "staff support rooms"
   ],
   [
-   98,
+   100,
    "85-foot antennas",
    "located near",
    "Madrid, Spain"
   ],
   [
-   98,
+   100,
    "85-foot antennas",
    "located near",
    "Goldstone, Calif."
   ],
   [
-   98,
+   100,
    "85-foot antennas",
    "located near",
    "Canberra, Australia"
   ],
   [
-   98,
+   100,
    "85-foot antennas",
    "spaced apart by",
    "about 120 degrees"
   ],
   [
-   98,
+   100,
    "large antennas",
    "keep in view",
    "Moon"
   ],
   [
-   99,
+   101,
    "NASA Communications Network",
    "transmits data to",
    "Houston"
   ],
   [
-   99,
+   101,
    "85-foot antennas",
    "receive television from",
    "spacecraft"
   ],
   [
-   100,
+   102,
    "210-foot diameter antennas",
    "located in",
    "California"
   ],
   [
-   100,
+   102,
    "210-foot diameter antennas",
    "located in",
    "Australia"
   ],
   [
-   100,
+   102,
    "210-foot diameter antennas",
    "augment television coverage of",
    "Apollo 11"
   ],
   [
-   100,
+   102,
    "Goddard Space Flight Center",
    "located in",
    "Greenbelt, Md."
   ],
   [
-   100,
+   102,
    "primary switching center",
    "is at",
    "Goddard Space Flight Center"
   ],
   [
-   101,
+   103,
    "USNS Vanguard",
    "station of",
    "Manned Space Flight Network"
   ],
   [
-   101,
+   103,
    "Redstone",
    "station of",
    "Manned Space Flight Network"
   ],
   [
-   101,
+   103,
    "Mercury",
    "station of",
    "Manned Space Flight Network"
   ],
   [
-   101,
+   103,
    "Huntsville",
    "station of",
    "Manned Space Flight Network"
   ],
   [
-   101,
+   103,
    "Vanguard",
    "stationed southeast of",
    "Bermuda"
   ],
   [
-   101,
+   103,
    "Vanguard",
    "stationed about",
    "1,000 miles"
   ],
   [
-   101,
+   103,
    "Vanguard",
    "part of",
    "Atlantic recovery fleet"
   ],
   [
-   101,
+   103,
    "Vanguard",
    "bridges gap during",
    "Earth orbit insertion"
   ],
   [
-   102,
+   104,
    "CM tunnel",
    "part of",
    "CM"
   ],
   [
-   102,
+   104,
    "LM",
    "docks with",
    "CM"
   ],
   [
-   103,
+   105,
    "oxygen",
    "flow rate in CM",
    "0.8 lbs/hr"
   ],
   [
-   103,
+   105,
    "flotation collar",
    "attached to",
    "command module"
   ],
   [
-   103,
+   105,
    "swimmer",
    "wears",
    "biological isolation garment (BIG)"
   ],
   [
-   103,
+   105,
    "swimmer",
    "opens",
    "spacecraft hatch"
   ],
   [
-   103,
+   105,
    "swimmer",
    "passes into spacecraft",
    "three BIGs"
   ],
   [
-   103,
+   105,
    "crew",
    "dons",
    "BIGs"
   ],
   [
-   103,
+   105,
    "crew",
    "egresses into",
    "life raft"
   ],
   [
-   103,
+   105,
    "life raft",
    "contains",
    "decontaminant solution"
   ],
   [
-   104,
+   106,
    "crew",
    "dons BIGs in under",
    "5 minutes"
   ],
   [
-   104,
+   106,
    "suit",
    "fabricated of",
    "light weight cloth fabric"
   ],
   [
-   104,
+   106,
    "suit",
    "serves as",
    "biological barrier"
   ],
   [
-   104,
+   106,
    "face mask",
    "built into",
    "hood area"
   ],
   [
-   104,
+   106,
    "face mask",
    "has",
    "plastic visor"
   ],
   [
-   104,
+   106,
    "face mask",
    "has",
    "air inlet flapper valve"
   ],
   [
-   104,
+   106,
    "face mask",
    "has",
    "air outlet biological filter"
   ],
   [
-   104,
+   106,
    "Mobile Quarantine Facility",
    "houses",
    "six people"
   ],
   [
-   104,
+   106,
    "Mobile Quarantine Facility",
    "houses occupants up to",
    "10 days"
   ],
   [
-   104,
+   106,
    "Mobile Quarantine Facility",
    "includes",
    "lounge area"
   ],
   [
-   104,
+   106,
    "Mobile Quarantine Facility",
    "includes",
    "galley"
   ],
   [
-   104,
+   106,
    "Mobile Quarantine Facility",
    "includes",
    "sleep/bath area"
   ],
   [
-   104,
+   106,
    "Specially packaged and controlled meals",
    "prepared in",
    "micro-wave oven"
   ],
   [
-   105,
+   107,
    "Manned Spacecraft Center Lunar Receiving Laboratory",
    "quarantines and tests",
    "lunar samples"
   ],
   [
-   105,
+   107,
    "Manned Spacecraft Center Lunar Receiving Laboratory",
    "quarantines and tests",
    "spacecraft"
   ],
   [
-   105,
+   107,
    "Manned Spacecraft Center Lunar Receiving Laboratory",
    "quarantines and tests",
    "flight crews"
   ],
   [
-   105,
+   107,
    "36 scientists and scientific groups",
    "represent",
    "20 institutions"
   ],
   [
-   105,
+   107,
    "20 institutions",
    "located in",
    "Australia"
   ],
   [
-   105,
+   107,
    "20 institutions",
    "located in",
    "Canada"
   ],
   [
-   105,
+   107,
    "20 institutions",
    "located in",
    "Federal Republic of Germany"
   ],
   [
-   105,
+   107,
    "20 institutions",
    "located in",
    "Japan"
   ],
   [
-   105,
+   107,
    "20 institutions",
    "located in",
    "United Kingdom"
   ],
   [
-   105,
+   107,
    "Lunar sample return containers",
    "first brought to",
    "vacuum laboratory"
   ],
   [
-   105,
+   107,
    "Lunar sample return containers",
    "opened in",
    "ultra-clean vacuum system"
   ],
   [
-   105,
+   107,
    "36 scientists and scientific groups",
    "selected in",
    "open world-wide competition"
   ],
   [
-   106,
+   108,
    "radiation counting lab",
    "located below",
    "LRL"
   ],
   [
-   106,
+   108,
    "radiation counting lab",
    "depth below ground floor",
    "50 feet"
   ],
   [
-   106,
+   108,
    "radiation counting lab",
    "assays",
    "lunar samples"
   ],
   [
-   106,
+   108,
    "radiation counting lab",
    "uses",
    "gamma ray spectrometry techniques"
   ],
   [
-   106,
+   108,
    "lunar sample",
    "quarantined for",
    "50 to 80 days"
   ],
   [
-   106,
+   108,
    "LRL",
    "has",
    "vacuum system"
   ],
   [
-   106,
+   108,
    "vacuum chamber",
    "operates at pressure",
    "10^-7 torr"
   ],
   [
-   106,
+   108,
    "LRL",
    "covers",
    "83,000 square feet"
   ],
   [
-   106,
+   108,
    "Germ-free mice",
    "exposed to",
    "lunar material"
   ],
   [
-   106,
+   108,
    "Germ-free mice",
    "observed for",
    "21 days"
@@ -4803,17 +4779,18 @@
  ],
  "runs": [
   {
-   "at": 1798693022,
+   "at": 1798914719,
    "settings": {
     "words": true,
     "meaning": true,
     "graph": false,
     "graph_steps": 2,
+    "outline": false,
     "rerank": true,
     "compare": 20,
     "second_look": true,
     "limit": null,
-    "format": 1,
+    "format": 2,
     "weak_below": 0.65,
     "look_further": 30,
     "read": 3,
@@ -4823,467 +4800,468 @@
     {
      "question": "What words are written on the marker the astronauts will leave behind?",
      "expected": "WE CAME IN PEACE FOR ALL MANKIND",
-     "best": "HERE MEN FROM THE PLANET EARTH FIRST SET FOOT UPON THE MOON JULY 1969 A.D",
-     "score": 0.44,
+     "best": "Approach",
+     "score": 0.032,
      "document": "Apollo 11 press kit.md",
      "outcome": "not_answered",
-     "ms": 3909.4
+     "ms": 4710.0
     },
     {
      "question": "Which president originally set the target of getting people to the lunar surface before the 1960s ended?",
      "expected": "President Kennedy",
      "best": "President Kennedy",
-     "score": 0.869,
+     "score": 0.643,
      "document": "Apollo 11 press kit.md",
      "outcome": "right",
-     "ms": 3836.3
+     "ms": 5183.0
     },
     {
      "question": "How was the third rocket stage going to be kept from hitting the Moon?",
      "expected": "vented through the engine bell",
      "best": "\"slingshot\" trajectory",
-     "score": 0.708,
+     "score": 0.508,
      "document": "Apollo 11 press kit.md",
      "outcome": "wrong",
-     "ms": 3947.7
+     "ms": 5292.3
     },
     {
      "question": "Why does the ship turn slowly like it's on a grill while heading out?",
      "expected": "to stabilize spacecraft thermal response to the continuous solar exposure",
      "best": "to stabilize thermal response to solar heating",
-     "score": 0.453,
+     "score": 0.286,
      "document": "Apollo 11 press kit.md",
      "outcome": "not_answered",
-     "ms": 3594.9
+     "ms": 4590.6
     },
     {
      "question": "From which ground station does the crew get permission to fire the engine that sends them away from Earth?",
      "expected": "Carnarvon, Australia",
      "best": "Carnarvon, Australia, Manned Space Flight Network station",
-     "score": 0.864,
+     "score": 0.719,
      "document": "Apollo 11 press kit.md",
      "outcome": "right",
-     "ms": 3973.4
+     "ms": 5188.1
     },
     {
      "question": "How long are the two moonwalkers expected to stay on the surface altogether?",
      "expected": "about 22 hours",
      "best": "22 hours",
-     "score": 0.578,
+     "score": 0.47,
      "document": "Apollo 11 press kit.md",
-     "outcome": "right",
-     "ms": 4794.3
+     "outcome": "not_answered",
+     "ms": 5330.8
     },
     {
      "question": "Who is the Swiss-based researcher in charge of the experiment that traps particles streaming from the Sun?",
      "expected": "Dr. Johannes Geiss",
      "best": "Dr. Johannes Geiss",
-     "score": 0.559,
+     "score": 0.616,
      "document": "Apollo 11 press kit.md",
      "outcome": "right",
-     "ms": 4613.7
+     "ms": 5178.0
     },
     {
      "question": "How much rock and soil might the crew bring home?",
      "expected": "as much as 130 pounds",
      "best": "130 pounds",
-     "score": 0.419,
+     "score": 0.576,
      "document": "Apollo 11 press kit.md",
-     "outcome": "not_answered",
-     "ms": 3976.4
+     "outcome": "right",
+     "ms": 4686.2
     },
     {
      "question": "Which navy vessel is assigned to pick up the astronauts after they come down in the ocean?",
      "expected": "USS Hornet",
-     "best": "the Hornet",
-     "score": 0.695,
+     "best": "USS New",
+     "score": 0.19,
      "document": "Apollo 11 press kit.md",
-     "outcome": "right",
-     "ms": 3697.4
+     "outcome": "not_answered",
+     "ms": 5614.7
     },
     {
      "question": "How long will the returning crew be kept isolated from everyone else?",
      "expected": "21 days quarantine",
-     "best": "21 days",
-     "score": 0.465,
+     "best": "2 hours and 40 minutes",
+     "score": 0.578,
      "document": "Apollo 11 press kit.md",
-     "outcome": "not_answered",
-     "ms": 3781.7
+     "outcome": "wrong",
+     "ms": 4982.0
     },
     {
      "question": "Which company made the camera that broadcasts the first steps?",
      "expected": "Westinghouse Electric Corp.",
      "best": "Apollo",
-     "score": 0.662,
+     "score": 0.585,
      "document": "Apollo 11 press kit.md",
      "outcome": "wrong",
-     "ms": 3677.8
+     "ms": 4849.7
     },
     {
      "question": "What is the tiniest thing the close-up stereo camera can pick out?",
      "expected": "40 microns",
      "best": "one-half actual size",
-     "score": 0.352,
+     "score": 0.344,
      "document": "Apollo 11 press kit.md",
      "outcome": "not_answered",
-     "ms": 3853.8
+     "ms": 5186.5
     },
     {
      "question": "What do researchers think caused all those holes on the lunar surface?",
      "expected": "the impact of meteorites",
      "best": "the impact of meteorites",
-     "score": 0.885,
+     "score": 0.282,
      "document": "Apollo 11 press kit.md",
-     "outcome": "right",
-     "ms": 4115.9
+     "outcome": "not_answered",
+     "ms": 5183.9
     },
     {
      "question": "How many possible places to touch down were looked at to begin with?",
      "expected": "Thirty sites",
      "best": "Thirty",
-     "score": 0.854,
+     "score": 0.309,
      "document": "Apollo 11 press kit.md",
-     "outcome": "right",
-     "ms": 4886.7
+     "outcome": "not_answered",
+     "ms": 5073.7
     },
     {
      "question": "What sort of material covers the outside of the capsule and burns away to protect it?",
      "expected": "phenolic epoxy resin",
      "best": "stainless steel",
-     "score": 0.105,
+     "score": 0.18,
      "document": "Apollo 11 press kit.md",
      "outcome": "not_answered",
-     "ms": 4978.0
+     "ms": 6058.9
     },
     {
      "question": "Is the part of the lander that goes down to the Moon able to fly back through Earth's air?",
      "expected": "incapable of reentering the atmosphere",
-     "best": "incapable",
-     "score": 0.359,
+     "best": "Launch abort landing areas",
+     "score": 0.654,
      "document": "Apollo 11 press kit.md",
-     "outcome": "not_answered",
-     "ms": 3951.0
+     "outcome": "wrong",
+     "ms": 5196.2
     },
     {
      "question": "Which canal did one of the rocket's sections travel through on its way to be tested?",
      "expected": "Panama Canal",
      "best": "Panama Canal",
-     "score": 0.925,
+     "score": 0.744,
      "document": "Apollo 11 press kit.md",
      "outcome": "right",
-     "ms": 4016.7
+     "ms": 5526.7
     },
     {
      "question": "What are the clothes worn under the moonwalking suit to keep the astronaut from overheating made of?",
      "expected": "knitted nylon-spandex",
      "best": "knitted nylon-spandex",
-     "score": 0.071,
+     "score": 0.185,
      "document": "Apollo 11 press kit.md",
      "outcome": "not_answered",
-     "ms": 4400.3
+     "ms": 6140.9
     },
     {
      "question": "How long do you have to knead a pouch of dried food after adding water?",
      "expected": "about three minutes",
      "best": "three minutes",
-     "score": 0.213,
+     "score": 0.439,
      "document": "Apollo 11 press kit.md",
      "outcome": "not_answered",
-     "ms": 4238.5
+     "ms": 5621.3
     },
     {
      "question": "How many aspirin tablets are packed in the main first aid supplies?",
      "expected": "72 aspirin",
      "best": "72",
-     "score": 0.896,
+     "score": 0.75,
      "document": "Apollo 11 press kit.md",
      "outcome": "right",
-     "ms": 4209.5
+     "ms": 5758.3
     },
     {
      "question": "Roughly how much time did each astronaut put into practising in mock cockpits?",
      "expected": "More than 400 hours",
-     "best": "T-43 minutes",
-     "score": 0.039,
+     "best": "2 hours and 40 minutes",
+     "score": 0.114,
      "document": "Apollo 11 press kit.md",
      "outcome": "not_answered",
-     "ms": 4072.5
+     "ms": 5067.2
     },
     {
      "question": "What fuel keeps the quake detector warm through the freezing night?",
      "expected": "plutonium 238",
      "best": "plutonium",
-     "score": 0.202,
+     "score": 0.294,
      "document": "Apollo 11 press kit.md",
      "outcome": "not_answered",
-     "ms": 4599.7
+     "ms": 6112.3
     },
     {
      "question": "How deep down do the supports under the giant assembly hangar go?",
      "expected": "150 to 170 feet",
-     "best": "42 inches",
-     "score": 0.191,
+     "best": "150 to 170 feet",
+     "score": 0.276,
      "document": "Apollo 11 press kit.md",
      "outcome": "not_answered",
-     "ms": 3837.1
+     "ms": 5251.0
     },
     {
      "question": "Which three cities or places host the big dish antennas that follow the flight?",
      "expected": "Madrid, Spain; Goldstone, Calif.; and Canberra, Australia",
      "best": "Madrid, Spain; Goldstone, Calif.; and Canberra, Australia",
-     "score": 0.629,
+     "score": 0.645,
      "document": "Apollo 11 press kit.md",
      "outcome": "right",
-     "ms": 3769.8
+     "ms": 5361.6
     },
     {
      "question": "¿Cuánto pesa la cámara de televisión que filmará en la superficie lunar?",
      "expected": "7.25 pounds",
      "best": "7.25 pounds",
-     "score": 0.983,
+     "score": 0.849,
      "document": "Apollo 11 press kit.md",
      "outcome": "right",
-     "ms": 2221.7
+     "ms": 3100.2
     },
     {
      "question": "Les scientifiques sont-ils d'accord sur l'origine de la Lune ?",
      "expected": "There is still no agreement among scientists",
      "best": "no agreement",
-     "score": 0.483,
+     "score": 0.584,
      "document": "Apollo 11 press kit.md",
-     "outcome": "not_answered",
-     "ms": 2616.0
+     "outcome": "wrong",
+     "ms": 3379.2
     },
     {
      "question": "Wie hoch ist die gesamte Mondfähre?",
      "expected": "22 feet 11 inches",
      "best": "20 feet",
-     "score": 0.271,
+     "score": 0.545,
      "document": "Apollo 11 press kit.md",
-     "outcome": "not_answered",
-     "ms": 2197.8
+     "outcome": "wrong",
+     "ms": 3280.8
     },
     {
      "question": "Quantos motores de foguete tem o Saturn V no total?",
      "expected": "41 rocket engines",
-     "best": "330",
-     "score": 0.141,
+     "best": "41",
+     "score": 0.25,
      "document": "Apollo 11 press kit.md",
      "outcome": "not_answered",
-     "ms": 2365.2
+     "ms": 3010.0
     },
     {
      "question": "アポロ11号の打ち上げは現地の何時に予定されていますか？",
      "expected": "9:32 a.m. EDT",
-     "best": "9:32 a.m. EDT July 16",
-     "score": 0.656,
+     "best": "9:32 a.m. EDT",
+     "score": 0.553,
      "document": "Apollo 11 press kit.md",
-     "outcome": "wrong",
-     "ms": 2524.4
+     "outcome": "right",
+     "ms": 3304.2
     },
     {
      "question": "Сколько ватт вырабатывает солнечная батарея сейсмического прибора, оставляемого на Луне?",
      "expected": "34 to 46 watts",
      "best": "15-",
-     "score": 0.531,
+     "score": 0.538,
      "document": "Apollo 11 press kit.md",
      "outcome": "wrong",
-     "ms": 3252.7
+     "ms": 4520.3
     },
     {
      "question": "火焰导流槽有多宽？",
      "expected": "58 feet wide",
      "best": "58 feet wide",
-     "score": 0.68,
+     "score": 0.721,
      "document": "Apollo 11 press kit.md",
      "outcome": "right",
-     "ms": 3264.2
+     "ms": 4510.2
     },
     {
      "question": "كم عدد المحطات أو السفن التي تحمل أجهزة القياس وتدعم المهمة في البحر؟",
      "expected": "four Apollo instrumentation ships",
      "best": "four",
-     "score": 0.319,
+     "score": 0.473,
      "document": "Apollo 11 press kit.md",
      "outcome": "not_answered",
-     "ms": 2512.8
+     "ms": 3365.5
     },
     {
      "question": "चाँद से लाए गए नमूनों को कितने दिनों तक अलग रखा जाएगा?",
      "expected": "50 to 80 days",
-     "best": "21",
-     "score": 0.233,
+     "best": "50 to 80 days",
+     "score": 0.288,
      "document": "Apollo 11 press kit.md",
      "outcome": "not_answered",
-     "ms": 3840.7
+     "ms": 5079.0
     },
     {
      "question": "Berapa banyak air yang disediakan sistem penyiram untuk mendinginkan landasan saat peluncuran?",
      "expected": "a million gallons",
      "best": "million gallons",
-     "score": 0.717,
+     "score": 0.711,
      "document": "Apollo 11 press kit.md",
      "outcome": "right",
-     "ms": 2358.9
+     "ms": 3092.6
     },
     {
      "question": "How much money did the Apollo 11 mission cost?",
      "expected": null,
-     "best": "22-",
-     "score": 0.04,
+     "best": "20,500",
+     "score": 0.066,
      "document": "Apollo 11 press kit.md",
      "outcome": "refused",
-     "ms": 3495.8
+     "ms": 4680.1
     },
     {
      "question": "What will Armstrong say as he takes his first step onto the Moon?",
      "expected": null,
      "best": "message symbolizes the nature of the journey",
-     "score": 0.706,
+     "score": 0.384,
      "document": "Apollo 11 press kit.md",
-     "outcome": "wrong",
-     "ms": 2537.8
+     "outcome": "refused",
+     "ms": 2888.8
     },
     {
      "question": "What call sign or nickname has the crew given the lunar module?",
      "expected": null,
      "best": "Lunar Module Pilot",
-     "score": 0.272,
+     "score": 0.13,
      "document": "Apollo 11 press kit.md",
      "outcome": "refused",
-     "ms": 3785.5
+     "ms": 5087.8
     },
     {
      "question": "In which town was Michael Collins born?",
      "expected": null,
      "best": "Huntington Beach",
-     "score": 0.091,
+     "score": 0.027,
      "document": "Apollo 11 press kit.md",
      "outcome": "refused",
-     "ms": 3614.7
+     "ms": 4367.1
     },
     {
      "question": "How many parachutes slow the capsule before it hits the water?",
      "expected": null,
-     "best": "29",
-     "score": 0.041,
+     "best": "two",
+     "score": 0.021,
      "document": "Apollo 11 press kit.md",
      "outcome": "refused",
-     "ms": 3509.5
+     "ms": 4777.4
     },
     {
      "question": "Who is the captain of the aircraft carrier that recovers the crew?",
      "expected": null,
-     "best": "Commander James A. Lovell",
-     "score": 0.237,
+     "best": "Collins",
+     "score": 0.129,
      "document": "Apollo 11 press kit.md",
      "outcome": "refused",
-     "ms": 3878.0
+     "ms": 5181.3
     },
     {
      "question": "What salary are the astronauts paid for the flight?",
      "expected": null,
-     "best": "9,088,419 pounds",
-     "score": 0.026,
+     "best": "Apollo 11",
+     "score": 0.095,
      "document": "Apollo 11 press kit.md",
      "outcome": "refused",
-     "ms": 3727.7
+     "ms": 4957.6
     },
     {
      "question": "How many people around the world are expected to watch the broadcast?",
      "expected": null,
      "best": "three",
-     "score": 0.154,
+     "score": 0.297,
      "document": "Apollo 11 press kit.md",
      "outcome": "refused",
-     "ms": 3698.2
+     "ms": 4983.6
     },
     {
      "question": "How much does the fully fuelled Saturn V weigh in total at liftoff?",
      "expected": null,
      "best": "9,088,419 pounds",
-     "score": 0.735,
+     "score": 0.765,
      "document": "Apollo 11 press kit.md",
      "outcome": "wrong",
-     "ms": 4187.9
+     "ms": 5733.9
     },
     {
      "question": "What temperature will the capsule's outer shield reach on the way back into the atmosphere?",
      "expected": null,
      "best": "-65 degrees below zero F",
-     "score": 0.051,
+     "score": 0.124,
      "document": "Apollo 11 press kit.md",
      "outcome": "refused",
-     "ms": 4766.1
+     "ms": 6471.1
     },
     {
      "question": "On what date is Apollo 12 scheduled to launch?",
      "expected": null,
      "best": "July 16",
-     "score": 0.122,
+     "score": 0.151,
      "document": "Apollo 11 press kit.md",
      "outcome": "refused",
-     "ms": 2487.6
+     "ms": 2888.2
     },
     {
      "question": "¿Qué medallas o recuerdos de astronautas fallecidos llevará la tripulación a la Luna?",
      "expected": null,
-     "best": "American flags",
-     "score": 0.313,
+     "best": "two large American flags",
+     "score": 0.429,
      "document": "Apollo 11 press kit.md",
      "outcome": "refused",
-     "ms": 3971.3
+     "ms": 4906.7
     },
     {
      "question": "Quelle est la taille de Neil Armstrong ?",
      "expected": null,
-     "best": "Armstrong is a civilian",
-     "score": 0.256,
+     "best": "Mass 1/100th that of Earth",
+     "score": 0.049,
      "document": "Apollo 11 press kit.md",
      "outcome": "refused",
-     "ms": 3847.6
+     "ms": 4987.1
     },
     {
      "question": "Welche Treibstoffe verbrennt das Haupttriebwerk des Servicemoduls?",
      "expected": null,
-     "best": "fuel cell byproduct water",
-     "score": 0.049,
+     "best": "kerosene (RP-1) fuel and liquid oxygen",
+     "score": 0.394,
      "document": "Apollo 11 press kit.md",
      "outcome": "refused",
-     "ms": 3865.3
+     "ms": 5186.7
     },
     {
      "question": "アポロ11号の乗組員には子供が何人いますか？",
      "expected": null,
-     "best": "Michael Collins and Edwin E",
-     "score": 0.286,
+     "best": "Michael Collins and Edwin E. Aldrin, Jr",
+     "score": 0.075,
      "document": "Apollo 11 press kit.md",
      "outcome": "refused",
-     "ms": 4399.3
+     "ms": 4794.9
     },
     {
      "question": "अपोलो 11 के मिशन के दौरान फ्लाइट डायरेक्टर कौन होंगे?",
      "expected": null,
-     "best": "Armstrong and Command Module Pilot Collins 38, and Lunar Module Pilot Aldrin",
-     "score": 0.72,
+     "best": "Commander Armstrong",
+     "score": 0.758,
      "document": "Apollo 11 press kit.md",
      "outcome": "wrong",
-     "ms": 2452.3
+     "ms": 3272.0
     }
    ]
   },
   {
-   "at": 1798693166,
+   "at": 1798914913,
    "settings": {
     "words": true,
     "meaning": true,
     "graph": false,
     "graph_steps": 2,
+    "outline": false,
     "rerank": false,
     "compare": 20,
     "second_look": false,
     "limit": null,
-    "format": 1,
+    "format": 2,
     "weak_below": 0.65,
     "look_further": 30,
     "read": 3,
@@ -5293,29 +5271,29 @@
     {
      "question": "What words are written on the marker the astronauts will leave behind?",
      "expected": "WE CAME IN PEACE FOR ALL MANKIND",
-     "best": "President Nixon",
-     "score": 0.29,
+     "best": "lunar orbit insertion burns",
+     "score": 0.063,
      "document": "Apollo 11 press kit.md",
      "outcome": "not_answered",
-     "ms": 2720.6
+     "ms": 3126.6
     },
     {
      "question": "Which president originally set the target of getting people to the lunar surface before the 1960s ended?",
      "expected": "President Kennedy",
      "best": "President Kennedy",
-     "score": 0.938,
+     "score": 0.802,
      "document": "Apollo 11 press kit.md",
      "outcome": "right",
-     "ms": 2738.8
+     "ms": 3681.0
     },
     {
      "question": "How was the third rocket stage going to be kept from hitting the Moon?",
      "expected": "vented through the engine bell",
      "best": "\"slingshot\" trajectory",
-     "score": 0.712,
+     "score": 0.684,
      "document": "Apollo 11 press kit.md",
      "outcome": "wrong",
-     "ms": 2706.8
+     "ms": 3700.4
     },
     {
      "question": "Why does the ship turn slowly like it's on a grill while heading out?",
@@ -5324,25 +5302,25 @@
      "score": 0.666,
      "document": "Apollo 11 press kit.md",
      "outcome": "right",
-     "ms": 2683.8
+     "ms": 3682.6
     },
     {
      "question": "From which ground station does the crew get permission to fire the engine that sends them away from Earth?",
      "expected": "Carnarvon, Australia",
      "best": "Carnarvon, Australia, Manned Space Flight Network station",
-     "score": 0.918,
+     "score": 0.864,
      "document": "Apollo 11 press kit.md",
      "outcome": "right",
-     "ms": 3181.4
+     "ms": 4396.6
     },
     {
      "question": "How long are the two moonwalkers expected to stay on the surface altogether?",
      "expected": "about 22 hours",
      "best": "22 hours",
-     "score": 0.785,
+     "score": 0.788,
      "document": "Apollo 11 press kit.md",
      "outcome": "right",
-     "ms": 2834.5
+     "ms": 3735.9
     },
     {
      "question": "Who is the Swiss-based researcher in charge of the experiment that traps particles streaming from the Sun?",
@@ -5351,34 +5329,34 @@
      "score": 0.577,
      "document": "Apollo 11 press kit.md",
      "outcome": "right",
-     "ms": 2683.9
+     "ms": 3686.2
     },
     {
      "question": "How much rock and soil might the crew bring home?",
      "expected": "as much as 130 pounds",
      "best": "130 pounds",
-     "score": 0.515,
+     "score": 0.372,
      "document": "Apollo 11 press kit.md",
-     "outcome": "right",
-     "ms": 2773.5
+     "outcome": "not_answered",
+     "ms": 4120.5
     },
     {
      "question": "Which navy vessel is assigned to pick up the astronauts after they come down in the ocean?",
      "expected": "USS Hornet",
      "best": "the Hornet",
-     "score": 0.423,
+     "score": 0.776,
      "document": "Apollo 11 press kit.md",
-     "outcome": "not_answered",
-     "ms": 2664.4
+     "outcome": "right",
+     "ms": 4390.8
     },
     {
      "question": "How long will the returning crew be kept isolated from everyone else?",
      "expected": "21 days quarantine",
      "best": "21 days",
-     "score": 0.658,
+     "score": 0.379,
      "document": "Apollo 11 press kit.md",
-     "outcome": "right",
-     "ms": 2330.3
+     "outcome": "not_answered",
+     "ms": 3684.3
     },
     {
      "question": "Which company made the camera that broadcasts the first steps?",
@@ -5387,7 +5365,7 @@
      "score": 0.525,
      "document": "Apollo 11 press kit.md",
      "outcome": "wrong",
-     "ms": 2808.9
+     "ms": 3700.1
     },
     {
      "question": "What is the tiniest thing the close-up stereo camera can pick out?",
@@ -5396,52 +5374,52 @@
      "score": 0.457,
      "document": "Apollo 11 press kit.md",
      "outcome": "not_answered",
-     "ms": 2679.3
+     "ms": 3677.9
     },
     {
      "question": "What do researchers think caused all those holes on the lunar surface?",
      "expected": "the impact of meteorites",
-     "best": "harmful organisms",
-     "score": 0.01,
+     "best": "incorrect altitude signals",
+     "score": 0.05,
      "document": "Apollo 11 press kit.md",
      "outcome": "not_answered",
-     "ms": 2772.6
+     "ms": 4388.2
     },
     {
      "question": "How many possible places to touch down were looked at to begin with?",
      "expected": "Thirty sites",
      "best": "Thirty",
-     "score": 0.875,
+     "score": 0.9,
      "document": "Apollo 11 press kit.md",
      "outcome": "right",
-     "ms": 2698.1
+     "ms": 3717.3
     },
     {
      "question": "What sort of material covers the outside of the capsule and burns away to protect it?",
      "expected": "phenolic epoxy resin",
-     "best": "stainless steel",
-     "score": 0.078,
+     "best": "radioactive material",
+     "score": 0.131,
      "document": "Apollo 11 press kit.md",
      "outcome": "not_answered",
-     "ms": 3759.0
+     "ms": 4978.9
     },
     {
      "question": "Is the part of the lander that goes down to the Moon able to fly back through Earth's air?",
      "expected": "incapable of reentering the atmosphere",
-     "best": "enter the Earth's atmosphere",
-     "score": 0.207,
+     "best": "Launch abort landing areas",
+     "score": 0.495,
      "document": "Apollo 11 press kit.md",
      "outcome": "not_answered",
-     "ms": 3202.1
+     "ms": 4398.0
     },
     {
      "question": "Which canal did one of the rocket's sections travel through on its way to be tested?",
      "expected": "Panama Canal",
      "best": "Panama Canal",
-     "score": 0.97,
+     "score": 0.968,
      "document": "Apollo 11 press kit.md",
      "outcome": "right",
-     "ms": 2698.4
+     "ms": 3687.7
     },
     {
      "question": "What are the clothes worn under the moonwalking suit to keep the astronaut from overheating made of?",
@@ -5450,7 +5428,7 @@
      "score": 0.457,
      "document": "Apollo 11 press kit.md",
      "outcome": "not_answered",
-     "ms": 3832.4
+     "ms": 4963.6
     },
     {
      "question": "How long do you have to knead a pouch of dried food after adding water?",
@@ -5459,7 +5437,7 @@
      "score": 0.128,
      "document": "Apollo 11 press kit.md",
      "outcome": "not_answered",
-     "ms": 3183.3
+     "ms": 4400.1
     },
     {
      "question": "How many aspirin tablets are packed in the main first aid supplies?",
@@ -5468,34 +5446,34 @@
      "score": 0.952,
      "document": "Apollo 11 press kit.md",
      "outcome": "right",
-     "ms": 3352.0
+     "ms": 4397.6
     },
     {
      "question": "Roughly how much time did each astronaut put into practising in mock cockpits?",
      "expected": "More than 400 hours",
-     "best": "5 minutes",
-     "score": 0.054,
+     "best": "T-8.9 seconds",
+     "score": 0.031,
      "document": "Apollo 11 press kit.md",
      "outcome": "not_answered",
-     "ms": 2671.6
+     "ms": 3710.5
     },
     {
      "question": "What fuel keeps the quake detector warm through the freezing night?",
      "expected": "plutonium 238",
-     "best": "plutonium",
-     "score": 0.194,
+     "best": "liquid hydrogen",
+     "score": 0.279,
      "document": "Apollo 11 press kit.md",
      "outcome": "not_answered",
-     "ms": 3725.7
+     "ms": 5431.8
     },
     {
      "question": "How deep down do the supports under the giant assembly hangar go?",
      "expected": "150 to 170 feet",
-     "best": "six inches",
-     "score": 0.126,
+     "best": "six inches deep",
+     "score": 0.099,
      "document": "Apollo 11 press kit.md",
      "outcome": "not_answered",
-     "ms": 3274.4
+     "ms": 4441.9
     },
     {
      "question": "Which three cities or places host the big dish antennas that follow the flight?",
@@ -5504,43 +5482,43 @@
      "score": 0.684,
      "document": "Apollo 11 press kit.md",
      "outcome": "right",
-     "ms": 2784.4
+     "ms": 3715.6
     },
     {
      "question": "¿Cuánto pesa la cámara de televisión que filmará en la superficie lunar?",
      "expected": "7.25 pounds",
-     "best": "Black and white TV camera",
-     "score": 0.08,
+     "best": "7.25 pounds",
+     "score": 0.651,
      "document": "Apollo 11 press kit.md",
-     "outcome": "not_answered",
-     "ms": 2730.5
+     "outcome": "right",
+     "ms": 3705.3
     },
     {
      "question": "Les scientifiques sont-ils d'accord sur l'origine de la Lune ?",
      "expected": "There is still no agreement among scientists",
      "best": "no agreement",
-     "score": 0.648,
+     "score": 0.616,
      "document": "Apollo 11 press kit.md",
      "outcome": "wrong",
-     "ms": 3217.1
+     "ms": 4390.3
     },
     {
      "question": "Wie hoch ist die gesamte Mondfähre?",
      "expected": "22 feet 11 inches",
      "best": "20 feet",
-     "score": 0.099,
+     "score": 0.146,
      "document": "Apollo 11 press kit.md",
      "outcome": "not_answered",
-     "ms": 2658.9
+     "ms": 3712.1
     },
     {
      "question": "Quantos motores de foguete tem o Saturn V no total?",
      "expected": "41 rocket engines",
-     "best": "330",
-     "score": 0.031,
+     "best": "41",
+     "score": 0.044,
      "document": "Apollo 11 press kit.md",
      "outcome": "not_answered",
-     "ms": 2331.0
+     "ms": 3113.6
     },
     {
      "question": "アポロ11号の打ち上げは現地の何時に予定されていますか？",
@@ -5549,7 +5527,7 @@
      "score": 0.569,
      "document": "Apollo 11 press kit.md",
      "outcome": "wrong",
-     "ms": 2708.3
+     "ms": 3687.5
     },
     {
      "question": "Сколько ватт вырабатывает солнечная батарея сейсмического прибора, оставляемого на Луне?",
@@ -5558,106 +5536,106 @@
      "score": 0.445,
      "document": "Apollo 11 press kit.md",
      "outcome": "not_answered",
-     "ms": 3710.3
+     "ms": 5060.9
     },
     {
      "question": "火焰导流槽有多宽？",
      "expected": "58 feet wide",
      "best": "58 feet wide",
-     "score": 0.614,
+     "score": 0.815,
      "document": "Apollo 11 press kit.md",
      "outcome": "right",
-     "ms": 2810.1
+     "ms": 3731.8
     },
     {
      "question": "كم عدد المحطات أو السفن التي تحمل أجهزة القياس وتدعم المهمة في البحر؟",
      "expected": "four Apollo instrumentation ships",
      "best": "four",
-     "score": 0.184,
+     "score": 0.264,
      "document": "Apollo 11 press kit.md",
      "outcome": "not_answered",
-     "ms": 2697.9
+     "ms": 3703.5
     },
     {
      "question": "चाँद से लाए गए नमूनों को कितने दिनों तक अलग रखा जाएगा?",
      "expected": "50 to 80 days",
      "best": "50 to 80 days",
-     "score": 0.222,
+     "score": 0.226,
      "document": "Apollo 11 press kit.md",
      "outcome": "not_answered",
-     "ms": 2671.5
+     "ms": 3683.8
     },
     {
      "question": "Berapa banyak air yang disediakan sistem penyiram untuk mendinginkan landasan saat peluncuran?",
      "expected": "a million gallons",
-     "best": "10,000-ton",
-     "score": 0.212,
+     "best": "million gallons",
+     "score": 0.516,
      "document": "Apollo 11 press kit.md",
-     "outcome": "not_answered",
-     "ms": 2742.7
+     "outcome": "right",
+     "ms": 4381.2
     },
     {
      "question": "How much money did the Apollo 11 mission cost?",
      "expected": null,
-     "best": "22-",
-     "score": 0.026,
+     "best": "5,022,674 pounds",
+     "score": 0.018,
      "document": "Apollo 11 press kit.md",
      "outcome": "refused",
-     "ms": 2678.7
+     "ms": 3118.6
     },
     {
      "question": "What will Armstrong say as he takes his first step onto the Moon?",
      "expected": null,
      "best": "message symbolizes the nature of the journey",
-     "score": 0.661,
+     "score": 0.778,
      "document": "Apollo 11 press kit.md",
      "outcome": "wrong",
-     "ms": 2662.8
+     "ms": 3119.7
     },
     {
      "question": "What call sign or nickname has the crew given the lunar module?",
      "expected": null,
      "best": "Lunar Module Pilot",
-     "score": 0.199,
+     "score": 0.029,
      "document": "Apollo 11 press kit.md",
      "outcome": "refused",
-     "ms": 2924.3
+     "ms": 3678.4
     },
     {
      "question": "In which town was Michael Collins born?",
      "expected": null,
-     "best": "Mississippi",
-     "score": 0.006,
+     "best": "Huntington Beach",
+     "score": 0.014,
      "document": "Apollo 11 press kit.md",
      "outcome": "refused",
-     "ms": 2650.4
+     "ms": 3508.9
     },
     {
      "question": "How many parachutes slow the capsule before it hits the water?",
      "expected": null,
      "best": "four",
-     "score": 0.023,
+     "score": 0.034,
      "document": "Apollo 11 press kit.md",
      "outcome": "refused",
-     "ms": 2696.9
+     "ms": 3692.6
     },
     {
      "question": "Who is the captain of the aircraft carrier that recovers the crew?",
      "expected": null,
-     "best": "Commander James A. Lovell",
-     "score": 0.263,
+     "best": "the Hornet",
+     "score": 0.039,
      "document": "Apollo 11 press kit.md",
      "outcome": "refused",
-     "ms": 2326.2
+     "ms": 3696.0
     },
     {
      "question": "What salary are the astronauts paid for the flight?",
      "expected": null,
      "best": "Apollo 11",
-     "score": 0.031,
+     "score": 0.021,
      "document": "Apollo 11 press kit.md",
      "outcome": "refused",
-     "ms": 2780.0
+     "ms": 3087.8
     },
     {
      "question": "How many people around the world are expected to watch the broadcast?",
@@ -5666,7 +5644,7 @@
      "score": 0.187,
      "document": "Apollo 11 press kit.md",
      "outcome": "refused",
-     "ms": 2709.1
+     "ms": 3727.1
     },
     {
      "question": "How much does the fully fuelled Saturn V weigh in total at liftoff?",
@@ -5675,931 +5653,944 @@
      "score": 0.59,
      "document": "Apollo 11 press kit.md",
      "outcome": "wrong",
-     "ms": 3225.2
+     "ms": 4395.2
     },
     {
      "question": "What temperature will the capsule's outer shield reach on the way back into the atmosphere?",
      "expected": null,
      "best": "2.7 inches",
-     "score": 0.048,
+     "score": 0.042,
      "document": "Apollo 11 press kit.md",
      "outcome": "refused",
-     "ms": 2735.8
+     "ms": 3690.1
     },
     {
      "question": "On what date is Apollo 12 scheduled to launch?",
      "expected": null,
-     "best": "May 21",
-     "score": 0.022,
+     "best": "135",
+     "score": 0.059,
      "document": "Apollo 11 press kit.md",
      "outcome": "refused",
-     "ms": 2679.3
+     "ms": 3111.9
     },
     {
      "question": "¿Qué medallas o recuerdos de astronautas fallecidos llevará la tripulación a la Luna?",
      "expected": null,
-     "best": "Spring-loaded lunar module holddowns",
-     "score": 0.042,
+     "best": "two large American flags",
+     "score": 0.759,
      "document": "Apollo 11 press kit.md",
-     "outcome": "refused",
-     "ms": 3235.6
+     "outcome": "wrong",
+     "ms": 4394.7
     },
     {
      "question": "Quelle est la taille de Neil Armstrong ?",
      "expected": null,
      "best": "38",
-     "score": 0.454,
+     "score": 0.46,
      "document": "Apollo 11 press kit.md",
      "outcome": "refused",
-     "ms": 2724.8
+     "ms": 3129.2
     },
     {
      "question": "Welche Treibstoffe verbrennt das Haupttriebwerk des Servicemoduls?",
      "expected": null,
      "best": "Saturn F-1 engines",
-     "score": 0.027,
+     "score": 0.056,
      "document": "Apollo 11 press kit.md",
      "outcome": "refused",
-     "ms": 3008.5
+     "ms": 3680.6
     },
     {
      "question": "アポロ11号の乗組員には子供が何人いますか？",
      "expected": null,
-     "best": "launch abort",
-     "score": 0.019,
+     "best": "Apollo 11",
+     "score": 0.011,
      "document": "Apollo 11 press kit.md",
      "outcome": "refused",
-     "ms": 3206.6
+     "ms": 3694.7
     },
     {
      "question": "अपोलो 11 के मिशन के दौरान फ्लाइट डायरेक्टर कौन होंगे?",
      "expected": null,
-     "best": "Armstrong and Command Module Pilot Collins 38, and Lunar Module Pilot Aldrin",
-     "score": 0.627,
+     "best": "Commander Armstrong",
+     "score": 0.955,
      "document": "Apollo 11 press kit.md",
      "outcome": "wrong",
-     "ms": 3000.9
+     "ms": 3110.6
     }
    ]
   }
  ],
  "picture": [
   {
-   "question": "Which navy vessel is assigned to pick up the astronauts after they come down in the ocean?",
+   "question": "How much rock and soil might the crew bring home?",
    "reranked": true,
    "found": [
+    28,
+    107,
+    10,
+    3,
+    30,
+    71,
     6,
     96,
-    35,
-    34,
-    33,
-    13,
-    16,
-    14,
-    28,
-    27,
-    18,
-    29,
-    38,
-    86,
-    60,
-    24,
-    104,
-    10,
-    41,
-    7,
-    26,
-    8,
-    68,
-    51,
-    101,
-    93,
-    103,
-    70,
-    5,
-    9,
-    11,
-    3,
-    39,
-    85,
-    80,
-    57,
-    102,
-    66,
-    21,
-    17,
-    71,
-    31,
-    19,
-    20,
-    4,
-    1,
-    15,
-    88,
-    90,
-    25,
-    30,
-    22,
-    82,
-    36,
-    63,
-    83,
-    56,
-    99,
-    94,
-    105,
-    79,
-    32,
-    95,
-    49,
-    64,
-    62,
-    97,
-    58,
-    53,
-    50,
-    76,
-    40,
-    23,
-    59,
-    78,
-    98,
-    69,
-    87,
-    42,
-    65,
-    46,
-    91,
-    81,
-    106,
-    84,
-    54,
-    75,
-    61,
-    2,
-    92,
-    89,
-    74,
-    73,
-    55,
-    44,
-    77,
-    43,
-    100,
-    72,
-    67,
     37,
-    12,
+    31,
+    106,
+    17,
+    29,
+    64,
+    55,
+    75,
+    27,
+    105,
+    60,
+    98,
+    103,
+    19,
+    45,
+    16,
+    26,
+    101,
+    104,
+    32,
+    73,
+    82,
+    78,
+    40,
+    5,
+    11,
+    94,
+    97,
+    36,
+    72,
+    9,
+    59,
+    69,
+    58,
+    61,
+    88,
+    108,
+    35,
+    63,
+    21,
+    79,
+    86,
+    66,
+    43,
+    91,
+    49,
+    54,
+    84,
+    8,
+    20,
+    80,
+    99,
+    14,
+    92,
+    65,
+    18,
+    50,
+    90,
+    22,
+    38,
+    44,
+    100,
+    34,
+    39,
+    70,
+    74,
+    24,
+    42,
+    52,
+    23,
+    15,
+    89,
+    81,
+    76,
+    93,
+    25,
+    7,
+    77,
+    62,
+    1,
+    57,
+    83,
+    67,
+    95,
+    2,
+    33,
+    56,
+    51,
+    68,
+    46,
+    41,
+    87,
+    53,
     48,
-    0,
-    45
+    4,
+    102,
+    85,
+    13,
+    12
    ],
    "compared": [
-    86,
-    6,
-    35,
-    101,
-    10,
-    31,
-    34,
-    13,
-    5,
-    93,
-    1,
-    85,
-    66,
-    70,
-    9,
-    16,
-    33,
-    80,
-    4,
-    88,
-    8,
-    51,
-    14,
-    57,
-    103,
-    38,
-    11,
-    41,
-    104,
-    19,
-    26,
-    18,
-    3,
-    24,
-    27,
-    102,
-    20,
-    60,
-    25,
-    39,
-    90,
     28,
     96,
-    7,
-    21,
-    17,
-    15,
-    68,
-    29,
-    71
-   ],
-   "read": [
-    86,
-    6,
-    35
-   ],
-   "proof": {
-    "position": 35,
-    "before": "After splashdown, the Apollo 11 crew will don biological isolation garments passed to them through the spacecraft hatch by a recovery swimmer. The crew will be carried by helicopter to ",
-    "answer": "the Hornet",
-    "after": " where they will enter a Mobile Quarantine Facility (MQF) about 90 minutes after landing. The MQF, with crew aboard, will be offloaded at Ford Island, Hawaii and loaded on a C-141 aircraft for the flight to Ellington AFB, Texas, and thence trucked to the Lunar Receiving Laboratory (LRL)."
-   },
-   "best_text": "Launch Complex 39\nLaunch Complex 39 facilities at the Kennedy Space Center were planned and built specifically for the Apollo Saturn V, the space vehicle that will be used to carry astronauts to the Moon.\nComplex 39 introduced the mobile concept of launch operations, a departure from the fixed launch pad techniques used previously at Cape Kennedy and other launch sites. Using the mobile concept, the space vehicle is thoroughly checked in an enclosed building before it is moved to the launch pad for final preparations.\nThe Vehicle Assembly Building is the heart of Launch Complex 39.",
-   "seconds": 4.3
-  },
-  {
-   "question": "Which navy vessel is assigned to pick up the astronauts after they come down in the ocean?",
-   "reranked": false,
-   "found": [
-    6,
-    96,
-    35,
-    34,
-    33,
-    13,
-    16,
-    14,
-    28,
-    27,
-    18,
-    29,
-    38,
-    86,
-    60,
-    24,
-    104,
-    10,
-    41,
-    7,
-    26,
-    8,
-    68,
-    51,
-    101,
-    93,
-    103,
-    70,
-    5,
-    9,
-    11,
-    3,
-    39,
-    85,
-    80,
-    57,
-    102,
-    66,
-    21,
-    17,
-    71,
-    31,
-    19,
-    20,
-    4,
-    1,
-    15,
     88,
-    90,
-    25,
-    30,
-    22,
-    82,
-    36,
-    63,
-    83,
-    56,
-    99,
-    94,
-    105,
-    79,
     32,
-    95,
-    49,
-    64,
-    62,
-    97,
-    58,
-    53,
-    50,
-    76,
-    40,
-    23,
-    59,
-    78,
-    98,
-    69,
-    87,
-    42,
-    65,
-    46,
-    91,
-    81,
     106,
-    84,
-    54,
-    75,
-    61,
-    2,
-    92,
-    89,
-    74,
     73,
     55,
-    44,
-    77,
-    43,
-    100,
+    82,
+    105,
+    16,
+    3,
     72,
-    67,
+    9,
+    59,
+    71,
+    69,
+    10,
+    60,
+    63,
+    79,
+    101,
+    31,
+    21,
+    11,
+    94,
+    78,
+    97,
+    58,
+    98,
+    108,
+    40,
+    64,
     37,
-    12,
+    107,
+    104,
+    26,
+    61,
+    36,
+    75,
+    35,
+    27,
+    30,
+    19,
+    86,
+    103,
+    6,
+    29,
+    17,
+    45,
+    5
+   ],
+   "read": [
+    28,
+    96,
+    88
+   ],
+   "proof": {
+    "position": 28,
+    "before": "Later both crewmen will collect as much as ",
+    "answer": "130 pounds",
+    "after": " of loose materials and core samples which will be stowed in air-tight sample return containers for return to Earth.\nPrior to sealing the SRC, the SWC experiment, which measures the elemental and isotopic constituents of the noble (inert) gases in the solar wind, is rolled up and placed in the container for return to Earth for analysis. Principal experimenter is Dr. Johannes Geiss, University of Bern, Switzerland.\nThe crew will photograph the landing site terrain and inspect the LM during the EVA. They can range out to about 100 feet from the LM."
+   },
+   "best_text": "Later both crewmen will collect as much as 130 pounds of loose materials and core samples which will be stowed in air-tight sample return containers for return to Earth.\nPrior to sealing the SRC, the SWC experiment, which measures the elemental and isotopic constituents of the noble (inert) gases in the solar wind, is rolled up and placed in the container for return to Earth for analysis. Principal experimenter is Dr. Johannes Geiss, University of Bern, Switzerland.\nThe crew will photograph the landing site terrain and inspect the LM during the EVA. They can range out to about 100 feet from the LM.",
+   "seconds": 10.5
+  },
+  {
+   "question": "How much rock and soil might the crew bring home?",
+   "reranked": false,
+   "found": [
+    28,
+    107,
+    10,
+    3,
+    30,
+    71,
+    6,
+    96,
+    37,
+    31,
+    106,
+    17,
+    29,
+    64,
+    55,
+    75,
+    27,
+    105,
+    60,
+    98,
+    103,
+    19,
+    45,
+    16,
+    26,
+    101,
+    104,
+    32,
+    73,
+    82,
+    78,
+    40,
+    5,
+    11,
+    94,
+    97,
+    36,
+    72,
+    9,
+    59,
+    69,
+    58,
+    61,
+    88,
+    108,
+    35,
+    63,
+    21,
+    79,
+    86,
+    66,
+    43,
+    91,
+    49,
+    54,
+    84,
+    8,
+    20,
+    80,
+    99,
+    14,
+    92,
+    65,
+    18,
+    50,
+    90,
+    22,
+    38,
+    44,
+    100,
+    34,
+    39,
+    70,
+    74,
+    24,
+    42,
+    52,
+    23,
+    15,
+    89,
+    81,
+    76,
+    93,
+    25,
+    7,
+    77,
+    62,
+    1,
+    57,
+    83,
+    67,
+    95,
+    2,
+    33,
+    56,
+    51,
+    68,
+    46,
+    41,
+    87,
+    53,
     48,
-    0,
-    45
+    4,
+    102,
+    85,
+    13,
+    12
    ],
    "compared": [],
    "read": [
-    6,
-    96,
-    35,
-    34,
-    33
+    28,
+    107,
+    10,
+    3,
+    30
    ],
    "proof": null,
-   "best_text": "They receive nearly complete mission training which becomes a valuable foundation for later assignment as a prime crew and finally, should the prime crew become unavailable, they are prepared to fly as prime crew on schedule up until the last few weeks at which time full duplicate training becomes too costly and time consuming to be practical.\nApollo 11, after launch from Launch Complex 39-A, will begin the three-day voyage to the Moon about two and a half hours after the spacecraft is inserted into a 100-nautical mile circular Earth parking orbit.",
-   "seconds": 2.7
+   "best_text": "Later both crewmen will collect as much as 130 pounds of loose materials and core samples which will be stowed in air-tight sample return containers for return to Earth.\nPrior to sealing the SRC, the SWC experiment, which measures the elemental and isotopic constituents of the noble (inert) gases in the solar wind, is rolled up and placed in the container for return to Earth for analysis. Principal experimenter is Dr. Johannes Geiss, University of Bern, Switzerland.\nThe crew will photograph the landing site terrain and inspect the LM during the EVA. They can range out to about 100 feet from the LM.",
+   "seconds": 5.4
   },
   {
    "question": "¿Cuánto pesa la cámara de televisión que filmará en la superficie lunar?",
    "reranked": true,
    "found": [
-    28,
-    25,
-    9,
-    26,
-    53,
-    30,
-    22,
-    37,
-    29,
     40,
-    21,
-    41,
-    38,
     39,
-    76,
+    38,
+    41,
+    29,
     42,
-    106,
-    3,
-    105,
-    46,
-    20,
-    102,
-    48,
-    43,
-    31,
-    11,
-    36,
-    79,
-    80,
-    56,
-    68,
-    50,
-    18,
-    24,
-    75,
-    33,
-    78,
-    7,
-    19,
-    2,
-    81,
-    84,
-    44,
-    4,
-    1,
-    82,
-    73,
-    35,
-    12,
-    57,
-    32,
-    99,
-    77,
-    5,
-    10,
-    100,
-    17,
-    54,
-    98,
-    83,
-    92,
-    87,
     27,
-    15,
-    91,
+    54,
+    43,
+    30,
+    26,
+    9,
+    22,
+    101,
+    23,
+    31,
+    78,
+    108,
+    11,
+    80,
+    3,
+    10,
+    21,
+    32,
+    49,
+    102,
+    25,
+    44,
+    77,
+    18,
+    69,
+    79,
+    55,
+    100,
+    57,
+    104,
+    34,
+    84,
+    93,
+    82,
+    47,
+    20,
+    107,
+    94,
+    37,
+    7,
+    28,
+    16,
+    19,
+    81,
+    52,
+    56,
+    2,
+    92,
+    45,
+    46,
+    76,
+    97,
+    51,
+    83,
+    88,
+    61,
+    89,
+    96,
+    14,
+    1,
+    66,
+    85,
+    63,
+    4,
+    98,
+    5,
+    74,
+    13,
+    59,
     67,
     62,
-    51,
-    55,
-    45,
-    74,
-    95,
-    88,
-    59,
-    94,
-    13,
-    65,
     60,
-    66,
-    23,
-    8,
-    16,
-    96,
-    61,
-    47,
+    24,
+    33,
     58,
-    101,
-    64,
+    8,
+    17,
     90,
-    6,
-    97,
-    89,
-    93,
+    48,
     103,
+    6,
+    87,
+    65,
+    105,
+    35,
+    99,
+    106,
+    15,
+    91,
+    53,
+    64,
     86,
-    104,
-    14,
-    34,
-    63,
-    52,
-    85,
+    73,
     72,
-    71
+    12,
+    68,
+    75
    ],
    "compared": [
-    37,
-    41,
+    38,
     42,
-    29,
+    43,
+    30,
+    41,
     40,
     39,
-    38,
+    101,
+    23,
+    78,
+    29,
+    54,
     22,
-    28,
-    53,
-    21,
-    30,
-    106,
+    31,
+    108,
+    27,
+    11,
     26,
-    25,
     9,
-    3,
-    76,
-    105,
-    46
+    80
    ],
    "read": [
-    37,
-    41,
-    42
+    38,
+    42,
+    43
    ],
    "proof": {
-    "position": 37,
+    "position": 38,
     "before": "Onboard television\nTwo television cameras will be carried aboard Apollo 11. A color camera of the type used on Apollo 10 will be stowed for use aboard the command module, and the black-and-white Apollo lunar television camera will be stowed in the LM descent stage for televising back to Earth a real-time record of man's first step onto the Moon.\nThe lunar television camera weighs ",
     "answer": "7.25 pounds",
     "after": " and draws 6.5 watts of 24-32 volts DC power. Scan rate is 10 frames-per-second at 320 lines-per-frame."
    },
    "best_text": "Onboard television\nTwo television cameras will be carried aboard Apollo 11. A color camera of the type used on Apollo 10 will be stowed for use aboard the command module, and the black-and-white Apollo lunar television camera will be stowed in the LM descent stage for televising back to Earth a real-time record of man's first step onto the Moon.\nThe lunar television camera weighs 7.25 pounds and draws 6.5 watts of 24-32 volts DC power. Scan rate is 10 frames-per-second at 320 lines-per-frame.",
-   "seconds": 2.2
+   "seconds": 3.3
   },
   {
    "question": "¿Cuánto pesa la cámara de televisión que filmará en la superficie lunar?",
    "reranked": false,
    "found": [
-    28,
-    25,
-    9,
-    26,
-    53,
-    30,
-    22,
-    37,
-    29,
     40,
-    21,
-    41,
-    38,
     39,
-    76,
+    38,
+    41,
+    29,
     42,
-    106,
-    3,
-    105,
-    46,
-    20,
-    102,
-    48,
-    43,
-    31,
-    11,
-    36,
-    79,
-    80,
-    56,
-    68,
-    50,
-    18,
-    24,
-    75,
-    33,
-    78,
-    7,
-    19,
-    2,
-    81,
-    84,
-    44,
-    4,
-    1,
-    82,
-    73,
-    35,
-    12,
-    57,
-    32,
-    99,
-    77,
-    5,
-    10,
-    100,
-    17,
-    54,
-    98,
-    83,
-    92,
-    87,
     27,
-    15,
-    91,
+    54,
+    43,
+    30,
+    26,
+    9,
+    22,
+    101,
+    23,
+    31,
+    78,
+    108,
+    11,
+    80,
+    3,
+    10,
+    21,
+    32,
+    49,
+    102,
+    25,
+    44,
+    77,
+    18,
+    69,
+    79,
+    55,
+    100,
+    57,
+    104,
+    34,
+    84,
+    93,
+    82,
+    47,
+    20,
+    107,
+    94,
+    37,
+    7,
+    28,
+    16,
+    19,
+    81,
+    52,
+    56,
+    2,
+    92,
+    45,
+    46,
+    76,
+    97,
+    51,
+    83,
+    88,
+    61,
+    89,
+    96,
+    14,
+    1,
+    66,
+    85,
+    63,
+    4,
+    98,
+    5,
+    74,
+    13,
+    59,
     67,
     62,
-    51,
-    55,
-    45,
-    74,
-    95,
-    88,
-    59,
-    94,
-    13,
-    65,
     60,
-    66,
-    23,
-    8,
-    16,
-    96,
-    61,
-    47,
+    24,
+    33,
     58,
-    101,
-    64,
+    8,
+    17,
     90,
-    6,
-    97,
-    89,
-    93,
+    48,
     103,
+    6,
+    87,
+    65,
+    105,
+    35,
+    99,
+    106,
+    15,
+    91,
+    53,
+    64,
     86,
-    104,
-    14,
-    34,
-    63,
-    52,
-    85,
+    73,
     72,
-    71
+    12,
+    68,
+    75
    ],
    "compared": [],
    "read": [
-    28,
-    25,
-    9,
-    26,
-    53
+    40,
+    39,
+    38,
+    41,
+    29
    ],
-   "proof": null,
-   "best_text": "After both crewmen have ingressed the LM and have connected to the cabin suit circuit, they will doff the PLSS backpacks and jettison them along with other gear no longer needed, through the LM front hatch onto the lunar surface.\nEquipment for collecting and stowing lunar surface samples is housed in the modularized equipment stowage assembly (MESA) on the LM descent stage. The commander will unstow the equipment after adjusting to the lunar surface environment. Items stowed in the MESA are as follows:\nBlack and white TV camera.\nLarge scoop for collecting bulk and documented samples of loose lunar surface material.",
-   "seconds": 2.9
+   "proof": {
+    "position": 38,
+    "before": "Onboard television\nTwo television cameras will be carried aboard Apollo 11. A color camera of the type used on Apollo 10 will be stowed for use aboard the command module, and the black-and-white Apollo lunar television camera will be stowed in the LM descent stage for televising back to Earth a real-time record of man's first step onto the Moon.\nThe lunar television camera weighs ",
+    "answer": "7.25 pounds",
+    "after": " and draws 6.5 watts of 24-32 volts DC power. Scan rate is 10 frames-per-second at 320 lines-per-frame."
+   },
+   "best_text": "The camera will be left untended to cover the crew's activities during the remainder of the EVA.\nThe Apollo lunar television camera is built by Westinghouse Electric Corp., Aerospace Division, Baltimore, Md.\nThe color TV camera is a 12-pound Westinghouse camera with a zoom lens for wideangle or close-up use, and has a three-inch monitor which can be mounted on the camera or in the command module. The color camera outputs a standard 525-line, 30 frame-per-second signal in color by use of a rotating color wheel. The black-and-white signal from the spacecraft will be converted to color at the Mission Control Center.",
+   "seconds": 4.1
   },
   {
    "question": "How many parachutes slow the capsule before it hits the water?",
    "reranked": true,
    "found": [
-    96,
-    71,
-    68,
-    64,
+    98,
     69,
-    13,
-    26,
-    103,
+    72,
+    65,
+    70,
     14,
+    8,
+    105,
+    27,
     60,
     15,
-    97,
-    66,
-    8,
-    30,
-    93,
-    59,
-    85,
-    73,
-    89,
-    25,
-    7,
-    24,
-    28,
-    83,
-    33,
-    86,
-    17,
-    62,
-    38,
-    65,
     61,
-    27,
-    31,
-    87,
-    99,
     45,
-    95,
-    91,
-    51,
-    57,
-    90,
-    20,
-    92,
-    10,
-    34,
-    35,
-    21,
-    18,
-    63,
-    11,
-    16,
-    58,
-    2,
-    19,
-    1,
-    9,
-    23,
-    29,
-    88,
-    41,
-    98,
-    94,
-    76,
-    39,
-    84,
-    6,
-    104,
-    81,
-    53,
-    44,
-    82,
-    106,
-    102,
-    3,
-    42,
-    54,
-    101,
-    56,
-    40,
-    80,
-    22,
-    49,
-    50,
-    37,
     74,
-    70,
-    32,
-    55,
-    105,
-    52,
-    79,
-    12,
-    46,
-    5,
-    72,
-    48,
-    78,
-    36,
+    16,
+    63,
+    18,
+    31,
+    26,
     67,
-    47,
-    100,
+    87,
+    90,
+    91,
+    39,
+    29,
+    21,
+    86,
+    84,
+    25,
+    66,
+    7,
+    97,
+    28,
+    32,
+    62,
+    73,
+    6,
+    9,
+    49,
+    30,
+    88,
+    52,
+    101,
+    24,
+    79,
+    17,
+    58,
+    3,
+    46,
+    93,
+    10,
+    19,
+    106,
+    94,
+    59,
+    2,
+    20,
+    22,
+    82,
+    95,
+    42,
+    92,
+    64,
+    35,
+    108,
+    34,
+    55,
+    41,
+    96,
+    11,
     43,
-    77,
+    57,
+    50,
+    89,
+    103,
+    85,
+    23,
+    38,
+    71,
+    99,
+    104,
+    36,
+    37,
+    40,
+    78,
+    76,
+    4,
+    83,
     75,
-    4
+    5,
+    53,
+    56,
+    1,
+    51,
+    81,
+    77,
+    13,
+    33,
+    54,
+    100,
+    80,
+    68,
+    48,
+    102,
+    44,
+    12,
+    107,
+    47
    ],
    "compared": [
-    97,
-    20,
-    69,
-    31,
-    13,
-    90,
-    10,
-    15,
-    73,
-    93,
-    66,
-    30,
-    65,
-    14,
-    61,
-    71,
-    92,
-    103,
-    64,
-    99,
-    96,
-    87,
     21,
-    17,
-    59,
-    33,
-    83,
-    89,
-    51,
-    95,
-    27,
-    24,
-    8,
-    45,
-    62,
-    68,
-    60,
-    63,
-    18,
-    25,
-    85,
-    34,
-    57,
-    26,
+    70,
+    32,
+    14,
+    16,
     91,
-    35,
+    24,
+    74,
+    93,
+    67,
+    63,
+    31,
+    66,
+    15,
+    72,
+    60,
+    105,
+    98,
+    101,
+    62,
+    18,
+    73,
+    84,
+    52,
     28,
+    25,
+    65,
+    8,
+    46,
+    9,
+    61,
+    69,
+    3,
+    88,
+    97,
+    79,
+    26,
+    90,
+    86,
+    58,
+    27,
+    6,
+    49,
+    29,
+    45,
     7,
-    38,
-    86
+    30,
+    17,
+    39,
+    87
    ],
    "read": [
-    97,
-    20,
-    69
+    21,
+    70,
+    32
    ],
    "proof": null,
-   "best_text": "On the deck of the mobile launcher are 29 water nozzles. This deck deluge will start immediately after liftoff and will pour across the face of the launcher for 30 seconds at the rate of 50,000 gallons-per-minute. After 30 seconds, the flow will be reduced to 20,000 gallons-per-minute.\nThe flame trench is 58 feet wide and approximately six feet above mean sea level at the base. The height of the trench and deflector is approximately 42 feet.",
-   "seconds": 3.8
+   "best_text": "During coast periods between midcourse corrections, the spacecraft will be in the passive thermal control (PTC) or \"barbecue\" mode in which the spacecraft will rotate slowly about one axis to stabilize spacecraft thermal response to the continuous solar exposure.\nThe first of two lunar orbit insertion burns will be made at 75:54:28 GET at an altitude of about 80 nm above the Moon. LOI-1 will have a nominal retrograde velocity change of 2,924 fps and will insert Apollo 11 into a 60x170-nm elliptical lunar orbit.",
+   "seconds": 5.6
   },
   {
    "question": "How many parachutes slow the capsule before it hits the water?",
    "reranked": false,
    "found": [
-    96,
-    71,
-    68,
-    64,
+    98,
     69,
-    13,
-    26,
-    103,
+    72,
+    65,
+    70,
     14,
+    8,
+    105,
+    27,
     60,
     15,
-    97,
-    66,
-    8,
-    30,
-    93,
-    59,
-    85,
-    73,
-    89,
-    25,
-    7,
-    24,
-    28,
-    83,
-    33,
-    86,
-    17,
-    62,
-    38,
-    65,
     61,
-    27,
-    31,
-    87,
-    99,
     45,
-    95,
-    91,
-    51,
-    57,
-    90,
-    20,
-    92,
-    10,
-    34,
-    35,
-    21,
-    18,
-    63,
-    11,
-    16,
-    58,
-    2,
-    19,
-    1,
-    9,
-    23,
-    29,
-    88,
-    41,
-    98,
-    94,
-    76,
-    39,
-    84,
-    6,
-    104,
-    81,
-    53,
-    44,
-    82,
-    106,
-    102,
-    3,
-    42,
-    54,
-    101,
-    56,
-    40,
-    80,
-    22,
-    49,
-    50,
-    37,
     74,
-    70,
-    32,
-    55,
-    105,
-    52,
-    79,
-    12,
-    46,
-    5,
-    72,
-    48,
-    78,
-    36,
+    16,
+    63,
+    18,
+    31,
+    26,
     67,
-    47,
-    100,
+    87,
+    90,
+    91,
+    39,
+    29,
+    21,
+    86,
+    84,
+    25,
+    66,
+    7,
+    97,
+    28,
+    32,
+    62,
+    73,
+    6,
+    9,
+    49,
+    30,
+    88,
+    52,
+    101,
+    24,
+    79,
+    17,
+    58,
+    3,
+    46,
+    93,
+    10,
+    19,
+    106,
+    94,
+    59,
+    2,
+    20,
+    22,
+    82,
+    95,
+    42,
+    92,
+    64,
+    35,
+    108,
+    34,
+    55,
+    41,
+    96,
+    11,
     43,
-    77,
+    57,
+    50,
+    89,
+    103,
+    85,
+    23,
+    38,
+    71,
+    99,
+    104,
+    36,
+    37,
+    40,
+    78,
+    76,
+    4,
+    83,
     75,
-    4
+    5,
+    53,
+    56,
+    1,
+    51,
+    81,
+    77,
+    13,
+    33,
+    54,
+    100,
+    80,
+    68,
+    48,
+    102,
+    44,
+    12,
+    107,
+    47
    ],
    "compared": [],
    "read": [
-    96,
-    71,
-    68,
-    64,
-    69
+    98,
+    69,
+    72,
+    65,
+    70
    ],
    "proof": null,
-   "best_text": "There it picks up the mobile service structure and moves it to the launch pad. At the pad, the huge tower is lowered and secured to four mount mechanisms.\nThe mobile service structure remains in position until about T-11 hours when it is removed from its mounts and returned to the parking area.\nA water deluge system will provide a million gallons of industrial water for cooling and fire prevention during launch of Apollo 11. Once the service arms are retracted at liftoff, a spray system will come on to cool these arms from the heat of the five Saturn F-1 engines during liftoff.",
-   "seconds": 2.8
+   "best_text": "At the pad, the huge tower is lowered and secured to four mount mechanisms.\nThe mobile service structure remains in position until about T-11 hours when it is removed from its mounts and returned to the parking area.\nA water deluge system will provide a million gallons of industrial water for cooling and fire prevention during launch of Apollo 11. Once the service arms are retracted at liftoff, a spray system will come on to cool these arms from the heat of the five Saturn F-1 engines during liftoff.\nOn the deck of the mobile launcher are 29 water nozzles.",
+   "seconds": 4.0
   }
  ]
 }

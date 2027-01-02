@@ -25,7 +25,7 @@ def p(*texts: str) -> str:
 
 def test_paragraphs_and_tables():
     table = f"<w:tbl><w:tr><w:tc>{p('Hotel')}</w:tc><w:tc>{p('140 euros')}</w:tc></w:tr></w:tbl>"
-    text = read(word(p("Travel ", "policy") + table + p("कार्यालय 9 बजे खुलता है।")))
+    text, _ = read(word(p("Travel ", "policy") + table + p("कार्यालय 9 बजे खुलता है।")))
     assert text == "Travel policy\n\nHotel | 140 euros\n\nकार्यालय 9 बजे खुलता है।"
 
 

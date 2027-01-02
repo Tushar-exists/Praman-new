@@ -9,9 +9,11 @@ from dataclasses import asdict
 from . import evals, orders, pipeline
 from .config import Config
 from .documents import read, sentences, split
+from .headings import paths
 from .jobs import Job, Jobs
 from .limiter import Limiter, Room
 from .models import Models
+from .pipeline import NO_OUTLINE
 from .problem import Problem
 from .quotes import Texts, in_draft
 from .settings import Settings, Switches
@@ -59,6 +61,8 @@ class Engine:
     def save_settings(self, key_id: str, switches: Switches) -> dict:
         if switches.graph and not self.library(key_id).graph:
             raise Problem(422, "Build the knowledge graph first. Then this switch can work.")
+        if switches.outline and not self.library(key_id).outline:
+            raise Problem(422, NO_OUTLINE)
         settings = Settings(**switches.model_dump())
         if switches.limit:
             found = self._find_limit(key_id, switches, switches.limit)
@@ -83,7 +87,8 @@ class Engine:
     def _find_limit(self, key_id: str, switches: Switches, limit: int) -> dict:
         _, active = self.store.keys.active(key_id)
         wanted = switches.model_copy(update={"limit": None})
-        if Settings(**wanted.model_dump()).without_limit() != active.without_limit():
+        changed = Settings(**wanted.model_dump()).without_limit() != active.without_limit()
+        if changed or active.format != Settings().format:  # a limit is always of the newest format
             raise Problem(422, "Save these switches and run a test first. The limit builds on it.")
         run = self.fresh_run(key_id)
         if not run:
@@ -105,15 +110,16 @@ class Engine:
     def add_document(self, key_id: str, name: str, raw: bytes) -> dict:
         started = time.perf_counter()
         with self.desk.enter():
-            whole = read(raw, name)
+            whole, headings = read(raw, name)
             texts = split(whole)
         most = self.config.passages
         if len(texts) > most:  # said before the slow part, not after it
             raise Problem(413, f"This file has {len(texts)} passages. A key holds up to {most}.")
         with self.room.enter():
             texts, held_back = orders.separate(texts, self.models.is_order)
+            above = paths(whole, texts, headings)
             added = self.store.documents.add(
-                key_id, name, whole, texts, held_back, self.models.embedder
+                key_id, name, whole, texts, held_back, above, self.models.embedder
             )
         return added | {"seconds": round(time.perf_counter() - started, 1)}
 
@@ -254,7 +260,7 @@ class Engine:
         with_answer = [q for q in choose if q["answer"] is not None]
         without = [q for q in choose if q["answer"] is None][: CHOOSE_WITH // 4]
         choose = with_answer[: CHOOSE_WITH - len(without)] + without
-        combinations = len(evals.COMBINATIONS) + bool(library.graph)
+        combinations = len(evals.combinations(library))
 
         def work(job: Job) -> None:
             self.store.tests.mark_used(key_id, [q["id"] for q in choose])

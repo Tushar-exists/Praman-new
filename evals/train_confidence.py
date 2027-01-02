@@ -76,12 +76,12 @@ def learn(rows: list[dict]) -> list[float]:
     """Logistic regression by Newton's method. Returns the base, then a weight for each sign."""
     signs = [(answer, *numbers) for row in rows for answer, *numbers in row["signs"]]
     known = [is_right(answer, row["answers"]) for row in rows for answer, *_ in row["signs"]]
-    x = np.array([[1.0, reader, lead, rerank or 0.0] for _, reader, lead, rerank in signs])
+    x = np.array([[1.0, *(number or 0.0 for number in numbers)] for _, *numbers in signs])
     y = np.array(known, dtype=float)
     size = x.std(axis=0)
     size[size == 0] = 1  # the base, and a rerank score that is never there
     x = x / size
-    weights, small = np.zeros(4), np.diag([1e-6, PENALTY, PENALTY, PENALTY])
+    weights, small = np.zeros(len(size)), np.diag([1e-6, *[PENALTY] * (len(size) - 1)])
     for _ in range(30):
         p = 1 / (1 + np.exp(-x @ weights))
         bend = x.T @ (x * (p * (1 - p))[:, None]) + small
@@ -132,7 +132,7 @@ def fit() -> None:
             for half in ("choose", "check")
         )
         weights = learn(choose)
-        print(f"\n{name}: base, reader, lead, rerank = {weights}")
+        print(f"\n{name}: base, reader, lead, rerank, and place if it was used = {weights}")
         print("answer above | to choose with (unseen fifths) | to check with")
         unseen, checked = tried_on_unseen(choose), best_answers(check, weights)
         for step in range(8, 19):

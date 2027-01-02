@@ -1,20 +1,26 @@
 """One question, from the settings to an answer with its proof."""
 
+import math
 import time
 from collections.abc import Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 
-from .confidence import chance, leads
+from .confidence import NOBODY, chance, leads
 from .library import Library
-from .models import Models
-from .search.fuse import fuse
+from .models import Models, Span
+from .search.fuse import K_TRUSTED, fuse, trusted
 from .search.meaning import nearest
 from .search.rerank import rerank
 from .search.second_look import is_weak, look_again
 from .settings import Settings
 
 WIDE = 100  # passages that each search returns
+OLD_MODEL = "A file was read by an older model. Upload it again."
+NO_OUTLINE = (
+    "No document has headings to search by. If yours do and were added before outline search was, "
+    "upload them again."
+)
 READ_UNRANKED = 5  # without reranking, the right passage often stands lower
 
 
@@ -70,7 +76,7 @@ def find(question: str, library: Library, settings: Settings, models: Models, mo
     ranking = next(iter(searches.values()))
     if len(searches) > 1:
         with result.step("fuse"):
-            ranking = result.lists["fuse"] = fuse(*searches.values())
+            ranking = result.lists["fuse"] = _join(question, searches, library, settings)
     if not ranking:
         result.reason = "nothing_found"
         return result
@@ -93,7 +99,7 @@ def find(question: str, library: Library, settings: Settings, models: Models, mo
 
 
 def _search(question, library, settings, models, result) -> dict[str, list[int]]:
-    found = {}
+    found, vector = {}, None
     if settings.words:
         if library.words.can_match(question):
             with result.step("words"):
@@ -106,7 +112,7 @@ def _search(question, library, settings, models, result) -> dict[str, list[int]]
                 vector = models.embedder.question(question)
                 found["meaning"] = nearest(library.vectors, vector, WIDE)
         else:
-            result.skipped["meaning"] = "A file was read by an older model. Upload it again."
+            result.skipped["meaning"] = OLD_MODEL
     if settings.graph:
         things = library.graph.named(question)
         if things:
@@ -114,7 +120,27 @@ def _search(question, library, settings, models, result) -> dict[str, list[int]]
                 found["graph"] = library.graph.search(things, settings.graph_steps, WIDE)
         else:
             result.skipped["graph"] = "The question names nothing that is in the graph."
+    if settings.outline:
+        if library.vectors is None:
+            result.skipped["outline"] = OLD_MODEL
+        elif not library.outline:
+            result.skipped["outline"] = NO_OUTLINE
+        else:
+            with result.step("outline"):
+                if vector is None:
+                    vector = models.embedder.question(question)
+                found["outline"] = library.outline.search(library.vectors, vector, WIDE)
     return found
+
+
+def _join(question, searches, library, settings) -> list[int]:
+    if settings.format == 1:
+        return fuse(*searches.values())
+    lists: dict[str, list[int] | dict[int, float]] = dict(searches)
+    if "words" in searches:
+        holders = library.words.holders(question)
+        lists["words"] = trusted(searches["words"], holders, len(library.texts))
+    return fuse(*lists.values(), k=K_TRUSTED)
 
 
 def _reorder(question, ranking, library, settings, models, result) -> dict[int, float]:
@@ -143,13 +169,20 @@ def _read(question, rerank_scores, settings, models, result) -> None:
     texts = [source.text for source in result.sources]
     with result.step("read"):
         spans = models.reader.read(question, texts)
+    spans = [
+        span if _is_sound(span, text) else Span(0, 0, NOBODY)
+        for text, span in zip(texts, spans, strict=True)
+    ]
     places = [_tidy(text, span.start, span.end) for text, span in zip(texts, spans, strict=True)]
     answers = [text[start:end] for text, (start, end) in zip(texts, places, strict=True)]
     scores = [span.score for span in spans]
-    result.signs = list(zip(answers, scores, leads(answers, scores), rerank_scores, strict=True))
-    chances = [
-        chance(reader, lead, fit) if answer else 0.0 for answer, reader, lead, fit in result.signs
-    ]
+    signs = [answers, scores, leads(answers, scores), rerank_scores]
+    # The place in the meaning search is a sign of its own, where both that and the reranker ran.
+    if settings.format == 2 and settings.rerank and "meaning" in result.lists:
+        signs[2] = leads(answers, scores, [span.rival for span in spans])
+        signs.append([math.log(s.ranks.get("meaning", WIDE + 1)) for s in result.sources])
+    result.signs = list(zip(*signs, strict=True))
+    chances = [chance(*numbers) if answer else 0.0 for answer, *numbers in result.signs]
     best = max(range(len(chances)), key=chances.__getitem__)
     result.confidence = round(chances[best], 3)
     if answers[best]:
@@ -165,6 +198,11 @@ def _read(question, rerank_scores, settings, models, result) -> None:
         "before": texts[best][:start],
         "after": texts[best][end:],
     }
+
+
+def _is_sound(span: Span, text: str) -> bool:
+    """An answer must be a piece of its passage, with a real number for a score."""
+    return 0 <= span.start <= span.end <= len(text) and math.isfinite(span.score)
 
 
 def _tidy(text: str, start: int, end: int) -> tuple[int, int]:

@@ -50,7 +50,7 @@ class Folder:
             if known.get(name) == mark:
                 continue
             try:
-                self._read(name, mark)
+                orders = self._read(name, mark)
             except Problem as problem:
                 if problem.status == BUSY:
                     return  # the next round tries again
@@ -59,13 +59,18 @@ class Folder:
                 continue  # it is being written, or gone again
             else:
                 print(f"  ready  {name}  ({number} of {len(there)})", flush=True)
+                if orders:
+                    held = f"Not searched, because it looks like orders to an AI: {orders} passages"
+                    print(f"         {held}. See Documents in the browser.", flush=True)
             known[name] = mark
             self._save()
 
-    def _read(self, name: str, mark: list[int]) -> None:
+    def _read(self, name: str, mark: list[int]) -> int:
+        """Gives the number of parts that are held back."""
         if mark[1] > MOST_BYTES:
             raise Problem(413, f"It is larger than {MOST_BYTES // 1_000_000} MB.")
-        self._engine.add_document(self._key_id, name, (self.path / name).read_bytes())
+        raw = (self.path / name).read_bytes()
+        return self._engine.add_document(self._key_id, name, raw)["orders"]
 
     def watch(self) -> None:
         while True:

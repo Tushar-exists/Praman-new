@@ -133,7 +133,7 @@ def test_a_full_server_says_so_at_once(server, new_key, upload):
 
 def test_slow_files_leave_room_for_everything_else(server, new_key, monkeypatch):
     key, client, slow = new_key(), server(), threading.Event()
-    monkeypatch.setattr(documents, "read_pdf", lambda raw: slow.wait(20) and TOWER)
+    monkeypatch.setattr(documents, "read_pdf", lambda raw: (slow.wait(20) and TOWER, []))
 
     def send(number):
         url = f"/v1/documents?name={number}.pdf"

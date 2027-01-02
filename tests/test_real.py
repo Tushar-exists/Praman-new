@@ -9,6 +9,7 @@ from praman.config import Config
 from praman.engine import Engine
 from praman.models import Embedder, Models
 from praman.orders import OrderCheck
+from praman.problem import Problem
 from praman.server import create_app
 from praman.store import Store
 
@@ -65,6 +66,11 @@ def test_a_question_without_an_answer_is_refused(ask):
 @pytest.mark.parametrize("sign", ["東", "🗼", "a "])
 def test_the_longest_question_does_not_break_the_models(ask, sign):
     ask((sign * 500)[:499] + "?")
+
+
+def test_a_question_that_leaves_no_room_for_a_passage_is_explained():
+    with pytest.raises(Problem, match="too long"):
+        Models.load().reranker.scores("ﷺ" * 500, [HANDBOOK])
 
 
 def test_a_quoted_question_does_not_hide_an_order():
