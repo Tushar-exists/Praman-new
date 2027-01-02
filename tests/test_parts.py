@@ -4,7 +4,7 @@ import pytest
 from praman.confidence import chance, leads
 from praman.documents import TAIL, WORDS, split
 from praman.models import best_span
-from praman.search.fuse import fuse
+from praman.search.fuse import K_TRUSTED, fuse, trusted
 from praman.search.words import WordIndex, tokens
 
 
@@ -30,6 +30,45 @@ def test_a_stray_number_is_not_a_shared_word():
 
 def test_fusion_rewards_agreement():
     assert fuse([1, 2, 3], [3, 4, 1])[:2] == [1, 3]
+
+
+def test_fusion_without_trust_is_as_it_always_was():
+    """Saved versions use it, so its order must never change, not even between equal scores."""
+    assert fuse([7, 8, 9], [9, 5, 7, 6]) == [7, 9, 8, 5, 6]
+    assert fuse([1, 2], [2, 1]) == fuse([1, 2], [2, 1]) == [1, 2]
+    assert fuse([1, 2], [3, 4]) == [1, 3, 2, 4]
+
+
+def test_fusion_joins_any_number_of_lists():
+    assert fuse() == fuse([], []) == fuse({}, [], k=K_TRUSTED) == []
+    assert fuse([5, 3, 4], []) == fuse([], [5, 3, 4]) == [5, 3, 4]
+    assert fuse({1: 0.2, 2: 1.0}, [3, 2], [2, 4], [4, 3], k=K_TRUSTED)[0] == 2
+
+
+def test_a_shared_common_word_does_not_push_down_what_meaning_found():
+    meaning, size = list(range(100)), 1000
+    found = [500, 501, 502]
+    common = [*found, *range(600, 900)]  # a word like "the", in 303 of the 1000 passages
+    joined = fuse(trusted(found, [common], size), meaning, k=K_TRUSTED)
+    assert joined[:20] == meaning[:20]
+    assert fuse(found, meaning)[:2] == [500, 0]  # without trust, the accident came first
+
+
+def test_a_rare_name_is_still_found_when_meaning_misses_it():
+    found = [500, 501]
+    holders = [[500], [500, 501, *range(600, 900)]]  # the name stands in one passage only
+    trust = trusted(found, holders, 1000)
+    assert trust[500] > 0.8 and trust[501] < 0.3
+    joined = fuse(trust, list(range(100)), k=K_TRUSTED)
+    assert joined.index(500) < 5 and joined.index(501) > 20
+
+
+def test_trust_is_between_0_and_1_in_any_library():
+    assert trusted([], [], 0) == {} and trusted([0], [], 1) == {0: 0.0}
+    for size in (1, 2, 10_000):
+        for holding in {1, size}:
+            trust = trusted([0], [range(holding)], size)
+            assert 0 < trust[0] < 1
 
 
 @pytest.mark.parametrize(
