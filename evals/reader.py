@@ -13,6 +13,7 @@ with weights learned on A:
 2. Also more right answers when both may give 25 wrong ones.
 3. At the usual bar of 0.5, no more wrong answers than the product gives today."""
 
+import math
 import pickle
 import random
 import sys
@@ -20,18 +21,17 @@ from pathlib import Path
 
 import numpy as np
 
-from praman.confidence import NOBODY, RERANKED, leads
+from praman.confidence import RERANKED, leads
 from praman.evals import highest_share
-from praman.models import MAX_ANSWER_TOKENS
+from praman.models import Span, best_span
 from praman.pipeline import _tidy
 from praman.search.fuse import fuse
 from praman.settings import Settings
 
 from .check import chance as luck
-from .train_confidence import is_right
+from .train_confidence import best_answers, learn
 
 WIDE = 100
-TODAY, NEW = ("reader", "lead", "rerank"), ("reader", "clear", "rerank", "place")
 
 
 def product_reads(row: dict, settings: Settings) -> list[int]:
@@ -48,36 +48,30 @@ def product_reads(row: dict, settings: Settings) -> list[int]:
     return [i for i in best[: settings.read] if i in row["read"]]
 
 
-def rival_inside(read: dict) -> float:
-    """The score of the best words of this passage that lie fully before or after the answer."""
-    starts, ends = read["starts"].astype(float), read["ends"].astype(float)
-    every = np.ones((len(starts), len(starts)), bool)
-    allowed = np.triu(every) & ~np.triu(every, MAX_ANSWER_TOKENS)
-    scores = np.where(allowed, starts[:, None] + ends[None, :] - read["no_answer"], -np.inf)
-    first, last = np.unravel_index(np.argmax(scores), scores.shape)
-    before, after = scores[:first, :first], scores[last + 1 :, last + 1 :]
-    return max([NOBODY, *(float(part.max()) for part in (before, after) if part.size)])
+def span_of(read: dict) -> Span:
+    """What the product's own code makes of the saved numbers. They lack the first token, whose two
+    numbers together are the score of "no answer here"."""
+    starts = np.array([read["no_answer"], *read["starts"].astype(float)])
+    ends = np.array([0.0, *read["ends"].astype(float)])
+    inside = [None, *[1] * len(read["offsets"])]
+    return best_span(starts, ends, [(0, 0), *read["offsets"]], inside)
 
 
-def candidates(row: dict, texts: list[str]) -> list[dict]:
-    """The answer of each passage that is read, with its signs."""
-    places, answers = product_reads(row, Settings()), []
-    for i in places:
-        start, end = _tidy(texts[i], row["read"][i]["start"], row["read"][i]["end"])
-        answers.append(texts[i][start:end])
-    scores = [row["read"][i]["score"] for i in places]
-    found = []
-    for i, answer, score, lead in zip(places, answers, scores, leads(answers, scores), strict=True):
-        place = row["meaning"].index(i) + 1 if i in row["meaning"] else WIDE + 1
-        found.append(
-            {
-                **{"answer": answer, "right": is_right(answer, row["answers"])},
-                **{"reader": score, "lead": lead, "rerank": row["rerank"][i]},
-                "clear": min(lead, score - rival_inside(row["read"][i])),
-                "place": float(np.log(place)),
-            }
-        )
-    return found
+def with_signs(row: dict, texts: list[str]) -> dict:
+    """The answer of each passage that is read, with today's signs and with the new ones."""
+    places = product_reads(row, Settings())
+    spans = [span_of(row["read"][i]) for i in places]
+    marks = [_tidy(texts[i], span.start, span.end) for i, span in zip(places, spans, strict=True)]
+    answers = [texts[i][start:end] for i, (start, end) in zip(places, marks, strict=True)]
+    scores = [span.score for span in spans]
+    fits = [row["rerank"][i] for i in places]
+    ranks = {passage: rank for rank, passage in enumerate(row["meaning"], 1)}
+    stood = [math.log(ranks.get(i, WIDE + 1)) for i in places]
+    clear = leads(answers, scores, [span.rival for span in spans])
+    return {
+        "today": list(zip(answers, scores, leads(answers, scores), fits, strict=True)),
+        "new": list(zip(answers, scores, clear, fits, stood, strict=True)),
+    }
 
 
 def load(folder: Path) -> dict[str, list[dict]]:
@@ -92,48 +86,26 @@ def load(folder: Path) -> dict[str, list[dict]]:
             halves["A" if number in first else "B"].append(
                 {
                     **{"from": name, "kind": row["kind"], "answers": row["answers"]},
-                    "found": candidates(row, texts),
+                    **with_signs(row, texts),
                 }
             )
     return halves
 
 
-def learn(rows: list[dict], signs: tuple) -> np.ndarray:
-    """Logistic regression, as in train_confidence.py, for any number of signs."""
-    found = [one for row in rows for one in row["found"]]
-    x = np.array([[1.0, *(one[sign] for sign in signs)] for one in found])
-    y = np.array([one["right"] for one in found], float)
-    size = np.array([1.0, *x[:, 1:].std(axis=0)])
-    x, weights = x / size, np.zeros(len(size))
-    small = np.diag([1e-6, *[1.0] * len(signs)])
-    for _ in range(30):
-        p = 1 / (1 + np.exp(-x @ weights))
-        bend = x.T @ (x * (p * (1 - p))[:, None]) + small
-        weights -= np.linalg.solve(bend, x.T @ (p - y) + small @ weights)
-    return weights / size
+def using(rows: list[dict], signs: str) -> list[dict]:
+    """The rows as evals/train_confidence.py wants them."""
+    return [{"signs": row[signs], "answers": row["answers"]} for row in rows]
 
 
-def answer(rows: list[dict], signs: tuple, weights) -> list[tuple[float, bool]]:
+def answer(rows: list[dict], signs: str, weights) -> list[tuple[float, bool]]:
     """For each question: the chance of its likeliest answer, and whether it is right."""
-    made = []
-    for row in rows:
-        sums = [
-            weights[0] + sum(w * one[sign] for w, sign in zip(weights[1:], signs, strict=True))
-            for one in row["found"]
-        ]
-        chances = [
-            1 / (1 + np.exp(-total)) if one["answer"] else 0.0
-            for total, one in zip(sums, row["found"], strict=True)
-        ]
-        best = int(np.argmax(chances))
-        made.append((float(chances[best]), row["found"][best]["right"]))
-    return made
+    return [(chance, right) for chance, right, _ in best_answers(using(rows, signs), weights)]
 
 
-def unseen_fifths(rows: list[dict], signs: tuple) -> list[tuple[float, bool]]:
+def unseen_fifths(rows: list[dict], signs: str) -> list[tuple[float, bool]]:
     made = [(0.0, False)] * len(rows)
     for part in range(5):
-        weights = learn([row for i, row in enumerate(rows) if i % 5 != part], signs)
+        weights = learn(using([row for i, row in enumerate(rows) if i % 5 != part], signs))
         made[part::5] = answer(rows[part::5], signs, weights)
     return made
 
@@ -183,18 +155,18 @@ def show(rows: list[dict], made: dict[str, list[tuple[float, bool]]]) -> None:
 def main(folder: Path) -> None:
     halves = load(folder)
     a, b = halves["A"], halves["B"]
-    weights = {signs: learn(a, signs) for signs in (TODAY, NEW)}
+    weights = {signs: learn(using(a, signs)) for signs in ("today", "new")}
     on_a = {
-        "product now": answer(a, TODAY, RERANKED),
-        "today, learned on A": unseen_fifths(a, TODAY),
-        "new": unseen_fifths(a, NEW),
+        "product now": answer(a, "today", RERANKED),
+        "today, learned on A": unseen_fifths(a, "today"),
+        "new": unseen_fifths(a, "new"),
     }
     on_b = {
-        "product now": answer(b, TODAY, RERANKED),
-        "today, learned on A": answer(b, TODAY, weights[TODAY]),
-        "new": answer(b, NEW, weights[NEW]),
+        "product now": answer(b, "today", RERANKED),
+        "today, learned on A": answer(b, "today", weights["today"]),
+        "new": answer(b, "new", weights["new"]),
     }
-    print("weights:", {signs: w.round(3).tolist() for signs, w in weights.items()})
+    print("weights:", weights)
     for half, rows, made in (("A (unseen fifths)", a, on_a), ("B", b, on_b)):
         print(
             f"\n{half}: {len(rows)} questions, {sum(bool(r['answers']) for r in rows)} answerable"

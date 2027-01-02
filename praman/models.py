@@ -13,6 +13,8 @@ from pathlib import Path
 
 import numpy as np
 
+from .confidence import NOBODY
+
 # Without this, converting a model reports to Google Analytics. Read by OpenVINO when it loads.
 os.environ["OPENVINO_TELEMETRY_OPTOUT"] = "1"
 
@@ -169,6 +171,7 @@ class Span:
     start: int
     end: int
     score: float  # how much likelier these words are than "no answer here"
+    rival: float = NOBODY  # the same for the best words fully before or after these
 
 
 class Reader:
@@ -185,15 +188,23 @@ class Reader:
 
 
 def best_span(starts, ends, offsets, sequence_ids) -> Span:
-    """The best start and end inside the passage, with the end after the start and close to it."""
-    inside = np.array([s == 1 for s in sequence_ids])
-    scores = np.where(inside, starts, -np.inf)[:, None] + np.where(inside, ends, -np.inf)[None, :]
-    every = np.ones_like(scores, dtype=bool)
-    scores = np.where(np.triu(every) & ~np.triu(every, MAX_ANSWER_TOKENS), scores, -np.inf)
-    first, last = np.unravel_index(np.argmax(scores), scores.shape)
+    """The best start and end inside the passage, with the end after the start and close to it.
+    Without one good number there is no answer: a place without words, and the lowest score."""
     no_answer = starts[0] + ends[0]
+    inside = np.array([s == 1 for s in sequence_ids])
+    starts = np.where(inside & np.isfinite(starts), starts, -np.inf)
+    ends = np.where(inside & np.isfinite(ends), ends, -np.inf)
+    scores = starts[:, None] + ends[None, :]
+    every = np.ones_like(scores, dtype=bool)
+    allowed = np.triu(every) & ~np.triu(every, MAX_ANSWER_TOKENS) & np.isfinite(scores)
+    if not allowed.any() or not np.isfinite(no_answer):
+        return Span(0, 0, NOBODY)
+    scores = np.where(allowed, scores, -np.inf)
+    first, last = np.unravel_index(np.argmax(scores), scores.shape)
+    others = scores[:first, :first], scores[last + 1 :, last + 1 :]
+    rival = max([NOBODY, *(float(part.max() - no_answer) for part in others if part.size)])
     return Span(
-        int(offsets[first][0]), int(offsets[last][1]), float(scores[first, last] - no_answer)
+        int(offsets[first][0]), int(offsets[last][1]), float(scores[first, last] - no_answer), rival
     )
 
 

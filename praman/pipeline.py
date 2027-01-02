@@ -1,13 +1,14 @@
 """One question, from the settings to an answer with its proof."""
 
+import math
 import time
 from collections.abc import Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 
-from .confidence import chance, leads
+from .confidence import NOBODY, chance, leads
 from .library import Library
-from .models import Models
+from .models import Models, Span
 from .search.fuse import fuse
 from .search.meaning import nearest
 from .search.rerank import rerank
@@ -143,13 +144,20 @@ def _read(question, rerank_scores, settings, models, result) -> None:
     texts = [source.text for source in result.sources]
     with result.step("read"):
         spans = models.reader.read(question, texts)
+    spans = [
+        span if _is_sound(span, text) else Span(0, 0, NOBODY)
+        for text, span in zip(texts, spans, strict=True)
+    ]
     places = [_tidy(text, span.start, span.end) for text, span in zip(texts, spans, strict=True)]
     answers = [text[start:end] for text, (start, end) in zip(texts, places, strict=True)]
     scores = [span.score for span in spans]
-    result.signs = list(zip(answers, scores, leads(answers, scores), rerank_scores, strict=True))
-    chances = [
-        chance(reader, lead, fit) if answer else 0.0 for answer, reader, lead, fit in result.signs
-    ]
+    signs = [answers, scores, leads(answers, scores), rerank_scores]
+    # The place in the meaning search is a sign of its own, where both that and the reranker ran.
+    if getattr(settings, "signs", 1) == 2 and settings.rerank and "meaning" in result.lists:
+        signs[2] = leads(answers, scores, [span.rival for span in spans])
+        signs.append([math.log(s.ranks.get("meaning", WIDE + 1)) for s in result.sources])
+    result.signs = list(zip(*signs, strict=True))
+    chances = [chance(*numbers) if answer else 0.0 for answer, *numbers in result.signs]
     best = max(range(len(chances)), key=chances.__getitem__)
     result.confidence = round(chances[best], 3)
     if answers[best]:
@@ -165,6 +173,11 @@ def _read(question, rerank_scores, settings, models, result) -> None:
         "before": texts[best][:start],
         "after": texts[best][end:],
     }
+
+
+def _is_sound(span: Span, text: str) -> bool:
+    """An answer must be a piece of its passage, with a real number for a score."""
+    return 0 <= span.start <= span.end <= len(text) and math.isfinite(span.score)
 
 
 def _tidy(text: str, start: int, end: int) -> tuple[int, int]:
