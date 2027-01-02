@@ -1,0 +1,51 @@
+# Tries other ways to cut documents into passages: see evals/passages.py.
+name: Passages
+
+on:
+  push:
+    branches: [techniques]
+    paths: [.github/workflows/passages.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cut:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        set: [choose, mlqa]
+        way: [before, now, "60", "160", overlap]
+        part: [1, 2]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # "before" reads an older commit
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/huggingface
+          key: models-${{ hashFiles('praman/models.py', 'uv.lock') }}
+      - run: uv sync --frozen
+      - run: uv run python -m evals.passages ${{ matrix.set }} ${{ matrix.way }} ${{ matrix.part }} 2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: cut ${{ matrix.set }} ${{ matrix.way }} ${{ matrix.part }}
+          path: data/signals/passages
+          retention-days: 30
+  together:
+    needs: cut
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          path: data/signals/passages
+          merge-multiple: true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: passages
+          path: data/signals/passages
+          retention-days: 30

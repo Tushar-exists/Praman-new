@@ -26,7 +26,9 @@ import sys
 import time
 import zipfile
 from collections import Counter, defaultdict
+from collections.abc import Callable
 from pathlib import Path
+from typing import Literal
 
 import httpx
 import numpy as np
@@ -349,7 +351,7 @@ def plain(title: str) -> str:
 
 
 def fresh(part: int, parts: int, most: int | None = None) -> None:
-    """Answers each question three times: as older versions do, as new ones do, and with the idea."""
+    """Answers each question three times: as older versions do, as new ones do, with the idea."""
     documents, asked = fresh_questions()
     count = Counter((q["kind"], bool(q["answers"])) for q in asked)
     print(len(documents), "documents,", dict(count), flush=True)
@@ -372,11 +374,12 @@ def fresh(part: int, parts: int, most: int | None = None) -> None:
 
     for q in asked[part - 1 :: parts][:most]:
         outcome = {}
-        for name, search, version in (
+        ways: list[tuple[str, Callable, Literal[1, 2]]] = [
             ("before", nearest, 1),  # how versions of format 1 join and judge
             ("today", nearest, 2),
             (CHOSEN, changed, 2),
-        ):
+        ]
+        for name, search, version in ways:
             pipeline.nearest = search
             settings = Settings(format=version)
             answer = pipeline.ask(q["question"], library, settings, models).answer
