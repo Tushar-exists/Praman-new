@@ -29,7 +29,7 @@ Upload documents and ask. Praman returns **the exact words that answer you, mark
 **On a folder of yours,** with [uv](https://docs.astral.sh/uv/getting-started/installation/):
 
 ```bash
-uvx --torch-backend cpu --from https://github.com/Tushar-exists/Praman-new/releases/download/v0.2.0/praman-0.2.0-py3-none-any.whl python -m praman ~/contracts
+uvx --torch-backend cpu --from https://github.com/Tushar-exists/Praman-new/releases/download/v0.2.1/praman-0.2.1-py3-none-any.whl python -m praman ~/contracts
 ```
 
 It reads the PDF, Word, text and Markdown files in that folder, prints a link for the browser and one line for Claude Code, and keeps up when a file changes. The folder itself is never changed. Data and keys are in `~/.praman`.

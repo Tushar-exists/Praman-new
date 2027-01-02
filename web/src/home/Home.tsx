@@ -27,7 +27,7 @@ const TECHNIQUES = [
   ["Hidden orders", "Holds back passages that try to give orders to the AI, until you decide."],
 ];
 
-const ON_A_FOLDER = `uvx --torch-backend cpu --from ${GITHUB}/releases/download/v0.2.0/praman-0.2.0-py3-none-any.whl python -m praman ~/contracts`;
+const ON_A_FOLDER = `uvx --torch-backend cpu --from ${GITHUB}/releases/download/v0.2.1/praman-0.2.1-py3-none-any.whl python -m praman ~/contracts`;
 const RUN_IT = `git clone ${GITHUB}
 cd Praman-new
 docker compose up`;
