@@ -27,6 +27,7 @@ const TECHNIQUES = [
   ["Hidden orders", "Holds back passages that try to give orders to the AI, until you decide."],
 ];
 
+const ON_A_FOLDER = `uvx --torch-backend cpu --from ${GITHUB}/releases/download/v0.2.0/praman-0.2.0-py3-none-any.whl python -m praman ~/contracts`;
 const RUN_IT = `git clone ${GITHUB}
 cd Praman-new
 docker compose up`;
@@ -43,8 +44,8 @@ export function Home() {
             Every answer, with its proof.
           </h1>
           <p className="mx-auto mt-6 max-w-xl text-lg text-balance text-soft">
-            Ask your documents and get the exact words that answer you. Or paste what your AI wrote, and see whether
-            every quote in it really stands there.
+            Ask your documents and get the exact words that answer you, with the source. Then test it on your own
+            files, and see how often it is right.
           </p>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
             <a {...to("/new")} className={look("main", true)}>
@@ -66,14 +67,6 @@ export function Home() {
         <div className="min-h-[46rem] px-4">
           <Ready from={sample}>{(found) => <Demo sample={found} />}</Ready>
         </div>
-
-
-        <Part
-          title="Check what your AI quotes"
-          about="AI tools change a number or invent a sentence, and it still looks like a quote. Praman looks up each one word for word. This check is live, against NASA's press kit for Apollo 11."
-        >
-          <CheckDraft secret={SAMPLE.secret} start={SAMPLE_DRAFT} auto />
-        </Part>
 
         <Part
           title="Know how often it is right"
@@ -104,12 +97,21 @@ export function Home() {
           </dl>
         </Part>
 
+        <Part
+          title="Check a quote"
+          about="Paste a text, and Praman looks up every quote in it word for word. No AI is used for this. It runs live here, against NASA's press kit for Apollo 11."
+        >
+          <CheckDraft secret={SAMPLE.secret} start={SAMPLE_DRAFT} auto />
+        </Part>
 
         <Part
           title="Run it yourself"
-          about="Free and open source. One server and one file for the data. Your documents never leave your machine, and no GPU is needed."
+          about="Free and open source. Point it at a folder, and it keeps up when a file changes. Your documents never leave your machine, and no GPU is needed."
         >
-          <Code title="With Docker" text={RUN_IT} />
+          <div className="space-y-4">
+            <Code title="On a folder, with uv" text={ON_A_FOLDER} wrap />
+            <Code title="As a server, with Docker" text={RUN_IT} />
+          </div>
           <a
             href={GITHUB}
             className="mt-5 inline-flex items-center gap-1 text-sm font-medium underline decoration-ink/25 underline-offset-4 hover:decoration-ink"

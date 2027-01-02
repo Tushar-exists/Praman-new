@@ -90,6 +90,7 @@ praman/
   pipeline.py    one question, from the settings to an answer with its proof
   evals.py       test questions and scores
   mcp_server.py  the MCP address
+  folder.py      `python -m praman FOLDER`: keeps a folder of this computer searchable
   pdf_file.py    reads a PDF in a process of its own, with a time limit
   backup.py      copies the database while the server runs
 web/             the site: home page and dashboard
@@ -224,6 +225,7 @@ The site replaces `PRAMAN_URL`. It never puts the key itself in the prompt.
 - One text length after another made OpenVINO keep more and more memory, from 3.3 to 5.6 GB. Lengths are rounded up to 32 tokens.
 - Two public tests, SQuAD 2.0 and XQuAD, are made from the same articles. Check for overlap before calling a test "unseen".
 - 1,858 altered quotes were all caught, and still four kinds of lie got through: "[not]", "(500)", "- 5" and "-$5". A script only tests what its writer thought of, so ask somebody else to attack.
+- Windows can block the `praman.exe` that an installer makes, because nobody signed it. `python -m praman` works.
 - An order that quotes a whole question looked harmless, because most of its words are. The check also reads each text without its quotes.
 
 ## Working with the owner

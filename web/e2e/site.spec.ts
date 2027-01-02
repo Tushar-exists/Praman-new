@@ -33,7 +33,14 @@ test("from a new key to an answer, and through the versions", async ({ page }) =
   await expect(page.getByRole("listitem").filter({ hasText: "Version 1" })).toContainText("In use");
 });
 
-/** The first thing on the home page that a visitor can try: it has to catch the wrong number. */
+test("the link that is printed for a folder opens its project", async ({ page }) => {
+  await page.goto("/new#pk_sample");
+  await expect(page.getByRole("textbox", { name: "Key" })).toHaveValue("pk_sample");
+  await page.getByRole("button", { name: "Open project" }).click();
+  await expect(page).toHaveURL(/\/app\/ask$/);
+});
+
+/** It has to catch the wrong number. */
 test("a draft with a wrong quote is caught", async ({ page }) => {
   await page.goto("/app/check");
   const draft = page.getByRole("textbox", { name: "Draft" });

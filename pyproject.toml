@@ -39,7 +39,7 @@ version = { attr = "praman.__version__" }
 
 [tool.setuptools]
 packages = ["praman", "praman.routes", "praman.sample", "praman.search", "praman.store"]
-package-data = { praman = ["llms.txt", "orders.npz", "sample/*.md", "sample/*.json"] }
+package-data = { praman = ["llms.txt", "orders.npz", "sample/*.md", "sample/*.json", "site/**/*"] }
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

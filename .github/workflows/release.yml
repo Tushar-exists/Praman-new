@@ -48,7 +48,13 @@ jobs:
           subject-name: ${{ steps.image.outputs.name }}
           subject-digest: ${{ steps.image.outputs.digest }}
           push-to-registry: true
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: The package for uvx
+        run: |
+          docker cp "$(docker ps -q | head -1):/app/web/dist" web/dist # the site that was just tried
+          python3 .github/wheel.py
+          uvx --torch-backend cpu --from dist/*.whl python -m praman /nothing 2>&1 | grep "There is no folder"
       - name: Release page, with notes made from the pull requests
         run: >
-          gh release create "$GITHUB_REF_NAME" --generate-notes
+          gh release create "$GITHUB_REF_NAME" dist/*.whl --generate-notes
           --notes "Image: \`${{ steps.image.outputs.name }}@${{ steps.image.outputs.digest }}\`"
