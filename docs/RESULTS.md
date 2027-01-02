@@ -62,7 +62,7 @@ How often the right passage is among the first 5 and the first 20, and the mean 
 | *Question in another language:* both, joined | 59% | 82% | 0.39 | 24% | 57% | 0.18 |
 | *Question in another language:* a new key | 90% | 92% | 0.76 | 68% | 70% | 0.62 |
 
-Counted are the questions where the right passage is known and was searched: 143 of 152 fresh ones and 291 of 300 from MLQA. In another language, as far as the test marks it, 49 and 150.
+Counted are the questions where the right passage is known and was searched: 143 of 152 fresh ones and 291 of 300 from MLQA. That leaves out 3 fresh questions whose answer the check for hidden orders had removed before the search. Count them as lost, and a new key has the right passage in the first 5 for 137 of 146, **94%** and not 96%. The README gives the 94%. In another language, as far as the test marks it, 49 and 150.
 
 **Joining the two searches still gives a worse order than meaning search alone,** but less so. In 0.2.1, 58% of the MLQA questions had the right passage in the first 20 after joining, and now 76% have. Word search stays, because it finds exact names and numbers that meaning search misses: when a question was only a rare name or number, the joined list had its passage in the first 20 for 80 of 80, and meaning search alone for 55.
 
