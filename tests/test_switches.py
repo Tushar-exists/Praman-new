@@ -1,5 +1,7 @@
 """Each switch really changes which steps run."""
 
+import json
+
 import pytest
 
 from praman import pipeline
@@ -131,3 +133,18 @@ def test_a_limit_needs_a_test_of_the_newer_format(engine):
     assert all(one["problem"].startswith("Save these") for one in engine.limits(key_id))
     engine.save_settings(key_id, Switches())
     assert all(one["problem"].startswith("Run a test") for one in engine.limits(key_id))
+
+
+def test_a_version_with_the_search_that_was_taken_out_still_opens(engine):
+    """0.3.0 saved one more switch. Without this, its keys could not be opened any more."""
+    key_id, _ = engine.store.keys.create("Test")
+    for searches, left in (
+        ({"words": True, "meaning": False, "outline": True}, (True, False)),
+        ({"words": False, "meaning": False, "outline": True}, (False, True)),
+    ):
+        saved = json.dumps(Settings().model_dump() | searches)
+        engine.store.keys._db.run("update versions set settings=? where key_id=?", saved, key_id)
+        settings = engine.store.keys.active(key_id)[1]
+        assert (settings.words, settings.meaning) == left
+    with pytest.raises(ValueError):
+        Switches.model_validate({"outline": True})

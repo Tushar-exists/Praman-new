@@ -112,6 +112,28 @@ def report(old: str, new: str) -> None:
         every += pairs
     print("\nAll three together")
     _changes(every)
+    _quieter(old, new)
+
+
+def _quieter(old: str, new: str) -> None:
+    """Is the new version better, or only more often silent? The old one gets a higher bar, until it
+    gives as many right answers as the new one. This describes. It is no way to choose a bar."""
+    for names in (("fresh", "mlqa", "squad"), ("fresh",), ("mlqa",), ("squad",)):
+        before, now = (
+            [row for name in names for row in load(folder, name).values()] for folder in (old, new)
+        )
+        right, wrong = (sum(row["outcome"] == one for row in now) for one in ("right", "wrong"))
+        given = [row for row in before if row["outcome"] in ("right", "wrong")]
+        given.sort(key=lambda row: -row["confidence"])
+        kept = Counter()
+        for row in given:
+            kept[row["outcome"]] += 1
+            if kept["right"] == right:
+                break
+        print(
+            f"  {', '.join(names)}: now {right} right, {wrong} wrong. Before, with a higher bar: "
+            f"{kept['right']} right, {kept['wrong']} wrong"
+        )
 
 
 def _line(label: str, rows: list[dict]) -> None:
@@ -126,7 +148,7 @@ def _changes(pairs: list[tuple[str, str]]) -> None:
     for name in ("right", "wrong"):
         gained = sum(a != name and b == name for a, b in pairs)
         lost = sum(a == name and b != name for a, b in pairs)
-        luck = chance(max(gained, lost), min(gained, lost))
+        luck = min(1.0, 2 * chance(max(gained, lost), min(gained, lost)))  # in both directions
         print(f"  {name}: {gained} new, {lost} gone. By luck alone: p = {luck:.3f}")
 
 

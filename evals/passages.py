@@ -33,7 +33,6 @@ from praman.library import Library
 from praman.models import Models
 from praman.pipeline import ask
 from praman.search.graph import Graph
-from praman.search.outline import Outline
 from praman.search.words import WordIndex, same
 from praman.settings import Settings
 from praman.store.documents import searchable
@@ -83,7 +82,7 @@ def measure(name: str, way: str, part: int, parts: int) -> list[dict]:
         print(len(pairs), "passages,", round(time.perf_counter() - start), "s to embed", flush=True)
         names, texts = map(list, zip(*pairs, strict=True))
         words = WordIndex(written)
-        opened.append(Library(names, texts, vectors, words, Graph({}, []), Outline([], {})))
+        opened.append(Library(names, texts, vectors, words, Graph({}, [])))
     rows = []
     for number, asked in list(enumerate(questions))[part - 1 :: parts]:
         library = opened[asked.library]

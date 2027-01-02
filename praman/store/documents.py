@@ -2,7 +2,6 @@
 
 import time
 from collections import OrderedDict
-from itertools import groupby
 from pathlib import Path
 
 import numpy as np
@@ -11,7 +10,6 @@ from ..library import Library
 from ..problem import Problem
 from ..quotes import Text
 from ..search.graph import Graph
-from ..search.outline import Outline
 from ..search.words import WordIndex
 from .db import NAMES_LEFT, Database
 
@@ -24,22 +22,11 @@ class Documents:
         self._open: OrderedDict[str, Library] = OrderedDict()
 
     def add(
-        self,
-        key_id: str,
-        name: str,
-        whole: str,
-        texts: list[str],
-        held_back: list[bool],
-        paths: list[tuple[str, ...]],
-        embedder,
+        self, key_id: str, name: str, whole: str, texts: list[str], held_back: list[bool], embedder
     ) -> dict:
-        """Replaces the document of the same name, if there is one. `paths` holds the headings above
-        each passage. Passages in a row with the same headings are one section."""
+        """Replaces the document of the same name, if there is one."""
         # The slow part comes first, so that nobody waits for the lock while a model works.
-        rows = [(path, len(list(same))) for path, same in groupby(paths)]
-        titles = [" > ".join(path) for path, _ in rows]
-        made = embedder.passages([searchable(name, text) for text in [*texts, *titles]])
-        vectors = [vector.astype("float32").tobytes() for vector in made]
+        vectors = embedder.passages([searchable(name, text) for text in texts])
         with self._db.lock, self._db.open() as db:
             mine = (key_id, name)
             replaced = db.execute("delete from documents where key_id=? and name=?", mine).rowcount
@@ -60,24 +47,11 @@ class Documents:
                 "insert into documents (key_id, name, embedder, created, whole) values (?,?,?,?,?)",
                 (key_id, name, embedder.name, time.time(), whole),
             ).lastrowid
-            section_of = []
-            for title, vector, (_, size) in zip(titles, vectors[len(texts) :], rows, strict=True):
-                section = None
-                if title:
-                    section = db.execute(
-                        "insert into sections (document_id, path, vector) values (?,?,?)",
-                        (document, title, vector),
-                    ).lastrowid
-                section_of += [section] * size
             db.executemany(
-                "insert into passages (document_id, text, vector, is_order, section) "
-                "values (?,?,?,?,?)",
+                "insert into passages (document_id, text, vector, is_order) values (?,?,?,?)",
                 [
-                    (document, *passage)
-                    for passage in zip(
-                        *(texts, vectors[: len(texts)], map(bool, held_back), section_of),
-                        strict=True,
-                    )
+                    (document, text, vector.astype("float32").tobytes(), bool(order))
+                    for text, vector, order in zip(texts, vectors, held_back, strict=True)
                 ],
             )
             self._changed(db, key_id, "replaced" if replaced else "added", name)
@@ -119,8 +93,7 @@ class Documents:
     def all(self, key_id: str) -> list[dict]:
         return self._db.all(
             "select documents.id, name, created, trusted, count(*) as passages, "
-            "sum(is_order) as orders, count(distinct section) as sections "
-            "from documents join passages on document_id=documents.id "
+            "sum(is_order) as orders from documents join passages on document_id=documents.id "
             "where key_id=? group by documents.id order by documents.id",
             key_id,
         )
@@ -179,7 +152,7 @@ class Documents:
 
     def _load(self, key_id: str, embedder_name: str) -> Library:
         rows = self._db.all(
-            "select passages.id, name, embedder, text, vector, section from passages "
+            "select passages.id, name, embedder, text, vector from passages "
             "join documents on documents.id=document_id "
             "where key_id=? and (is_order=0 or trusted=1) order by passages.id",
             key_id,
@@ -192,11 +165,6 @@ class Documents:
             key_id,
         )
         things = self._db.all("select id, name from things where key_id=?", key_id)
-        titles = self._db.all(
-            "select sections.id, vector from sections join documents on documents.id=document_id "
-            "where key_id=?",
-            key_id,
-        )
         same_model = all(row["embedder"] == embedder_name for row in rows)
         vectors = [np.frombuffer(row["vector"], dtype="float32") for row in rows]
         return Library(
@@ -211,10 +179,6 @@ class Documents:
                     for link in links
                     if link["passage_id"] in position
                 ],
-            ),
-            outline=Outline(
-                [row["section"] for row in rows],
-                {row["id"]: np.frombuffer(row["vector"], dtype="float32") for row in titles},
             ),
         )
 

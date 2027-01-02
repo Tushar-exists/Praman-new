@@ -7,7 +7,8 @@ One question can change by luck, so this fails only when a change is bigger than
 test, p < 0.05). It looks twice: at the questions that are no longer handled right, and at the
 answers that became wrong, because a wrong answer is worse than none. With 50 questions it sees only
 big changes, so it also lists every answer that became wrong. It compares with the run that is
-recorded in the repo, not with the last run, or many small losses would add up unseen."""
+recorded in the repo. Recording it again resets this, and small losses did add up that way: 17, 13
+and then 11 right. So docs/RESULTS.md lists every step."""
 
 import json
 import sys

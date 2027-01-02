@@ -14,7 +14,7 @@
 
 <p align="center"><img src="brand/demo.gif" width="100%" alt="Praman answers a question with the marked words of a document, refuses one that the document can't answer, drops a step when it is switched off, and shows its test results" /></p>
 
-<p align="center"><sub>The real product, filmed with version 0.2. Only the waiting time is cut, and a newer version can answer differently: 0.3 stays silent on the question about the ship.</sub></p>
+<p align="center"><sub>The real product, filmed. Only the waiting time is cut.</sub></p>
 
 Praman never writes an answer of its own, so it can't make one up. It can still pick the wrong words, so it measures itself, and the bad numbers are here too:
 
@@ -32,7 +32,7 @@ Praman never writes an answer of its own, so it can't make one up. It can still 
 **On a folder of yours,** with [uv](https://docs.astral.sh/uv/getting-started/installation/):
 
 ```bash
-uvx --torch-backend cpu --from https://github.com/Tushar-exists/Praman-new/releases/download/v0.3.0/praman-0.3.0-py3-none-any.whl python -m praman ~/contracts
+uvx --torch-backend cpu --from https://github.com/Tushar-exists/Praman-new/releases/download/v0.3.1/praman-0.3.1-py3-none-any.whl python -m praman ~/contracts
 ```
 
 It reads the PDF, Word, text and Markdown files in that folder, prints a link for the browser and one line for Claude Code, and keeps up when a file changes. The folder itself is never changed. Data and keys are in `~/.praman`. If Windows says that Application Control blocked a file, use Docker instead.
@@ -119,7 +119,6 @@ The models run on OpenVINO, which gives the same numbers as PyTorch in about hal
 - **Hidden orders are held back.** A passage that tries to give orders to the AI stays out of the search until you have read it. Not all of them are found.
 - **A check for quotes.** Paste a text, and every quote in it is looked up word for word, without any model.
 - **An experiment: a knowledge graph** that follows links between the things a question names ([graph.py](praman/search/graph.py)). On 10 questions that need two passages it made no difference: 1 right and 1 wrong, with it and without. So it is off for a new key.
-- **An experiment: outline search** finds the right section by the headings above it as well as its text, without any training ([outline.py](praman/search/outline.py)). It is inspired by [STAIR](https://arxiv.org/abs/2609.03874), and is not STAIR. On 1,800 questions about 6 textbooks the right section came first for 72.1% with it and 71.6% without, which can be luck. So it is off too.
 
 ## The 9 wrong answers of the sample
 

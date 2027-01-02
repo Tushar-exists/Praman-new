@@ -5,7 +5,6 @@ export type Switches = {
   meaning: boolean;
   graph: boolean;
   graph_steps: 1 | 2;
-  outline: boolean;
   rerank: boolean;
   compare: number;
   second_look: boolean;
@@ -29,7 +28,6 @@ export type Doc = {
   trusted: number;
   passages: number;
   orders: number;
-  sections: number;
 };
 export type Change = { id: number; at: number; action: string; name: string };
 export type Proof = { source: number; before: string; after: string };

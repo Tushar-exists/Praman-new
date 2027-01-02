@@ -52,7 +52,6 @@ This file is the plan. Steps 1 to 6 are built, and "Progress" at the end says wh
 | Meaning search | Finds similar meaning (vectors) | |
 | Knowledge graph | Follows links between things (needs a built graph) | 1 or 2 steps |
 | Reranking | A second model reorders what was found | how many to compare: 10 to 50 |
-| Outline search | Finds the section by its headings too. An experiment, off by default | |
 | Second look | Compares 30 more if the first try looks weak (needs reranking) | |
 | Limit on wrong answers | Stays silent more often | off, 5%, 10%, 20% |
 
@@ -86,9 +85,7 @@ praman/
   documents.py   PDF, Word, text and Markdown into passages that never cross a heading
   confidence.py  the chance that an answer is right, from four signs
   orders.py      finds text that gives orders to the AI, and holds back only those sentences
-  search/        one small file per technique: words, meaning, fuse, rerank, second_look, graph,
-                 outline
-  headings.py    the headings above each passage, for outline search
+  search/        one small file per technique: words, meaning, fuse, rerank, second_look, graph
   quotes.py      looks up a quote word for word, and says what differs. No model
   pipeline.py    one question, from the settings to an answer with its proof
   evals.py       test questions and scores
@@ -235,6 +232,8 @@ The site replaces `PRAMAN_URL`. It never puts the key itself in the prompt.
 - A better search model also found more wrong answers. The rule for taking it was written down before the test, which made saying no easy.
 - An order that quotes a whole question looked harmless, because most of its words are. The check also reads each text without its quotes.
 - Nine parts were improved one by one, each with its own good test. Together they gave fewer wrong answers, and also fewer right ones. Only a test of the whole, against the last release, showed that.
+- Fewer wrong answers can just mean more silence. Compare two versions at the same number of right answers: `evals/exam.py` does. 0.3.0 was mostly more silent, and worse in one English library.
+- Nothing new goes into the search without a fresh test set. The three exam sets have been looked at too often.
 - New ways to join and judge change the answers of saved versions. So a version stores its `format`: 1 keeps the old way, 2 is the new one.
 
 ## Working with the owner
