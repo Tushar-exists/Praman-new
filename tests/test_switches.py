@@ -10,7 +10,7 @@ OFF = {"words": False, "meaning": False, "rerank": False, "second_look": False}
 def key(new_key, upload):
     key = new_key()
     # 41 passages: more than the reranker compares at first, so a second look has work to do.
-    filler = " ".join(f"Finished item {i} " + "word " * 106 + "end." for i in range(40))
+    filler = " ".join(f"Finished item {i} " + "word " * 106 + "end." for i in range(41))
     upload(key, "guide.txt", f"Tokyo Tower was finished in 1958.\n\n{filler}")
     return key
 
