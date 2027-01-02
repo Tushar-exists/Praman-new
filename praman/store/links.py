@@ -59,10 +59,10 @@ class Links:
         """The things with the most links, or those whose name holds `search`, and the links
         between the ones shown."""
         things = self._db.all(
-            "select things.id, name, count(*) as links from things "
-            "join links on things.id in (source, target) "
-            "where key_id=? and instr(same_as, ?) group by things.id "
-            "order by links desc, name limit ?",
+            # Two counts, because each can use an index. One join would read every project's links.
+            "select id, name, (select count(*) from links where source=things.id) + "
+            "(select count(*) from links where target=things.id) as links from things "
+            "where key_id=? and instr(same_as, ?) and links > 0 order by links desc, name limit ?",
             *(key_id, same_as(search), most),
         )
         shown = [thing["id"] for thing in things]
