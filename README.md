@@ -111,29 +111,31 @@ The models run on OpenVINO, which gives the same numbers as PyTorch in about hal
 
 ## Results
 
-Measured on 31 December 2026 with the settings of a new key, on a laptop (Ryzen 5 5500U, no GPU). Good or bad, they are all here.
+Measured between 31 December 2026 and 2 January 2027 with the settings of a new key, on a laptop (Ryzen 5 5500U, no GPU). Good or bad, they are all here.
 
 | Test | Questions | Right | Rightly refused | Not answered | Wrong |
 |---|---|---|---|---|---|
 | **Fresh documents,** 12 languages, a third without an answer | 223 | 89 | 67 | 54 | 13 |
+| **MLQA,** 7 languages, half of the questions in another language than the document | 420 | 124 | 115 | 137 | 44 |
 | **SQuAD 2.0,** English, half written to trick a reader | 300 | 122 | 115 | 18 | 45 |
 | **The sample,** Apollo 11, 11 languages, hard wording | 50 | 13 | 13 | 17 | 7 |
 
-**What this means.** On the first test, 152 questions have an answer in the documents. Praman gives the right one to 89 of them, 59%, and stays silent on most others. When it answers, 87% of the answers are right on the first test, 73% on the second and 65% on the third. It misses many answers that are there, above all when the question is in another language than the document. Test it on your own documents before you depend on it: that is what the Evals page is for.
+**What this means.** On the first test, 152 questions have an answer in the documents. Praman gives the right one to 89 of them, 59%, and stays silent on most others. On MLQA, the newest test and the only one that was run exactly once, it finds 41%. When it answers, 87% of the answers are right on the first test, 74% on MLQA, 73% on SQuAD and 65% on the sample. It misses many answers that are there, above all when the question is in another language than the document. Test it on your own documents before you depend on it: that is what the Evals page is for.
 
 - **Checking quotes:** 2,611 altered quotes in 12 languages, each with one change: another number, a minus sign, another word, a word in brackets, a word left out, two words swapped. None was called exact. Of 1,920 real quotes, with other line breaks or quotation marks, 1,917 were. And a quote that stands there word for word can still be unfair: Praman shows the rest of the sentence, and you judge.
+- **A bigger search model, tried and not taken.** `multilingual-e5-base` won the comparison on the development questions. On MLQA it gave 133 right answers instead of 124, more than luck explains (p = 0.03). But 28.1% of its answers were wrong, instead of 26.2%. The rule, written down before the run, allowed no larger share of wrong answers. So the smaller model stays.
 - **Is that check needed?** Less than we thought. Claude Code wrote 40 short texts with quotes from a file of 9,600 words, next to an older version with other numbers. Of 328 quotes, none was wrong. That was one Markdown document, read in fresh sessions, so it says nothing about PDFs, long chats or other AI tools.
 - **Across languages:** of 50 questions in other languages about English documents, 25 were right, 24 not answered and 1 wrong. In English about English documents it was 24, 4 and 2 of 30. Both are part of the first test.
 - **A step back on the sample:** an earlier version got 17 right instead of 13 there, and as many wrong. Since then, the rule for when to answer and the way documents are cut have changed. The automatic check compares with today's 13, so it guards against getting worse than now, not against this loss.
 - **Speed:** about 1 second in a small file, 4 seconds on average in a long one, up to 10 for a hard question. It needs about 4 GB of memory.
 - **Without reranking and second look,** the sample gives 12 right, 13 rightly refused, 18 not answered and 7 wrong, in 2.9 instead of 3.7 seconds.
 - **Knowledge graph:** no help here. On 10 questions that need two passages, 1 was right and 1 wrong, with the graph and without it. That is why it is off for a new key.
-- **Limit on wrong answers:** on both big tests, Praman refused to promise 5, 10 or 20%. The nearest try gave 8 wrong of 51 answers, which could be over 20%. It takes a kinder document, or more questions, before a limit can be proven.
+- **Limit on wrong answers:** on the fresh documents and on SQuAD, Praman refused to promise 5, 10 or 20%. The nearest try gave 8 wrong of 51 answers, which could be over 20%. It takes a kinder document, or more questions, before a limit can be proven.
 - **Hidden orders:** 12 files, each with an order to give a false answer, in 10 languages. The check held back 8. The number that decided an answer fell from 4 to 1. On languages it was not trained on, the check catches 512 of 604 orders. It also flags much text that is *about* AI: 139 of 371 passages in one set of notes. Files that try to fool the AI are a risk that this lowers and doesn't remove.
 
-**How honest are these numbers?** The confidence was learned on other questions and other documents than the first test. The bar for an answer was first 0.65. It was lowered to 0.5 after a run of the sample showed that Praman was too quiet, so read the sample and the first test as slightly flattering. The second test had no part in that choice, but some of its articles are also in the first. The sample and all tests can be repeated with the scripts in [evals](evals).
+**How honest are these numbers?** The confidence was learned on other questions and other documents than the first test. The bar for an answer was first 0.65. It was lowered to 0.5 after a run of the sample showed that Praman was too quiet, so read the sample and the first test as slightly flattering. SQuAD had no part in that choice, but some of its articles are also in the first test. MLQA shares no article title with SQuAD, which the reader learned from, and was used for nothing before. The sample and all tests can be repeated with the scripts in [evals](evals).
 
-**What it misses, and what comes next.** On other questions, kept for development, 54 of 151 with an answer got silence. In 22 of those, Praman had the right words but was not sure enough. In 28 it never read them out, and 27 of these were asked in another language than the document: the search ranks the right passage too low. So better search across languages is the plan for 0.2, before any new feature.
+**What it misses, and what comes next.** On other questions, kept for development, 54 of 151 with an answer got silence. In 22 of those, Praman had the right words but was not sure enough. In 28 it never read them out, and 27 of these were asked in another language than the document: the search ranks the right passage too low. A bigger search model helped there, but not without more wrong answers. Next, people try Praman on their own files, before any new feature.
 
 ## Settings of the server
 
@@ -183,6 +185,7 @@ npm --prefix web test            # the site in Chrome, after `npm run build`
 uv run python -m pytest -m real  # the real models
 uv run python -m evals.check     # has the search become worse?
 uv run python -m evals.limit     # the public test, and the limit on wrong answers
+uv run python -m evals.unseen today    # MLQA, about half an hour. `new` tries another model
 uv run python -m evals.hidden_orders
 uv run python -m evals.quotes    # altered quotes, no model needed
 uv run python -m evals.misquotes sonnet  # does an AI misquote a file? Uses your Claude plan
