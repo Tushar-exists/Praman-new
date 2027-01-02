@@ -2,8 +2,9 @@
 
     python -m evals.baseline questions    # downloads the questions and documents of the exam
     python -m evals.baseline find         # the first 5 passages for each question
-    python -m evals.baseline ask haiku    # Claude answers from them, on the limits of a Claude plan
-    python -m evals.baseline report haiku data/exam/new    # next to the saved answers of Praman
+    python -m evals.baseline ask plain    # Claude answers from them, on the limits of a Claude plan
+    python -m evals.baseline ask strict   # the same with one sentence more: when in doubt, say no
+    python -m evals.baseline report plain data/exam/new    # next to the saved answers of Praman
 
 Plain RAG is what most people build first: meaning search, the best 5 passages, one language model
 and one prompt. It gets Praman's own passages and search model, so the only difference is what comes
@@ -11,7 +12,12 @@ after the search. It is asked for exact words, because the scorer compares words
 answers that way too.
 
 Fixed before the first answer: this prompt, 5 passages, one try for each question, the scorer of the
-exam, and nothing of Praman changes because of the result. `ask` can be stopped and started again:
+exam, and nothing of Praman changes because of the result. The prompt `plain` came into the repo
+together with its results, so only its writer can know that.
+
+`strict` was pushed before its run. It asks whether plain RAG can be as careful as Praman. The rule:
+with at least as many right answers as Praman (320) and no more wrong ones (87), plain RAG is better
+on both, and the README says so. Each prompt is tried once. `ask` can be stopped and started again:
 it keeps the answers it has."""
 
 import json
@@ -32,9 +38,15 @@ QUESTIONS, FOUND = SAVED / "questions.json", SAVED / "found.json"
 SETS = ("fresh", "mlqa", "squad")
 PASSAGES = 5
 NOTHING = "NOT FOUND"
-SYSTEM = f"""You answer questions from passages. Reply with the shortest exact words from the \
+MODEL = "claude-haiku-5-5"
+PLAIN = f"""You answer questions from passages. Reply with the shortest exact words from the \
 passages that answer the question, copied letter by letter in the language of the passage, and \
 nothing else. If the passages don't answer the question, reply {NOTHING}."""
+PROMPTS = {
+    "plain": PLAIN,
+    "strict": f"{PLAIN} A wrong answer is worse than none: unless you are sure that the words "
+    f"answer exactly what was asked, reply {NOTHING}.",
+}
 
 
 def questions() -> None:
@@ -75,11 +87,11 @@ def prompt(row: dict) -> str:
     return f"Passages:\n\n{passages}\n\nQuestion: {row['question']}"
 
 
-def reply(model: str, row: dict) -> str:
+def reply(way: str, row: dict) -> dict:
     """One fresh session without tools. The prompt goes in by stdin, so it can hold any sign."""
-    command = [shutil.which("claude") or "claude", "-p", "--model", model, "--tools", ""]
-    command += ["--system-prompt", SYSTEM, "--safe-mode", "--strict-mcp-config"]
-    command += ["--no-session-persistence"]
+    command = [shutil.which("claude") or "claude", "-p", "--model", MODEL, "--tools", ""]
+    command += ["--system-prompt", PROMPTS[way], "--safe-mode", "--strict-mcp-config"]
+    command += ["--no-session-persistence", "--output-format", "json"]
     alone = {k: v for k, v in os.environ.items() if not k.startswith("CLAUDE")}
     done = subprocess.run(  # noqa: S603
         command,
@@ -88,22 +100,30 @@ def reply(model: str, row: dict) -> str:
     )
     if done.returncode:
         raise RuntimeError(done.stdout[-300:] + done.stderr[-300:])
-    return done.stdout.strip()
+    said = json.loads(done.stdout)
+    used = said["usage"]
+    read = sum(
+        used.get(f"{kind}input_tokens", 0) for kind in ("", "cache_read_", "cache_creation_")
+    )
+    return {
+        **{"reply": said["result"].strip(), "ms": said["duration_api_ms"], "read": read},
+        **{"wrote": used["output_tokens"], "dollars": said["total_cost_usd"]},
+    }
 
 
-def saved(model: str) -> dict[tuple[str, int], str]:
-    file = SAVED / f"{model}.jsonl"
+def saved(way: str) -> dict[tuple[str, int], dict]:
+    file = SAVED / f"{way}.jsonl"
     lines = file.read_text("utf-8").splitlines() if file.exists() else []
-    return {(row["set"], row["number"]): row["reply"] for row in map(json.loads, lines)}
+    return {(row["set"], row["number"]): row for row in map(json.loads, lines)}
 
 
-def ask(model: str, most: int = 10_000) -> None:
-    have = saved(model)
+def ask(way: str, most: int = 10_000) -> None:
+    have = saved(way)
     rows = json.loads(FOUND.read_text("utf-8"))
     left = [row for row in rows if (row["set"], row["number"]) not in have][:most]
-    with ThreadPoolExecutor(6) as pool, (SAVED / f"{model}.jsonl").open("a", encoding="utf-8") as f:
-        for row, said in zip(left, pool.map(lambda row: reply(model, row), left), strict=True):
-            one = {"set": row["set"], "number": row["number"], "reply": said}
+    with ThreadPoolExecutor(6) as pool, (SAVED / f"{way}.jsonl").open("a", encoding="utf-8") as f:
+        for row, said in zip(left, pool.map(lambda row: reply(way, row), left), strict=True):
+            one = {"set": row["set"], "number": row["number"]} | said
             f.write(json.dumps(one, ensure_ascii=False) + "\n")
             f.flush()
     print(len(have) + len(left), "of", len(rows))
@@ -124,16 +144,16 @@ def copied(said: str, passages: list[str]) -> bool:
     return any(plain(said).strip(" .\"'“”") in plain(text) for text in passages)
 
 
-def report(model: str, praman: str) -> None:
+def report(way: str, praman: str) -> None:
     from .exam import OUTCOMES, load
 
-    said, rows = saved(model), json.loads(FOUND.read_text("utf-8"))
+    said, rows = saved(way), json.loads(FOUND.read_text("utf-8"))
     every: list[tuple[str, str]] = []
     made_up: list[tuple[str, str]] = []
     for name in SETS:
         ours, pairs = load(praman, name), []
         for row in (row for row in rows if row["set"] == name):
-            text = said[name, row["number"]]
+            text = said[name, row["number"]]["reply"]
             assert ours[row["number"]]["question"] == row["question"]
             theirs = outcome(text, row["answers"])
             pairs.append((ours[row["number"]]["outcome"], theirs))
