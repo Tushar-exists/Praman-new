@@ -95,6 +95,7 @@ praman/
   backup.py      copies the database while the server runs
 web/             the site: home page and dashboard
 tests/           stand-in models, so the tests need no downloads
+docs/            all results, running a server, how AI was used
 web/e2e/         the site in a real browser, on the same stand-ins
 compose.public.yaml  adds HTTPS and the limits for strangers
 .github/         the checks, the release, and a smoke test for any running server
@@ -175,7 +176,7 @@ One step at a time, each on its own branch. Every step ends with something that 
 - **A trace** for each request: version, models and the time of each step.
 - **CI** fails when the score on a fixed test set drops by more than the noise.
 
-**Done when:** the numbers for the limit and for hidden orders are in the README, good or bad, and a deliberately worse setting turns CI red.
+**Done when:** the numbers for the limit and for hidden orders are in `docs/RESULTS.md`, good or bad, and a deliberately worse setting turns CI red.
 
 ### 7. Go public
 - **Storage first:** use a host with a lasting disk. The default disk of a Hugging Face Space is wiped on restart. Ask the owner before anything that costs money.
@@ -225,7 +226,9 @@ The site replaces `PRAMAN_URL`. It never puts the key itself in the prompt.
 - One text length after another made OpenVINO keep more and more memory, from 3.3 to 5.6 GB. Lengths are rounded up to 32 tokens.
 - Two public tests, SQuAD 2.0 and XQuAD, are made from the same articles. Check for overlap before calling a test "unseen".
 - 1,858 altered quotes were all caught, and still four kinds of lie got through: "[not]", "(500)", "- 5" and "-$5". A script only tests what its writer thought of, so ask somebody else to attack.
-- Windows can block the `praman.exe` that an installer makes, because nobody signed it. `python -m praman` works.
+- Windows can block the `praman.exe` that an installer makes, because nobody signed it. `python -m praman` works. It can also start to block a package that worked yesterday, such as `regex`. Then the real models run on GitHub: Actions, Measure.
+- Rank fusion made the order worse than meaning search alone: 51% instead of 67% in the first 5 on MLQA. Word search finds noise in other languages, and fusion trusts it as much. Nobody saw it until the search was scored by itself.
+- The check for hidden orders hid the answer to 11 of 152 questions in documents without any order. A safety check needs a count of its false alarms on normal text.
 - A better search model also found more wrong answers. The rule for taking it was written down before the test, which made saying no easy.
 - An order that quotes a whole question looked harmless, because most of its words are. The check also reads each text without its quotes.
 

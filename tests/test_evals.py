@@ -2,6 +2,8 @@ import time
 
 import pytest
 
+from evals.development import Question, right_passages
+from evals.recall import lost_at
 from praman import evals
 from praman.settings import Settings
 
@@ -146,3 +148,27 @@ def test_a_job_can_be_stopped_and_runs_alone(client, key, models):
     release()
     assert finish(client, key)["state"] == "cancelled"
     assert client.get("/v1/runs", headers=key).json()["runs"] == []
+
+
+def test_a_missed_answer_is_lost_at_the_first_step_that_dropped_it():
+    """evals/recall.py says which step to work on, so it must not blame a later one."""
+
+    def row(read=("other words",), **lists):
+        return {"right_passages": [7], "answers": ["the Hornet"], "read": read, "lists": lists}
+
+    hidden = {"right_passages": [], "answers": ["the Hornet"], "lists": {}}
+    assert lost_at(hidden | {"held_back": True}) == "held back"
+    assert lost_at(hidden | {"held_back": False}) == "passage unknown"
+    short, long = {"final": [1, 2, 3]}, [1, 2, 3, 7]
+    assert lost_at(row(fuse=[1, 2, 3], rerank=[1, 2, 3], **short)) == "never found"
+    assert lost_at(row(fuse=long, rerank=[1, 2, 3], **short)) == "ranked too low"
+    assert lost_at(row(fuse=long, rerank=long, **short)) == "sorted too low"
+    assert lost_at(row(fuse=long, rerank=long, final=[7, 1, 2])) == "read wrongly"
+    assert lost_at(row(("the Hornet",), fuse=long, rerank=long, final=[7, 1, 2])) == "not trusted"
+
+
+def test_the_right_passage_is_the_one_where_the_words_are_the_answer():
+    paragraph = "The crew rested for a day. Then the ship Hornet took the crew home."
+    texts = ["The crew trained in Texas.", paragraph, "Hornet is also an insect."]
+    asked = Question(0, "english", "Which ship took them home?", ("Hornet",))
+    assert right_passages(asked, texts, {asked.question: [paragraph]}) == {1}

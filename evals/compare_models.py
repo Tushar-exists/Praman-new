@@ -10,11 +10,9 @@ development half to choose with, so its numbers are no score.
 import json
 import sys
 import time
-from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
-import psutil  # pyright: ignore[reportMissingModuleSource, reportMissingImports]
 
 from praman import models
 from praman.documents import split
@@ -23,7 +21,7 @@ from praman.search.meaning import nearest
 from praman.search.rerank import rerank
 from praman.search.words import WordIndex
 
-from .development import LANGUAGES, SQUAD, XQUAD, _download, halves
+from .development import halves, right_passages, right_places
 
 SAVED = Path("data/compare")
 CANDIDATES = {  # commit, text before a question, text before a passage, how a text becomes a vector
@@ -65,47 +63,13 @@ def network(name: str, commit: str, kind: str) -> models.Network:
     return models.Network(name, kind)
 
 
-def right_places() -> dict[str, list[str]]:
-    """For each question: the paragraph that answers it, in every language that has it."""
-    found = defaultdict(list)
-    for article in _download(SQUAD):
-        for paragraph in article["paragraphs"]:
-            for asked in paragraph["qas"]:
-                found[asked["question"]].append(paragraph["context"])
-    sets = [_download(XQUAD.format(language)) for language in LANGUAGES]
-    for articles in zip(*sets, strict=True):
-        for paragraphs in zip(*(a["paragraphs"] for a in articles), strict=True):
-            same_place = [p["context"] for p in paragraphs]
-            for paragraph in paragraphs:
-                for asked in paragraph["qas"]:
-                    found[asked["question"]] += same_place
-    return found
-
-
-def around(answer: str, context: str) -> list[str]:
-    """The answer with the few letters around it, everywhere it stands in its paragraph. Enough to
-    know the passage again after a long paragraph was cut."""
-    context, answer = " ".join(context.split()), " ".join(answer.split())
-    places = [i for i in range(len(context)) if context.startswith(answer, i)]
-    return [context[max(0, i - 15) : i + len(answer) + 15].strip() for i in places]
-
-
 def cases() -> tuple[list[str], list[tuple]]:
     """The passages of the big library, and (question, kind, positions of the right passages)."""
     libraries, questions = halves()["choose"]
     texts = [text for document in libraries[0].values() for text in split(document)]
-    plain = [" ".join(text.split()) for text in texts]
     places, found = right_places(), []
     for asked in questions:
-        if asked.library or not asked.answers:
-            continue
-        near = {
-            piece
-            for context in places[asked.question]
-            for answer in asked.answers
-            for piece in around(answer, context)
-        }
-        right = {i for i, text in enumerate(plain) if any(piece in text for piece in near)}
+        right = right_passages(asked, texts, places) if not asked.library else set()
         if right:
             found.append((asked.question, asked.kind, right))
     return texts, found
@@ -147,6 +111,8 @@ def ranked(name: str, texts, asked) -> list[list[int]]:
 
 
 def memory() -> str:
+    import psutil  # pyright: ignore[reportMissingModuleSource, reportMissingImports]
+
     return f"{psutil.Process().memory_info().rss / 1e9:.1f} GB"
 
 
