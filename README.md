@@ -42,7 +42,7 @@ Praman never writes an answer of its own, so it can't make one up. It can still 
 **On a folder of yours,** with [uv](https://docs.astral.sh/uv/getting-started/installation/):
 
 ```bash
-uvx --torch-backend cpu --from https://github.com/Tushar-exists/Praman-new/releases/download/v0.3.1/praman-0.3.1-py3-none-any.whl python -m praman ~/contracts
+uvx --torch-backend cpu --from https://github.com/Tushar-exists/Praman/releases/download/v0.3.2/praman-0.3.2-py3-none-any.whl python -m praman ~/contracts
 ```
 
 It reads the PDF, Word, text and Markdown files in that folder, prints a link for the browser and one line for Claude Code, and keeps up when a file changes. The folder itself is never changed. Data and keys are in `~/.praman`. If Windows says that Application Control blocked a file, use Docker instead.
@@ -50,8 +50,8 @@ It reads the PDF, Word, text and Markdown files in that folder, prints a link fo
 **With Docker,** as a server for your apps:
 
 ```bash
-git clone https://github.com/Tushar-exists/Praman-new
-cd Praman-new
+git clone https://github.com/Tushar-exists/Praman
+cd Praman
 docker compose up
 ```
 
