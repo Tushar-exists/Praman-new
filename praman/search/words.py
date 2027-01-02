@@ -75,6 +75,11 @@ class WordIndex:
         real = [w for w in asked if not w.isnumeric()]
         return any(w in self.known for w in real or asked)
 
+    def holders(self, question: str) -> list[set[int]]:
+        """For each word of the question that the documents know, the passages that hold it."""
+        asked = sorted(set(tokens(question)) & self.known)
+        return [set(np.flatnonzero(self._bm25.get_scores([word])).tolist()) for word in asked]
+
     def search(self, question: str, k: int) -> list[int]:
         """Passage positions, best first. Passages that share no word are left out. Of two that are
         equally good, the one that was added first comes first, so the order is always the same."""

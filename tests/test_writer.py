@@ -98,6 +98,17 @@ def test_a_new_document_reads_only_its_own_passages(client, key, language_model,
     assert client.get("/v1/graph", headers=key).json()["links"] == 1
 
 
+def test_deleting_a_document_deletes_its_names_too(client, key, language_model, engine):
+    language_model.reply = lambda text: links((1, "Ada Obi", "leads", "Apollo team"))
+    client.post("/v1/graph", json=CHOICE, headers=key)
+    finish(client, key)
+    names = "select count(*) from things"
+    assert engine.store.links._db.number(names) == 2
+    [document] = client.get("/v1/documents", headers=key).json()
+    client.delete(f"/v1/documents/{document['id']}", headers=key)
+    assert engine.store.links._db.number(names) == 0
+
+
 def test_two_steps_reach_a_passage_that_one_step_does_not():
     graph = Graph({1: "Ada Obi", 2: "Apollo team", 3: "Lagos"}, [(1, 2, 0), (2, 3, 1)])
     ada = graph.named("Where does Ada Obi work?")

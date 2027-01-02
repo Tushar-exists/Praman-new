@@ -80,6 +80,11 @@ create index if not exists links_to on links (target);
 
 # To change the tables, add a step at the end. Never edit a step that was released: some files have
 # had it. Only add tables and columns, so the version before still runs on the changed file.
+# Names in the graph that came only from a document that is gone. They go with it.
+NAMES_LEFT = """delete from things where
+  not exists (select 1 from links where source=things.id)
+  and not exists (select 1 from links where target=things.id)"""
+
 STEPS = [
     FIRST,
     # The whole text, to look up quotes. Empty for a file that was added before this step.
@@ -92,6 +97,7 @@ STEPS = [
       document_id integer not null references documents on delete cascade,
       path text not null, vector blob not null);
     create index sections_of on sections (document_id);""",
+    NAMES_LEFT,  # earlier versions forgot to do this when a document was deleted
 ]
 
 

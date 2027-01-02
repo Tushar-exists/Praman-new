@@ -13,7 +13,7 @@ from ..quotes import Text
 from ..search.graph import Graph
 from ..search.outline import Outline
 from ..search.words import WordIndex
-from .db import Database
+from .db import NAMES_LEFT, Database
 
 OPEN_LIBRARIES = 20  # kept in memory, the most recently used ones
 
@@ -108,6 +108,7 @@ class Documents:
             "insert into changes (key_id, at, action, name) values (?,?,?,?)",
             (key_id, time.time(), action, name),
         )
+        db.execute(f"{NAMES_LEFT} and key_id=?", (key_id,))
         self.forget(key_id)
 
     def forget(self, key_id: str) -> None:

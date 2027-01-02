@@ -1,5 +1,5 @@
 import { type ReactNode, useState } from "react";
-import { call, type Doc, type Graph, type Limit, type Suggestion, type Switches, type Version } from "../api";
+import { call, FORMAT, type Doc, type Graph, type Limit, type Suggestion, type Switches, type Version } from "../api";
 import { useAction, useData } from "../data";
 import { go } from "../router";
 import { Alarm, Button, Dialog, Ready, Select, Switch } from "../ui/basics";
@@ -28,13 +28,16 @@ export function SettingsDialog({ close }: { close: () => void }) {
   return (
     <Dialog title="Settings" size="side" close={close}>
       <Ready from={versions}>
-        {(all) => <Form active={only(all.find((version) => version.active)!.settings)} close={close} />}
+        {(all) => {
+          const { settings } = all.find((version) => version.active)!;
+          return <Form active={only(settings)} old={settings.format < FORMAT} close={close} />;
+        }}
       </Ready>
     </Dialog>
   );
 }
 
-function Form({ active, close }: { active: Switches; close: () => void }) {
+function Form({ active, old, close }: { active: Switches; old: boolean; close: () => void }) {
   const { secret, readOnly, renew } = useProject();
   const [now, setNow] = useState(active);
   const set = (change: Partial<Switches>) => setNow({ ...now, limit: null, ...change });
@@ -45,7 +48,7 @@ function Form({ active, close }: { active: Switches; close: () => void }) {
 
   const searches = [now.words, now.meaning, now.graph, now.outline].filter(Boolean).length;
   const last = (on: boolean) => (on && searches === 1 ? "At least one search must stay on." : undefined);
-  const untested = same({ ...now, limit: null }, { ...active, limit: null })
+  const untested = !old && same({ ...now, limit: null }, { ...active, limit: null })
     ? undefined
     : "Save these switches and run a test first. The limit builds on that test.";
 
@@ -160,7 +163,7 @@ function Form({ active, close }: { active: Switches; close: () => void }) {
       <div className="sticky bottom-0 -mx-6 -mb-6 mt-6 flex justify-end gap-2 border-t border-ink/8 bg-white/95 px-6 py-4 backdrop-blur">
         <Button onClick={close}>{readOnly ? "Close" : "Cancel"}</Button>
         {!readOnly && (
-          <Button kind="main" busy={busy} disabled={same(now, active)} onClick={save}>
+          <Button kind="main" busy={busy} disabled={!old && same(now, active)} onClick={save}>
             Save as a new version
           </Button>
         )}

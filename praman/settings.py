@@ -34,7 +34,9 @@ class Settings(Switches):
     """What a version saves. The thresholds are part of it, so changing the defaults later can't
     change how an old version behaves. A new switch must default to off for the same reason."""
 
-    format: int = 1
+    # How the searches are joined, and how the confidence is worked out. 1: every list counts the
+    # same, and three signs. 2: a rare shared word counts for more, and a fourth sign.
+    format: Literal[1, 2] = 2
     weak_below: float = 0.65  # best rerank score that triggers a second look
     look_further: int = 30  # passages that a second look adds
     read: int = 3  # passages that the reader sees after reranking

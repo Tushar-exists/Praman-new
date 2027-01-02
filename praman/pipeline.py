@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 from .confidence import NOBODY, chance, leads
 from .library import Library
 from .models import Models, Span
-from .search.fuse import fuse
+from .search.fuse import K_TRUSTED, fuse, trusted
 from .search.meaning import nearest
 from .search.rerank import rerank
 from .search.second_look import is_weak, look_again
@@ -76,7 +76,7 @@ def find(question: str, library: Library, settings: Settings, models: Models, mo
     ranking = next(iter(searches.values()))
     if len(searches) > 1:
         with result.step("fuse"):
-            ranking = result.lists["fuse"] = fuse(*searches.values())
+            ranking = result.lists["fuse"] = _join(question, searches, library, settings)
     if not ranking:
         result.reason = "nothing_found"
         return result
@@ -133,6 +133,16 @@ def _search(question, library, settings, models, result) -> dict[str, list[int]]
     return found
 
 
+def _join(question, searches, library, settings) -> list[int]:
+    if settings.format == 1:
+        return fuse(*searches.values())
+    lists: dict[str, list[int] | dict[int, float]] = dict(searches)
+    if "words" in searches:
+        holders = library.words.holders(question)
+        lists["words"] = trusted(searches["words"], holders, len(library.texts))
+    return fuse(*lists.values(), k=K_TRUSTED)
+
+
 def _reorder(question, ranking, library, settings, models, result) -> dict[int, float]:
     """The score of every compared passage, best first."""
     with result.step("rerank"):
@@ -168,7 +178,7 @@ def _read(question, rerank_scores, settings, models, result) -> None:
     scores = [span.score for span in spans]
     signs = [answers, scores, leads(answers, scores), rerank_scores]
     # The place in the meaning search is a sign of its own, where both that and the reranker ran.
-    if getattr(settings, "signs", 1) == 2 and settings.rerank and "meaning" in result.lists:
+    if settings.format == 2 and settings.rerank and "meaning" in result.lists:
         signs[2] = leads(answers, scores, [span.rival for span in spans])
         signs.append([math.log(s.ranks.get("meaning", WIDE + 1)) for s in result.sources])
     result.signs = list(zip(*signs, strict=True))

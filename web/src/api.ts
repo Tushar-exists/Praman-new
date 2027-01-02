@@ -11,6 +11,8 @@ export type Switches = {
   second_look: boolean;
   limit: 5 | 10 | 20 | null;
 };
+/** How a version joins the searches: see praman/settings.py. Older versions keep the old way. */
+export const FORMAT = 2;
 export type Settings = Switches & { format: number; weak_below: number; answer_above: number };
 export type KeyInfo = {
   id: string;

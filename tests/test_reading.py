@@ -28,13 +28,13 @@ def read(texts, spans, fit=5.0, **settings) -> Result:
     models = SimpleNamespace(reader=SimpleNamespace(read=lambda question, texts: spans))
     result = Result(sources=[Source("a.md", text, {"meaning": 1}) for text in texts])
     result.lists["meaning"] = list(range(len(texts)))
-    chosen = SimpleNamespace(**Settings().model_dump() | settings)
+    chosen = Settings(**settings)
     _read("When?", [fit] * len(texts), chosen, models, result)
     return result
 
 
-@pytest.mark.parametrize("signs", [1, 2])
-def test_an_answer_is_always_an_exact_piece_of_its_passage(signs):
+@pytest.mark.parametrize("version", [1, 2])
+def test_an_answer_is_always_an_exact_piece_of_its_passage(version):
     luck, given = random.Random(1), 0
     numbers = [NAN, INF, -INF, -1e9, 1e9, -9.0, 0.0, 9.0, 30.0]
     for _ in range(3000):
@@ -46,10 +46,9 @@ def test_an_answer_is_always_an_exact_piece_of_its_passage(signs):
             )
             for _ in texts
         ]
-        result = read(texts, spans, luck.choice(numbers), signs=signs)
-        assert (
-            result.confidence is not None and 0 <= result.confidence <= 1
-        )  # which is never true for "not a number"
+        result = read(texts, spans, luck.choice(numbers), format=version)
+        # Never true for "not a number".
+        assert result.confidence is not None and 0 <= result.confidence <= 1
         if result.answer is None:
             assert result.reason == "no_proof" and result.proof is None
             continue
@@ -96,7 +95,7 @@ def test_a_low_place_in_the_meaning_search_lowers_the_chance():
 
 def test_only_new_versions_use_the_new_signs():
     span = Span(28, 32, 9.0, rival=8.0)
-    before, now = (read(PASSAGES[:1], [span], signs=signs) for signs in (1, 2))
+    before, now = (read(PASSAGES[:1], [span], format=version) for version in (1, 2))
     assert before.signs == [("1958", 9.0, 21.0, 5.0)]
     assert now.signs == [("1958", 9.0, 1.0, 5.0, 0.0)]
     assert before.confidence == round(chance(9.0, 21.0, 5.0), 3)
@@ -105,4 +104,4 @@ def test_only_new_versions_use_the_new_signs():
 
 def test_without_reranking_the_old_signs_are_used():
     span = [Span(28, 32, 9.0, rival=8.0)]
-    assert len(read(PASSAGES[:1], span, signs=2, rerank=False).signs[0]) == 4
+    assert len(read(PASSAGES[:1], span, format=2, rerank=False, second_look=False).signs[0]) == 4

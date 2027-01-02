@@ -1,4 +1,4 @@
-import type { Outcome, Switches } from "../api";
+import type { Outcome, Settings, Switches } from "../api";
 
 const DATE = new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" });
 export const when = (seconds: number) => DATE.format(seconds * 1000);
@@ -56,7 +56,7 @@ export function inWords(s: Switches): string {
 }
 
 /** What changed between two versions. */
-export function changes(now: Switches, before: Switches): string[] {
+export function changes(now: Settings, before: Settings): string[] {
   const names: [keyof Switches, string][] = [
     ["words", "Word search"],
     ["meaning", "Meaning search"],
@@ -71,5 +71,6 @@ export function changes(now: Switches, before: Switches): string[] {
   if (now.rerank && now.compare !== before.compare) found.push(`Compares ${now.compare}`);
   if (now.graph && now.graph_steps !== before.graph_steps) found.push(`Graph steps: ${now.graph_steps}`);
   if (now.limit !== before.limit) found.push(now.limit ? `Limit ${now.limit}%` : "Limit off");
+  if (now.format !== before.format) found.push("Newer way to join and judge");
   return found;
 }

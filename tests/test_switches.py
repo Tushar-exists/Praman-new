@@ -2,6 +2,10 @@
 
 import pytest
 
+from praman import pipeline
+from praman.search.fuse import K_TRUSTED, fuse
+from praman.settings import Settings, Switches
+
 QUESTION = {"question": "When was Tokyo Tower finished?"}
 OFF = {"words": False, "meaning": False, "rerank": False, "second_look": False}
 
@@ -100,3 +104,30 @@ def test_word_search_alone_never_falls_back_to_meaning(ask, models):
     reply = ask({"words": True}, {"question": "東京タワーはいつ完成した"})
     assert (reply["status"], reply["reason"]) == ("refused", "search_skipped")
     assert models.embedder.questions == models.reader.calls == 0
+
+
+def test_a_version_from_before_keeps_the_way_it_joined_and_judged(engine, monkeypatch):
+    """Format 1 counts every list the same and has three signs. Format 2 is for new versions."""
+    joined = []
+    monkeypatch.setattr(
+        pipeline, "fuse", lambda *lists, **more: joined.append(more) or fuse(*lists)
+    )
+    key_id, _ = engine.store.keys.create("Test")
+    engine.add_document(key_id, "a.txt", b"Tokyo Tower was finished in 1958.")
+    library = engine.library(key_id)
+    found = [
+        pipeline.ask(QUESTION["question"], library, Settings(format=number), engine.models)
+        for number in (1, 2)
+    ]
+    assert joined == [{}, {"k": K_TRUSTED}]
+    assert [len(result.signs[0]) for result in found] == [4, 5]
+    assert [result.answer for result in found] == ["1958", "1958"]
+
+
+def test_a_limit_needs_a_test_of_the_newer_format(engine):
+    """The bar of a limit comes from a test run, so it must not mix two ways of judging."""
+    key_id, _ = engine.store.keys.create("Test")
+    engine.store.keys.save_settings(key_id, Settings(format=1))
+    assert all(one["problem"].startswith("Save these") for one in engine.limits(key_id))
+    engine.save_settings(key_id, Switches())
+    assert all(one["problem"].startswith("Run a test") for one in engine.limits(key_id))

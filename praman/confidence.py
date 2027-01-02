@@ -1,7 +1,7 @@
 """How likely an answer is right, as a chance from 0 to 1.
 
 The reader alone is too sure of itself: it finds a date for almost every "when", in any passage.
-More signs show when that happens, and logistic regression weighs them. `signs` in the settings of
+More signs show when that happens, and logistic regression weighs them. `format` in the settings of
 a version says which: 1 is the first three, 2 adds the place in the meaning search. The weights come
 from evals/train_confidence.py and evals/reader.py, which learn them on public questions."""
 

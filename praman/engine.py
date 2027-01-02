@@ -87,7 +87,8 @@ class Engine:
     def _find_limit(self, key_id: str, switches: Switches, limit: int) -> dict:
         _, active = self.store.keys.active(key_id)
         wanted = switches.model_copy(update={"limit": None})
-        if Settings(**wanted.model_dump()).without_limit() != active.without_limit():
+        changed = Settings(**wanted.model_dump()).without_limit() != active.without_limit()
+        if changed or active.format != Settings().format:  # a limit is always of the newest format
             raise Problem(422, "Save these switches and run a test first. The limit builds on it.")
         run = self.fresh_run(key_id)
         if not run:
