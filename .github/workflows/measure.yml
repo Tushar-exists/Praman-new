@@ -3,9 +3,6 @@ name: Measure
 
 on:
   workflow_dispatch:
-  push:
-    branches: [review-fixes]
-    paths: [evals/recall.py]
 
 permissions:
   contents: read

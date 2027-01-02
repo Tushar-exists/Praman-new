@@ -20,6 +20,6 @@
 
 6. **Release.** Raise `__version__` in `praman/__init__.py`, merge, then tag it: `git tag v0.2.0 && git push origin v0.2.0`. All checks run again. Then the image that was tested is pushed to GitHub's registry, and a release page is written.
 
-This is continuous delivery, not deployment: every tag gives an image that is ready to run, and a person decides when a server takes it. [Updating and going back](README.md#run-a-server) is in the README.
+This is continuous delivery, not deployment: every tag gives an image that is ready to run, and a person decides when a server takes it. [Running a server](docs/SERVER.md) says how to update and go back.
 
 **Changing the tables:** add a step at the end of `STEPS` in `praman/store/db.py`. Only add tables and columns, so that the version before still runs on the file.

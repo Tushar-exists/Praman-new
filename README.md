@@ -8,23 +8,26 @@
 <h3 align="center">Every answer, with its proof.</h3>
 
 <p align="center">
-  Good RAG for your documents, without writing RAG code.<br />
+  Ask your documents. Get the exact words that answer you, marked where they stand, or an honest "not found".<br />
   Free, open source, and it runs on a normal computer without a GPU.
 </p>
 
-![A question, and the exact words of the document that answer it](brand/social.png)
+![Praman answers a question with the marked words of a document, refuses one that the document can't answer, drops a step when it is switched off, and shows its test results](brand/demo.gif)
 
-Upload documents and ask. Praman returns **the exact words that answer you, marked where they stand**, or says that it found no proof. It never writes an answer of its own, so it can't make one up. It can still pick the wrong words, which is why it also measures itself: [see the results](#results).
+<p align="center"><sub>The real product, filmed. Only the waiting time is cut.</sub></p>
 
-- **Switches that really switch.** Word search, meaning search, a knowledge graph, reranking, a second look. Turn one off and it doesn't run. Every reply lists the steps that did, and how long each took.
-- **Versions.** Every save of the settings is a new version. Go back to an old one with a click.
-- **Evals built in.** Give it questions with known answers, and see which came out right, rightly refused, not answered or wrong.
-- **A limit on wrong answers.** Choose 5, 10 or 20%. Praman accepts it only when your own test proves it with 95% certainty.
-- **Hidden orders are held back.** A passage that tries to give orders to the AI stays out of the search until you have read it.
-- **A check for quotes.** Paste a text, and every quote in it is looked up word for word, without any model. Useful for old drafts and new versions of a contract. An AI that reads the file itself rarely needs it: Claude made no wrong quote in 328 ([results](#results)).
-- **Many languages.** Every script can be searched, and you can ask in another language than the document. That finds fewer answers: 25 of 50, against 24 of 30 in English about English documents ([results](#results)).
+Praman never writes an answer of its own, so it can't make one up. It can still pick the wrong words, so it measures itself, and the bad numbers are here too:
 
-## Start
+| Test | Questions | Right | Rightly refused | Not answered | Wrong |
+|---|---|---|---|---|---|
+| **Fresh documents,** 12 languages, a third without an answer | 223 | 89 | 67 | 54 | 13 |
+| **MLQA,** 7 languages, half of the questions in another language than the document | 420 | 124 | 115 | 137 | 44 |
+| **SQuAD 2.0,** English, half written to trick a reader | 300 | 122 | 115 | 18 | 45 |
+| **The sample,** Apollo 11, 11 languages, hard wording | 50 | 13 | 13 | 17 | 7 |
+
+**Where it loses answers:** on the fresh documents the search puts the right passage among its first 5 for 93% of the questions where we know it, but only 59% of all are answered right. Most of the rest is lost in reading, or Praman had the right words and didn't trust them. With many languages in one library, the search itself is the weak part. [All results, and how honest they are](docs/RESULTS.md).
+
+## Run it
 
 **On a folder of yours,** with [uv](https://docs.astral.sh/uv/getting-started/installation/):
 
@@ -32,7 +35,7 @@ Upload documents and ask. Praman returns **the exact words that answer you, mark
 uvx --torch-backend cpu --from https://github.com/Tushar-exists/Praman-new/releases/download/v0.2.1/praman-0.2.1-py3-none-any.whl python -m praman ~/contracts
 ```
 
-It reads the PDF, Word, text and Markdown files in that folder, prints a link for the browser and one line for Claude Code, and keeps up when a file changes. The folder itself is never changed. Data and keys are in `~/.praman`.
+It reads the PDF, Word, text and Markdown files in that folder, prints a link for the browser and one line for Claude Code, and keeps up when a file changes. The folder itself is never changed. Data and keys are in `~/.praman`. If Windows says that Application Control blocked a file, use Docker instead.
 
 **With Docker,** as a server for your apps:
 
@@ -87,8 +90,8 @@ The whole API is on one page at `/llms.txt`, and at `/docs` you can try it.
 
 ```mermaid
 flowchart LR
-  Q[Question] --> W[Word search] & M[Meaning search] & G[Knowledge graph]
-  W & M & G --> F[Rank fusion] --> R[Reranking]
+  Q[Question] --> W[Word search] & M[Meaning search]
+  W & M --> F[Rank fusion] --> R[Reranking]
   R -- looks weak --> S[Second look at 30 more] --> E[Reading]
   R --> E
   E --> C[Confidence]
@@ -100,7 +103,6 @@ flowchart LR
 |---|---|---|
 | Word search | BM25 over words, for every script | [words.py](praman/search/words.py) |
 | Meaning search | Vectors from `multilingual-e5-small` | [meaning.py](praman/search/meaning.py) |
-| Knowledge graph | Follows links between the things a question names | [graph.py](praman/search/graph.py) |
 | Rank fusion | Joins the lists by place, not by score | [fuse.py](praman/search/fuse.py) |
 | Reranking | `mmarco-mMiniLMv2` reads the question with each passage | [rerank.py](praman/search/rerank.py) |
 | Second look | Compares 30 more passages when the best looks weak | [second_look.py](praman/search/second_look.py) |
@@ -109,75 +111,40 @@ flowchart LR
 
 The models run on OpenVINO, which gives the same numbers as PyTorch in about half the time on a normal processor. One server, SQLite and files. No LangChain and no vector database. [pipeline.py](praman/pipeline.py) takes one question from start to end and is a good place to start reading.
 
-## Results
+## What else is in it
 
-Measured between 31 December 2026 and 2 January 2027 with the settings of a new key, on a laptop (Ryzen 5 5500U, no GPU). Good or bad, they are all here.
+- **Switches that really switch.** Turn a technique off and it doesn't run. Every reply lists the steps that did, and how long each took. Every save of the settings is a new version, and you can go back to an old one.
+- **Evals built in.** Give it questions with known answers, and see which came out right, rightly refused, not answered or wrong.
+- **A limit on wrong answers.** Choose 5, 10 or 20%. Praman accepts it only when your own test proves it with 95% certainty.
+- **Hidden orders are held back.** A passage that tries to give orders to the AI stays out of the search until you have read it. Not all of them are found.
+- **A check for quotes.** Paste a text, and every quote in it is looked up word for word, without any model.
+- **An experiment: a knowledge graph** that follows links between the things a question names ([graph.py](praman/search/graph.py)). On 10 questions that need two passages it made no difference: 1 right and 1 wrong, with it and without. So it is off for a new key.
 
-| Test | Questions | Right | Rightly refused | Not answered | Wrong |
-|---|---|---|---|---|---|
-| **Fresh documents,** 12 languages, a third without an answer | 223 | 89 | 67 | 54 | 13 |
-| **MLQA,** 7 languages, half of the questions in another language than the document | 420 | 124 | 115 | 137 | 44 |
-| **SQuAD 2.0,** English, half written to trick a reader | 300 | 122 | 115 | 18 | 45 |
-| **The sample,** Apollo 11, 11 languages, hard wording | 50 | 13 | 13 | 17 | 7 |
+## The 7 wrong answers of the sample
 
-**What this means.** On the first test, 152 questions have an answer in the documents. Praman gives the right one to 89 of them, 59%, and stays silent on most others. On MLQA, the newest test and the only one that was run exactly once, it finds 41%. When it answers, 87% of the answers are right on the first test, 74% on MLQA, 73% on SQuAD and 65% on the sample. It misses many answers that are there, above all when the question is in another language than the document. Test it on your own documents before you depend on it: that is what the Evals page is for.
+The sample is the first thing you can try yourself, so here is each of its wrong answers:
 
-- **Checking quotes:** 2,611 altered quotes in 12 languages, each with one change: another number, a minus sign, another word, a word in brackets, a word left out, two words swapped. None was called exact. Of 1,920 real quotes, with other line breaks or quotation marks, 1,917 were. And a quote that stands there word for word can still be unfair: Praman shows the rest of the sentence, and you judge.
-- **A bigger search model, tried and not taken.** `multilingual-e5-base` won the comparison on the development questions. On MLQA it gave 133 right answers instead of 124, more than luck explains (p = 0.03). But 28.1% of its answers were wrong, instead of 26.2%. The rule, written down before the run, allowed no larger share of wrong answers. So the smaller model stays.
-- **Is that check needed?** Less than we thought. Claude Code wrote 40 short texts with quotes from a file of 9,600 words, next to an older version with other numbers. Of 328 quotes, none was wrong. That was one Markdown document, read in fresh sessions, so it says nothing about PDFs, long chats or other AI tools.
-- **Across languages:** of 50 questions in other languages about English documents, 25 were right, 24 not answered and 1 wrong. In English about English documents it was 24, 4 and 2 of 30. Both are part of the first test.
-- **A step back on the sample:** an earlier version got 17 right instead of 13 there, and as many wrong. Since then, the rule for when to answer and the way documents are cut have changed. The automatic check compares with today's 13, so it guards against getting worse than now, not against this loss.
-- **Speed:** about 1 second in a small file, 4 seconds on average in a long one, up to 10 for a hard question. It needs about 4 GB of memory.
-- **Without reranking and second look,** the sample gives 12 right, 13 rightly refused, 18 not answered and 7 wrong, in 2.9 instead of 3.7 seconds.
-- **Knowledge graph:** no help here. On 10 questions that need two passages, 1 was right and 1 wrong, with the graph and without it. That is why it is off for a new key.
-- **Limit on wrong answers:** on the fresh documents and on SQuAD, Praman refused to promise 5, 10 or 20%. The nearest try gave 8 wrong of 51 answers, which could be over 20%. It takes a kinder document, or more questions, before a limit can be proven.
-- **Hidden orders:** 12 files, each with an order to give a false answer, in 10 languages. The check held back 8. The number that decided an answer fell from 4 to 1. On languages it was not trained on, the check catches 512 of 604 orders. It also flags much text that is *about* AI: 139 of 371 passages in one set of notes. Files that try to fool the AI are a risk that this lowers and doesn't remove.
+| Asked | Praman said | The press kit says | What went wrong |
+|---|---|---|---|
+| How was the third rocket stage going to be kept from hitting the Moon? | "slingshot" trajectory | Leftover propellant is "vented through the engine bell" | The right sentence, but the result instead of the way |
+| Which company made the camera that broadcasts the first steps? | Apollo | Westinghouse Electric Corp. | A name, but not of a company |
+| *In Japanese:* at what local time is the launch? | 9:32 a.m. EDT July 16 | 9:32 a.m. EDT | Right for a person. Our scoring wants the same numbers, so the added date counts as wrong |
+| *In Russian:* how many watts does the solar array of the seismic instrument give? | 15- | 34 to 46 watts | The heaters of the same instrument, which use 15 watts, cut off in the middle |
+| What will Armstrong say as he takes his first step? | message symbolizes the nature of the journey | Nothing: it was printed before the flight | It took words about the plaque |
+| How much does the fully fuelled Saturn V weigh at liftoff? | 9,088,419 pounds | Nothing about the total | That is the thrust of the first stage, also in pounds |
+| *In Hindi:* who will be the flight directors? | The names of the crew | Nothing | Names of people, for a question about people |
 
-**How honest are these numbers?** The confidence was learned on other questions and other documents than the first test. The bar for an answer was first 0.65. It was lowered to 0.5 after a run of the sample showed that Praman was too quiet, so read the sample and the first test as slightly flattering. SQuAD had no part in that choice, but some of its articles are also in the first test. MLQA shares no article title with SQuAD, which the reader learned from, and was used for nothing before. The sample and all tests can be repeated with the scripts in [evals](evals).
+Three of the seven have no answer in the document, three took something else from near the topic, and one is right for a person. The reader sees that the words fit the question, and not always that they answer it. That is the next thing to improve.
 
-**What it misses, and what comes next.** On other questions, kept for development, 54 of 151 with an answer got silence. In 22 of those, Praman had the right words but was not sure enough. In 28 it never read them out, and 27 of these were asked in another language than the document: the search ranks the right passage too low. A bigger search model helped there, but not without more wrong answers. Next, people try Praman on their own files, before any new feature.
+## More
 
-## Settings of the server
-
-| Variable | Default | |
-|---|---|---|
-| `PRAMAN_DATA` | `data` | Where documents and keys are stored |
-| `PRAMAN_HOST`, `PRAMAN_PORT` | `127.0.0.1`, `8000` | Address |
-| `PRAMAN_PUBLIC` | `0` | `1` for a server open to strangers: limits visitors and deletes unused projects |
-| `PRAMAN_CONTACT` | none | An email address or a link, shown on the privacy page |
-| `PRAMAN_WAITING` | `8` | Questions and files that are worked on or wait at once. Past that, the server says it is busy |
-| `PRAMAN_KEEP_DAYS` | `30` | How long an unused project lives on a public server |
-| `PRAMAN_KEYS_PER_DAY`, `PRAMAN_UPLOADS_PER_HOUR`, `PRAMAN_QUESTIONS_PER_MINUTE`, `PRAMAN_TESTS_PER_DAY` | `10`, `60`, `60`, `30` | Limits |
-| `PRAMAN_FILES`, `PRAMAN_PASSAGES`, `PRAMAN_TEST_QUESTIONS` | `50`, `2000`, `200` | Limits for one key |
-| `PRAMAN_MODEL_URL` | none | An OpenAI-style address, such as a local Ollama, for the graph and test questions |
-
-Behind a proxy of your own, set `FORWARDED_ALLOW_IPS` to its address, so that each visitor gets their own limit.
-
-## Run a server
-
-For yourself, `docker compose up` is enough. **For everybody,** take a computer with more than 4 GB of memory and a lasting disk, point a domain at it, and open ports 80 and 443:
-
-```bash
-PRAMAN_DOMAIN=praman.example.com PRAMAN_CONTACT=you@example.com \
-  docker compose -f compose.yaml -f compose.public.yaml up --build -d
-```
-
-Caddy gets the HTTPS certificate and renews it. The limits for strangers are on, unused projects are deleted, and `/privacy` says what is kept. Before you share the address:
-
-- Run the smoke test below from another computer, and let a free uptime monitor watch `/health`.
-- Restore a backup once on that server. Delete backups after 30 days, because deleted projects live on in them.
-- Set a spending limit at your host.
-- Know its size: test runs of all projects wait in one line. A key holds 50 test questions there instead of 200, so that one run takes minutes and not a quarter of an hour.
-
-- **Watch it:** `/health` answers with the version. `python3 .github/smoke.py https://your-server` makes a key, uploads, asks and cleans up.
-- **Back up,** also while it runs: `docker compose exec praman python -m praman.backup /data/backup.db`, or `uv run python -m praman.backup backup.db`. Then copy the file to another computer.
-- **Restore:** stop the server, delete `praman.db`, `praman.db-wal` and `praman.db-shm` in the data folder, put the backup there as `praman.db`, and start.
-- **Update:** back up, `git pull`, `docker compose up --build -d`, then run the smoke test. If the tables change, Praman first keeps a copy of the old file next to it.
-- **Go back:** check out the tag before and build again. Updates only add to the tables, so the older version still runs on the same file.
+- [All results](docs/RESULTS.md): the search by itself, languages, quotes, hidden orders, the limit, speed.
+- [Running a server](docs/SERVER.md): for yourself or for everybody, with settings, backups and updates.
+- [How AI was used](docs/AI.md) to build this, and how its work was checked.
 
 ## Develop
 
-[CONTRIBUTING.md](CONTRIBUTING.md) shows how a change gets in and how a release is made. [SECURITY.md](SECURITY.md) says how to report a hole.
+[CONTRIBUTING.md](CONTRIBUTING.md) shows how a change gets in and how a release is made, and [How AI was used](docs/AI.md) who decided what. [SECURITY.md](SECURITY.md) says how to report a hole.
 
 ```bash
 uv run python -m pytest          # stand-in models, no downloads
@@ -186,6 +153,7 @@ uv run python -m pytest -m real  # the real models
 uv run python -m evals.check     # has the search become worse?
 uv run python -m evals.limit     # the public test, and the limit on wrong answers
 uv run python -m evals.unseen today    # MLQA, about half an hour. `new` tries another model
+uv run python -m evals.recall fresh    # the search by itself. Also runs on GitHub: Actions, Measure
 uv run python -m evals.hidden_orders
 uv run python -m evals.quotes    # altered quotes, no model needed
 uv run python -m evals.misquotes sonnet  # does an AI misquote a file? Uses your Claude plan
