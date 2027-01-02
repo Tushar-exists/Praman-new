@@ -14,25 +14,25 @@
 
 <p align="center"><img src="brand/demo.gif" width="100%" alt="Praman answers a question with the marked words of a document, refuses one that the document can't answer, drops a step when it is switched off, and shows its test results" /></p>
 
-<p align="center"><sub>The real product, filmed. Only the waiting time is cut.</sub></p>
+<p align="center"><sub>The real product, filmed with version 0.2. Only the waiting time is cut, and a newer version can answer differently: 0.3 stays silent on the question about the ship.</sub></p>
 
 Praman never writes an answer of its own, so it can't make one up. It can still pick the wrong words, so it measures itself, and the bad numbers are here too:
 
 | Test | Questions | Right | Rightly refused | Not answered | Wrong |
 |---|---|---|---|---|---|
 | **Fresh documents,** 12 languages, a third without an answer | 223 | 89 | 67 | 54 | 13 |
-| **MLQA,** 7 languages, half of the questions in another language than the document | 420 | 124 | 115 | 137 | 44 |
-| **SQuAD 2.0,** English, half written to trick a reader | 300 | 122 | 115 | 18 | 45 |
-| **The sample,** Apollo 11, 11 languages, hard wording | 50 | 13 | 13 | 17 | 7 |
+| **MLQA,** 7 languages, half of the questions in another language than the document | 420 | 116 | 118 | 158 | 28 |
+| **SQuAD 2.0,** English, half written to trick a reader | 300 | 115 | 113 | 26 | 46 |
+| **The sample,** Apollo 11, 11 languages, hard wording | 50 | 11 | 14 | 16 | 9 |
 
-**Where it loses answers:** on the fresh documents the search puts the right passage among its first 5 for 93% of the questions where we know it, but only 59% of all are answered right. Most of the rest is lost in reading, or Praman had the right words and didn't trust them. With many languages in one library, the search itself is the weak part. [All results, and how honest they are](docs/RESULTS.md).
+**Where it loses answers:** on the fresh documents the search puts the right passage among its first 5 for 96% of the questions where we know it, but only 59% of all are answered right. Most of the rest is lost in reading, or Praman had the right words and didn't trust them. And about one answer in five is wrong over the three large tests, so read the proof before you rely on it. [All results, and how honest they are](docs/RESULTS.md).
 
 ## Run it
 
 **On a folder of yours,** with [uv](https://docs.astral.sh/uv/getting-started/installation/):
 
 ```bash
-uvx --torch-backend cpu --from https://github.com/Tushar-exists/Praman-new/releases/download/v0.2.1/praman-0.2.1-py3-none-any.whl python -m praman ~/contracts
+uvx --torch-backend cpu --from https://github.com/Tushar-exists/Praman-new/releases/download/v0.3.0/praman-0.3.0-py3-none-any.whl python -m praman ~/contracts
 ```
 
 It reads the PDF, Word, text and Markdown files in that folder, prints a link for the browser and one line for Claude Code, and keeps up when a file changes. The folder itself is never changed. Data and keys are in `~/.praman`. If Windows says that Application Control blocked a file, use Docker instead.
@@ -103,11 +103,11 @@ flowchart LR
 |---|---|---|
 | Word search | BM25 over words, for every script | [words.py](praman/search/words.py) |
 | Meaning search | Vectors from `multilingual-e5-small` | [meaning.py](praman/search/meaning.py) |
-| Rank fusion | Joins the lists by place, not by score | [fuse.py](praman/search/fuse.py) |
+| Rank fusion | Joins the lists by place, not by score. A rare shared word counts for more | [fuse.py](praman/search/fuse.py) |
 | Reranking | `mmarco-mMiniLMv2` reads the question with each passage | [rerank.py](praman/search/rerank.py) |
 | Second look | Compares 30 more passages when the best looks weak | [second_look.py](praman/search/second_look.py) |
 | Reading | `xlm-roberta-large-squad2` points at the answer, or at nothing | [models.py](praman/models.py) |
-| Confidence | The chance that the answer is right, from three signs. Too low is a refusal | [confidence.py](praman/confidence.py) |
+| Confidence | The chance that the answer is right, from four signs. Too low is a refusal | [confidence.py](praman/confidence.py) |
 
 The models run on OpenVINO, which gives the same numbers as PyTorch in about half the time on a normal processor. One server, SQLite and files. No LangChain and no vector database. [pipeline.py](praman/pipeline.py) takes one question from start to end and is a good place to start reading.
 
@@ -121,21 +121,23 @@ The models run on OpenVINO, which gives the same numbers as PyTorch in about hal
 - **An experiment: a knowledge graph** that follows links between the things a question names ([graph.py](praman/search/graph.py)). On 10 questions that need two passages it made no difference: 1 right and 1 wrong, with it and without. So it is off for a new key.
 - **An experiment: outline search** finds the right section by the headings above it as well as its text, without any training ([outline.py](praman/search/outline.py)). It is inspired by [STAIR](https://arxiv.org/abs/2609.03874), and is not STAIR. On 1,800 questions about 6 textbooks the right section came first for 72.1% with it and 71.6% without, which can be luck. So it is off too.
 
-## The 7 wrong answers of the sample
+## The 9 wrong answers of the sample
 
 The sample is the first thing you can try yourself, so here is each of its wrong answers:
 
 | Asked | Praman said | The press kit says | What went wrong |
 |---|---|---|---|
 | How was the third rocket stage going to be kept from hitting the Moon? | "slingshot" trajectory | Leftover propellant is "vented through the engine bell" | The right sentence, but the result instead of the way |
+| How long will the crew be kept isolated? | 2 hours and 40 minutes | 21 days | A length of time, but of the walk on the Moon |
 | Which company made the camera that broadcasts the first steps? | Apollo | Westinghouse Electric Corp. | A name, but not of a company |
-| *In Japanese:* at what local time is the launch? | 9:32 a.m. EDT July 16 | 9:32 a.m. EDT | Right for a person. Our scoring wants the same numbers, so the added date counts as wrong |
+| Can the descent stage fly back through Earth's air? | Launch abort landing areas | It is "incapable of reentering" | A question for yes or no. Praman can only point at words |
+| *In French:* do scientists agree on the origin of the Moon? | no agreement | "There is still no agreement among scientists" | Right for a person. Our scoring finds it too short |
+| *In German:* how tall is the whole lunar module? | 20 feet | 22 feet 11 inches | The height of something else |
 | *In Russian:* how many watts does the solar array of the seismic instrument give? | 15- | 34 to 46 watts | The heaters of the same instrument, which use 15 watts, cut off in the middle |
-| What will Armstrong say as he takes his first step? | message symbolizes the nature of the journey | Nothing: it was printed before the flight | It took words about the plaque |
 | How much does the fully fuelled Saturn V weigh at liftoff? | 9,088,419 pounds | Nothing about the total | That is the thrust of the first stage, also in pounds |
-| *In Hindi:* who will be the flight directors? | The names of the crew | Nothing | Names of people, for a question about people |
+| *In Hindi:* who will be the flight directors? | Commander Armstrong | Nothing | A person, for a question about people |
 
-Three of the seven have no answer in the document, three took something else from near the topic, and one is right for a person. The reader sees that the words fit the question, and not always that they answer it. That is the next thing to improve.
+Two of the nine have no answer in the document, one is right for a person, and most others took something of the right kind from the wrong place. The reader sees that the words fit the question, and not always that they answer it. That is the next thing to improve.
 
 ## More
 

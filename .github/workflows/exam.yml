@@ -2,9 +2,6 @@
 name: Exam
 
 on:
-  push:
-    branches: [techniques]
-    paths: [.github/workflows/exam.yml]
   workflow_dispatch:
 
 permissions:

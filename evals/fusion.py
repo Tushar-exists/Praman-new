@@ -80,17 +80,11 @@ def codes() -> None:
     print(len(rows), "questions")
 
 
-def holders(index: WordIndex, question: str) -> list[set[int]]:
-    """For each known word of the question, the passages that hold it."""
-    asked = set(tokens(question)) & index.known
-    return [set(index._bm25.get_scores([word]).nonzero()[0].tolist()) for word in asked]
-
-
 WAYS = {
     "as before": lambda one: fuse(one["words"], one["meaning"]) if one["words"] else one["meaning"],
     "meaning alone": lambda one: one["meaning"],
     "trusted": lambda one: fuse(
-        trusted(one["words"], one["holders"], one["index"].size), one["meaning"], k=K_TRUSTED
+        trusted(one["words"], one["holders"], len(one["texts"])), one["meaning"], k=K_TRUSTED
     ),
 }
 
@@ -125,7 +119,7 @@ def questions() -> tuple[list[dict], list[dict]]:
                 half = "A" if row["number"] in half_a else "B"
                 exact.append(row | opened[0] | lists | {"half": half})
     for one in saved + exact:
-        one["holders"] = holders(one["index"], one["question"]) if one["words"] else []
+        one["holders"] = one["index"].holders(one["question"]) if one["words"] else []
     return saved, exact
 
 

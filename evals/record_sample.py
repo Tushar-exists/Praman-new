@@ -24,7 +24,7 @@ RUNS = [
     Settings(rerank=False, second_look=False),
 ]
 PICTURE = [  # for the home page: an answer, one in another language, and a refusal
-    "Which navy vessel is assigned to pick up the astronauts after they come down in the ocean?",
+    "How much rock and soil might the crew bring home?",
     "¿Cuánto pesa la cámara de televisión que filmará en la superficie lunar?",
     "How many parachutes slow the capsule before it hits the water?",
 ]

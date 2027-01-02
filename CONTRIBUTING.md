@@ -18,7 +18,7 @@
    | Quality | The real models still answer the sample as well as before | When the engine changes, and weekly |
    | Security | No known holes in the packages. CodeQL reads the code for mistakes that open a hole | Every pull request, and weekly |
 
-6. **Release.** Raise `__version__` in `praman/__init__.py`, merge, then tag it: `git tag v0.2.0 && git push origin v0.2.0`. All checks run again. Then the image that was tested is pushed to GitHub's registry, and a release page is written.
+6. **Release.** If the search or the models changed, first run Actions, Exam: the last release and the new version answer the same questions. The rule for passing is in `evals/exam.py`. Then raise `__version__` in `praman/__init__.py`, merge, then tag it: `git tag v0.2.0 && git push origin v0.2.0`. All checks run again. Then the image that was tested is pushed to GitHub's registry, and a release page is written.
 
 This is continuous delivery, not deployment: every tag gives an image that is ready to run, and a person decides when a server takes it. [Running a server](docs/SERVER.md) says how to update and go back.
 

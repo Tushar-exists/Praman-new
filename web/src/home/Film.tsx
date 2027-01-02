@@ -26,7 +26,7 @@ export function WatchFilm() {
             className="aspect-video w-full rounded-xl border border-line bg-white"
           />
           <p className="mt-3 text-left text-[13px] text-soft">
-            This is the real product, not a mock-up. Only the waiting time is cut.
+            This is the real product, filmed with version 0.2. Only the waiting time is cut, and a newer version can answer differently.
           </p>
         </Dialog>
       )}
