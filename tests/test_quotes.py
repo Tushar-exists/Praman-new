@@ -172,7 +172,7 @@ def test_new_columns_do_not_confuse_the_version_before():
     """Its queries name columns without their table, so each name may be used only once."""
     before = {"id", "key_id", "name", "text", "vector", "is_order", "embedder", "created", "used"}
     added = [step.split()[5] for step in STEPS[1:]]
-    assert added == ["whole"] and not before & set(added)
+    assert added == ["whole", "section"] and not before & set(added)
 
 
 @pytest.mark.parametrize("quote", ["a " * 2400 + "z", "a a b " * 60, "a ... " * 800, "一" * 4990])

@@ -1,5 +1,5 @@
 import { type ReactNode, useState } from "react";
-import { call, type Graph, type Limit, type Suggestion, type Switches, type Version } from "../api";
+import { call, type Doc, type Graph, type Limit, type Suggestion, type Switches, type Version } from "../api";
 import { useAction, useData } from "../data";
 import { go } from "../router";
 import { Alarm, Button, Dialog, Ready, Select, Switch } from "../ui/basics";
@@ -12,6 +12,7 @@ const NAMES = [
   "meaning",
   "graph",
   "graph_steps",
+  "outline",
   "rerank",
   "compare",
   "second_look",
@@ -38,10 +39,11 @@ function Form({ active, close }: { active: Switches; close: () => void }) {
   const [now, setNow] = useState(active);
   const set = (change: Partial<Switches>) => setNow({ ...now, limit: null, ...change });
   const graph = useData<Graph>(secret, "/graph");
+  const documents = useData<Doc[]>(secret, "/documents");
   const limits = useData<Limit[]>(secret, "/limits");
   const { busy, error, run } = useAction();
 
-  const searches = [now.words, now.meaning, now.graph].filter(Boolean).length;
+  const searches = [now.words, now.meaning, now.graph, now.outline].filter(Boolean).length;
   const last = (on: boolean) => (on && searches === 1 ? "At least one search must stay on." : undefined);
   const untested = same({ ...now, limit: null }, { ...active, limit: null })
     ? undefined
@@ -89,6 +91,18 @@ function Form({ active, close }: { active: Switches; close: () => void }) {
             ]}
           />
         </Row>
+        <Row
+          name="Outline search"
+          about="Finds the right section by its headings as well as its text. For long documents with chapters."
+          on={now.outline}
+          set={(outline) => set({ outline })}
+          blocked={
+            last(now.outline) ??
+            (now.outline || documents.data?.some((one) => one.sections > 0)
+              ? undefined
+              : "No document has headings to search by. If yours do and were added before this switch was, upload them again.")
+          }
+        />
       </ul>
       <Group name="Put in order" about="Slower, and more often right." />
       <ul className="rail">

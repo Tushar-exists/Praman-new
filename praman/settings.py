@@ -15,6 +15,7 @@ class Switches(BaseModel):
     meaning: bool = True
     graph: bool = False
     graph_steps: Literal[1, 2] = 2
+    outline: bool = False
     rerank: bool = True
     compare: int = Field(default=20, ge=10, le=50)  # passages the reranker reads
     second_look: bool = True
@@ -22,8 +23,8 @@ class Switches(BaseModel):
 
     @model_validator(mode="after")
     def rules(self):
-        if not (self.words or self.meaning or self.graph):
-            raise ValueError("Turn on at least one search: words, meaning or graph.")
+        if not (self.words or self.meaning or self.graph or self.outline):
+            raise ValueError("Turn on at least one search: words, meaning, graph or outline.")
         if self.second_look and not self.rerank:
             raise ValueError("Second look needs reranking. Turn reranking on, or second look off.")
         return self
