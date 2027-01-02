@@ -226,6 +226,7 @@ The site replaces `PRAMAN_URL`. It never puts the key itself in the prompt.
 - Two public tests, SQuAD 2.0 and XQuAD, are made from the same articles. Check for overlap before calling a test "unseen".
 - 1,858 altered quotes were all caught, and still four kinds of lie got through: "[not]", "(500)", "- 5" and "-$5". A script only tests what its writer thought of, so ask somebody else to attack.
 - Windows can block the `praman.exe` that an installer makes, because nobody signed it. `python -m praman` works.
+- A better search model also found more wrong answers. The rule for taking it was written down before the test, which made saying no easy.
 - An order that quotes a whole question looked harmless, because most of its words are. The check also reads each text without its quotes.
 
 ## Working with the owner
