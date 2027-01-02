@@ -12,7 +12,7 @@
   Free, open source, and it runs on a normal computer without a GPU.
 </p>
 
-![Praman answers a question with the marked words of a document, refuses one that the document can't answer, drops a step when it is switched off, and shows its test results](brand/demo.gif)
+<p align="center"><img src="brand/demo.gif" width="100%" alt="Praman answers a question with the marked words of a document, refuses one that the document can't answer, drops a step when it is switched off, and shows its test results" /></p>
 
 <p align="center"><sub>The real product, filmed. Only the waiting time is cut.</sub></p>
 
