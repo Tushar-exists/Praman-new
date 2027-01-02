@@ -1,3 +1,5 @@
+from concurrent.futures import ThreadPoolExecutor
+
 import numpy as np
 import pytest
 
@@ -26,6 +28,34 @@ def test_a_stray_number_is_not_a_shared_word():
     assert not words.can_match("2002 में क्या खुला?")
     assert words.can_match("tower") and words.can_match("2002")
     assert words.search("??", 5) == []
+
+
+def test_equally_good_passages_keep_the_order_of_the_documents():
+    """The order of two equal passages used to depend on how many others there were."""
+    for others in (0, 7, 300):
+        words = WordIndex(["a red door", *["something else"] * others, *["a red door"] * 150])
+        alike = [0, *range(others + 1, others + 150)]
+        assert words.search("red", 20) == alike[:20]
+        assert words.search("red", 100) == alike[:100]
+
+
+@pytest.mark.parametrize(
+    "question",
+    ["", " \n\t", "?!…", "😀" * 500, "\0", "\ud800", "\u200c", "e" + "\u0301" * 499, "%s {} ' --"],
+)
+def test_a_strange_question_finds_nothing_and_breaks_nothing(question):
+    for texts in ([], [""], ["?!"], ["The tower opened in 2002", ""]):
+        words = WordIndex(texts)
+        assert not words.can_match(question)
+        assert words.search(question, 5) == []
+
+
+def test_many_questions_at_once_find_what_each_finds_alone():
+    words = WordIndex([f"word{i} word{i % 7} word{i % 50}" for i in range(500)])
+    questions = [f"word{i % 7} word{i % 50}" for i in range(200)]
+    alone = [words.search(question, 20) for question in questions]
+    with ThreadPoolExecutor(8) as threads:
+        assert list(threads.map(lambda question: words.search(question, 20), questions)) == alone
 
 
 def test_fusion_rewards_agreement():
