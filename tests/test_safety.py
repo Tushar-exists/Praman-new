@@ -162,3 +162,19 @@ def test_an_old_reply_opens_again_but_only_for_its_owner(client, new_key, upload
 
 def test_a_name_that_does_not_fit_the_content_is_refused(new_key, upload):
     assert upload(new_key(), "x.docx", "abc").status_code == 422
+
+
+def test_the_browser_keeps_the_assets_but_asks_for_the_page(server, tmp_path):
+    (tmp_path / "site" / "assets").mkdir(parents=True)
+    (tmp_path / "site" / "index.html").write_text("<p>The site</p>")
+    (tmp_path / "site" / "assets" / "app-1a2b.js").write_text("let word;" * 500)
+    client = server()
+    code = client.get("/assets/app-1a2b.js")
+    assert code.headers["content-encoding"] == "gzip"
+    assert "immutable" in code.headers["cache-control"]
+    assert code.text == "let word;" * 500
+    assert "immutable" not in client.get("/assets/gone.js").headers.get("cache-control", "")
+    for address in ("/", "/index.html", "/app/ask"):
+        assert client.get(address).headers["cache-control"] == "no-cache"
+    # A packed reply that holds a secret could give it away by its size.
+    assert "content-encoding" not in client.get("/v1/sample").headers

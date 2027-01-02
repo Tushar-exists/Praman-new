@@ -124,7 +124,7 @@ export function Home() {
           <Questions />
         </Part>
 
-        <section className="mt-24 border-t border-line px-4 py-28 text-center sm:mt-32">
+        <section className="mt-16 border-t border-line px-4 py-20 text-center sm:mt-24 sm:py-28">
           <h2 className="mx-auto max-w-2xl text-4xl font-semibold sm:text-5xl">Ask your documents something hard.</h2>
           <a {...to("/new")} className={`${look("main", true)} mt-8`}>
             Create a key
@@ -182,8 +182,8 @@ function Header() {
 
 function Part({ title, about, children }: { title: string; about: string; children: ReactNode }) {
   return (
-    <section className="mt-24 border-t border-line px-4 pt-20 sm:mt-32">
-      <div className="mx-auto grid max-w-6xl gap-x-16 gap-y-10 lg:grid-cols-[20rem_1fr]">
+    <section className="mt-16 border-t border-line px-4 pt-14 sm:mt-24 sm:pt-20">
+      <div className="mx-auto grid max-w-6xl gap-x-16 gap-y-8 lg:grid-cols-[20rem_1fr]">
         <div>
           <h2 className="text-3xl leading-tight font-semibold">{title}</h2>
           <p className="mt-3 text-[15px] text-soft">{about}</p>
