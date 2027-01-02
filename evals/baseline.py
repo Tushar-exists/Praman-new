@@ -8,8 +8,8 @@
 
 Plain RAG is what most people build first: meaning search, the best 5 passages, one language model
 and one prompt. It gets passages cut by Praman and Praman's search model, but no word search, no
-reranking and no check for hidden orders. It is asked for exact words, because the scorer compares words, and because Praman
-answers that way too.
+reranking and no check for hidden orders. It is asked for exact words, because the scorer compares
+words, and because Praman answers that way too.
 
 Fixed before the first answer: this prompt, 5 passages, one try for each question, the scorer of the
 exam, and nothing of Praman changes because of the result. The prompt `plain` came into the repo
