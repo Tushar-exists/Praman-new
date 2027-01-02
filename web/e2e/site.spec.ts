@@ -57,6 +57,18 @@ test("a draft with a wrong quote is caught", async ({ page }) => {
   await expect(result).toContainText("The quote stands in your documents");
 });
 
+test("the clip on the home page can be stopped, and stays stopped", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("heading", { name: "Switches that really switch" }).scrollIntoViewIfNeeded();
+  const clip = page.locator("video");
+  await clip.scrollIntoViewIfNeeded();
+  await page.getByRole("button", { name: "Pause the clip" }).click();
+  await page.evaluate(() => scrollTo(0, 0));
+  await clip.scrollIntoViewIfNeeded();
+  await expect(page.getByRole("button", { name: "Play the clip" })).toBeVisible();
+  expect(await clip.evaluate((video: HTMLVideoElement) => video.paused)).toBe(true);
+});
+
 async function ask(page: Page, question: string) {
   await page.getByRole("textbox", { name: "Question" }).fill(question);
   await page.getByRole("button", { name: "Ask", exact: true }).click();

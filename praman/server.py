@@ -6,6 +6,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, Request
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.routing import Route
@@ -99,8 +100,18 @@ def create_app(engine: Engine) -> FastAPI:
     return app
 
 
+class _Assets(StaticFiles):
+    """Their names change with their content, so a browser may keep them for good."""
+
+    def file_response(self, *args, **kwargs):
+        reply = super().file_response(*args, **kwargs)
+        reply.headers["Cache-Control"] = "public, max-age=31536000, immutable"
+        return reply
+
+
 def _add_site(app: FastAPI, site: Path) -> None:
-    app.mount("/assets", StaticFiles(directory=site / "assets"))
+    # Only these are made smaller: a packed reply of the API could give away a secret by its size.
+    app.mount("/assets", GZipMiddleware(_Assets(directory=site / "assets"), compresslevel=6))
 
     @app.get("/{path:path}", include_in_schema=False)
     def page(path: str):
@@ -109,7 +120,10 @@ def _add_site(app: FastAPI, site: Path) -> None:
             raise Problem(404, "There is no such address.")
         file = (site / path).resolve()
         inside = file.is_relative_to(site.resolve()) and file.is_file()
-        return FileResponse(file if inside else site / "index.html")
+        if inside and file.name != "index.html":
+            return FileResponse(file)
+        # The page names the newest assets, so the browser asks for it each time.
+        return FileResponse(site / "index.html", headers={"Cache-Control": "no-cache"})
 
 
 def start(config: Config) -> FastAPI:
