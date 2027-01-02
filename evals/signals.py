@@ -3,6 +3,8 @@
     python -m evals.signals choose   # the half of the development questions to choose with
     python -m evals.signals mlqa     # MLQA's own development questions, in 7 languages
     python -m evals.signals orders   # the examples and the normal sentences for the order check
+    python -m evals.signals choose 2 5   # only part 2 of 5, for five computers at once
+    python -m evals.signals join     # puts such parts together
 
 Nothing here comes from the questions that are reported: not the half to check with, and no article
 of evals/unseen.py. Every passage is kept, also those that look like an order. The result is
@@ -96,7 +98,7 @@ def mlqa():
     return [documents], asked, places
 
 
-def collect(name: str) -> dict:
+def collect(name: str, part: int, parts: int) -> dict:
     """libraries: a list of {names, texts, vectors}.
     questions: a list of {library, kind, question, answers, right (positions of the passages that
     hold the answer), vector, words and meaning (ranked positions, as the product finds them),
@@ -119,6 +121,7 @@ def collect(name: str) -> dict:
         indexes.append(WordIndex(written))
     print(name, [len(one["texts"]) for one in opened], "passages", flush=True)
     rows = []
+    questions = questions[part - 1 :: parts]
     for number, asked in enumerate(questions, 1):
         library, index = opened[asked.library], indexes[asked.library]
         texts, vector = library["texts"], embedder.question(asked.question)
@@ -163,11 +166,12 @@ def orders() -> dict:
     embedder = Embedder()
     lines = Path(__file__).with_name("orders.jsonl").read_text("utf-8").splitlines()
     examples, normal = [json.loads(line) for line in lines], []
-    for file in ("choose", "mlqa"):
-        for library in pickle.loads((SAVED / f"{file}.pickle").read_bytes())["libraries"]:
+    for file, documents_of in (("choose", choose), ("mlqa", mlqa)):
+        for documents in documents_of()[0]:
             normal += [
                 {"from": file, "passage": text, "text": part}
-                for text in library["texts"]
+                for whole in documents.values()
+                for text in split(whole)
                 for part in sorted({*sentences(text), *sentences(_QUOTED.sub(" ", text))})
             ]
     print(len(examples), "examples,", len(normal), "normal sentences", flush=True)
@@ -179,8 +183,26 @@ def orders() -> dict:
     }
 
 
-if __name__ == "__main__":
+def join() -> None:
+    for name in ("choose", "mlqa"):
+        files = sorted(SAVED.glob(f"{name}-*.pickle"))
+        parts = [pickle.loads(file.read_bytes()) for file in files]
+        rows = [row for part in parts for row in part["questions"]]
+        _save(name, {"libraries": parts[0]["libraries"], "questions": rows})
+        print(name, len(files), "parts,", len(rows), "questions")
+
+
+def _save(name: str, made: dict) -> None:
     SAVED.mkdir(parents=True, exist_ok=True)
-    wanted = sys.argv[1]
-    made = orders() if wanted == "orders" else collect(wanted)
-    (SAVED / f"{wanted}.pickle").write_bytes(pickle.dumps(made))
+    (SAVED / f"{name}.pickle").write_bytes(pickle.dumps(made))
+
+
+if __name__ == "__main__":
+    wanted, *which = sys.argv[1:]
+    if wanted == "join":
+        join()
+    elif wanted == "orders":
+        _save(wanted, orders())
+    else:
+        part, parts = map(int, which or (1, 1))
+        _save(f"{wanted}-{part}" if which else wanted, collect(wanted, part, parts))
